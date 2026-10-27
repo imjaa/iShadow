@@ -1,0 +1,38 @@
+[
+  {
+    "id": "scn_ragnar_001",
+    "slug": "who-wants-to-be-king",
+    "title": "Who Wants to Be King?",
+    "character": "Ragnar Lothbrok",
+    "show": "Vikings",
+    "difficulty": "intermediate",
+    "durationSec": 236,
+    "video": "https://www.youtube.com/watch?v=pGm72WAsFfE",
+    "poster": "https://i.ytimg.com/vi/pGm72WAsFfE/maxresdefault.jpg",
+    "subtitles": "subtitles.vtt",
+    "tags": [
+      "confrontation",
+      "short-lines",
+      "dramatic-pauses",
+      "british-accent"
+    ]
+  },
+  {
+    "id": "scn_tyrion_001",
+    "slug": "trial-by-combat",
+    "title": "I Demand a Trial by Combat",
+    "character": "Tyrion Lannister",
+    "show": "Game of Thrones",
+    "difficulty": "advanced",
+    "durationSec": 154,
+    "video": "https://www.youtube.com/watch?v=uvX4k_3Cmvs",
+    "poster": "https://i.ytimg.com/vi/uvX4k_3Cmvs/maxresdefault.jpg",
+    "subtitles": "subtitles.vtt",
+    "tags": [
+      "courtroom",
+      "dialogue",
+      "long-sentences",
+      "british-accent"
+    ]
+  }
+]

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720">
+  <defs>
+    <radialGradient id="g" cx="50%" cy="40%" r="75%">
+      <stop offset="0" stop-color="#2a2f37"/>
+      <stop offset="0.55" stop-color="#101318"/>
+      <stop offset="1" stop-color="#050608"/>
+    </radialGradient>
+    <linearGradient id="e" x1="0" x2="1">
+      <stop offset="0" stop-color="#FF8A1F" stop-opacity="0"/>
+      <stop offset="0.5" stop-color="#FF8A1F"/>
+      <stop offset="1" stop-color="#FF8A1F" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect width="1280" height="720" fill="url(#g)"/>
+  <g fill="none" stroke="#3a414c" stroke-width="3" opacity="0.6">
+    <path d="M640 150 L640 330 M640 200 L590 160 M640 200 L690 160 M640 250 L590 210 M640 250 L690 210"/>
+    <circle cx="640" cy="240" r="130"/>
+  </g>
+  <rect x="440" y="440" width="400" height="2" fill="url(#e)"/>
+  <text x="640" y="520" fill="#E3E8EE" font-family="Bebas Neue, Oswald, Impact, sans-serif" font-size="60" text-anchor="middle" letter-spacing="6">WHO WANTS TO BE KING?</text>
+  <text x="640" y="566" fill="#7D8896" font-family="Inter, system-ui, sans-serif" font-size="22" text-anchor="middle" letter-spacing="4">PLACEHOLDER POSTER</text>
+</svg>
