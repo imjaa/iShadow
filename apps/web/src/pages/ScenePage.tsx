@@ -1,0 +1,207 @@
+import { AnimatePresence } from "framer-motion";
+import { ChevronDown, ChevronLeft, ChevronUp, CircleDot, Keyboard, ListOrdered } from "lucide-react";
+import { useCallback, useState } from "react";
+import { useClock, type PlaybackClock } from "@/lib/playback-clock";
+import { Link, useParams } from "react-router";
+import { type CueLine, type Scene, findCurrentCueIndex, getNextCueIndex, getPrevCueIndex } from "@shadowspeak/shared";
+import { useKeyboardShortcuts } from "@/hooks/useKeyboardShortcuts";
+import { useLoopLine } from "@/hooks/useLoopLine";
+import { usePlayer } from "@/hooks/usePlayer";
+import { useScene } from "@/hooks/useScene";
+import { useSubtitles } from "@/hooks/useSubtitles";
+import { parseYouTubeId } from "@/lib/youtube";
+import { ErrorState } from "@/components/ErrorState";
+import { LoopControls } from "@/components/LoopControls";
+import { Logo } from "@/components/Logo";
+import { VideoPlayer } from "@/components/player/VideoPlayer";
+import { RecordStudio } from "@/components/record/RecordStudio";
+import { SubtitlePanel } from "@/components/subtitles/SubtitlePanel";
+import { DifficultyBadge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+
+const EMPTY: CueLine[] = [];
+
+export function ScenePage() {
+  const { slug = "" } = useParams();
+  const scene = useScene(slug);
+
+  if (scene.status === "loading") {
+    return (
+      <div className="mx-auto max-w-7xl px-4 py-20 sm:px-6">
+        <div className="aspect-video w-full max-w-4xl animate-pulse rounded-xl bg-night" />
+      </div>
+    );
+  }
+  if (scene.status === "error") {
+    return (
+      <div className="px-4 py-20">
+        <ErrorState error={scene.error} onRetry={scene.reload} />
+      </div>
+    );
+  }
+  return <SceneView key={scene.data.id} scene={scene.data} />;
+}
+
+function SceneView({ scene }: { scene: Scene }) {
+  const subs = useSubtitles(scene.subtitlesUrl);
+  const cues = subs.data ?? EMPTY;
+  const player = usePlayer({ durationHint: scene.durationSec, youtubeId: parseYouTubeId(scene.videoUrl) });
+  const loop = useLoopLine(player, cues);
+  const [studio, setStudio] = useState<{ cueIndex: number } | null>(null);
+
+  const seekToCue = useCallback(
+    (i: number) => {
+      const cue = cues[i];
+      if (!cue) return;
+      player.seek(cue.start);
+      void player.play();
+    },
+    [cues, player],
+  );
+
+  const prevLine = useCallback(() => {
+    const i = getPrevCueIndex(cues, player.clock.getTime());
+    if (i >= 0) player.seek(cues[i]!.start);
+  }, [cues, player]);
+
+  const nextLine = useCallback(() => {
+    const i = getNextCueIndex(cues, player.clock.getTime());
+    if (i >= 0) player.seek(cues[i]!.start);
+  }, [cues, player]);
+
+  const openStudio = useCallback(() => {
+    loop.disable();
+    player.pause();
+    setStudio({ cueIndex: Math.max(0, findCurrentCueIndex(cues, player.clock.getTime())) });
+  }, [loop, player, cues]);
+
+  useKeyboardShortcuts(
+    {
+      Space: player.toggle,
+      ArrowLeft: prevLine,
+      ArrowRight: nextLine,
+      KeyL: loop.toggle,
+      KeyR: openStudio,
+    },
+    !studio,
+  );
+
+  return (
+    <div className="flex min-h-dvh flex-col lg:h-dvh">
+      <header className="shrink-0 border-b border-white/[0.06]">
+        <div className="mx-auto flex h-16 max-w-[1680px] items-center gap-2 px-4 sm:gap-4 sm:px-6">
+          <Link
+            to="/"
+            className="grid size-10 place-items-center rounded-lg text-steel-300 transition-colors hover:bg-white/[0.06] hover:text-steel-50"
+            aria-label="Back to scenes"
+          >
+            <ChevronLeft className="size-5" />
+          </Link>
+          <Logo />
+          <div className="ml-auto flex items-center gap-2">
+            <ShortcutHint />
+            <Button variant="destructive" onClick={openStudio} title="Record a duet (R)" className="h-10 rounded-lg px-4 shadow-[0_8px_30px_-8px_rgba(229,72,77,.6)]">
+              <CircleDot /> Record
+            </Button>
+          </div>
+        </div>
+      </header>
+
+      <main className="mx-auto flex min-h-0 w-full max-w-[1680px] flex-1 flex-col gap-5 pb-5 pt-0 sm:px-6 sm:pt-6 lg:flex-row lg:gap-7 lg:pb-6">
+        {/* Video + controls */}
+        <section className="scene-main-col flex shrink-0 flex-col gap-5">
+          <div className="sticky top-0 z-10 bg-void sm:static">
+            <VideoPlayer scene={scene} player={player} cues={cues} loop={loop} className="rounded-none border-x-0 sm:rounded-xl sm:border-x" />
+          </div>
+
+          <div className="flex flex-col gap-5 px-4 sm:px-0">
+            <div className="flex flex-wrap items-start justify-between gap-3">
+              <div className="min-w-0">
+                <p className="text-xs font-semibold uppercase tracking-[0.08em] text-ember-500">
+                  {scene.show} <span className="text-ember-500/50">·</span> {scene.character}
+                </p>
+                <h1 className="mt-1.5 font-display text-4xl leading-[0.95] tracking-display text-steel-50 sm:text-5xl">{scene.title}</h1>
+              </div>
+              <DifficultyBadge difficulty={scene.difficulty} className="mt-0.5 px-3 py-1 text-xs" />
+            </div>
+
+            <div className="rounded-xl border border-white/[0.07] bg-night/70 p-2.5 sm:p-3">
+              <LoopControls loop={loop} disabled={cues.length === 0} />
+            </div>
+          </div>
+        </section>
+
+        {/* Script */}
+        <aside className="scene-script mx-4 flex h-[48vh] min-h-[272px] flex-col overflow-hidden rounded-xl border border-white/[0.07] bg-night/70 sm:mx-0 lg:min-h-0 lg:min-w-[456px] lg:flex-1">
+          <div className="flex h-14 shrink-0 items-center justify-between border-b border-white/[0.06] pl-5 pr-2">
+            <h2 className="font-display text-xl tracking-[0.12em] text-steel-100">Script</h2>
+            <ScriptNav clock={player.clock} cues={cues} onPrev={prevLine} onNext={nextLine} />
+          </div>
+          <SubtitlePanel
+            className="flex-1"
+            cues={cues}
+            clock={player.clock}
+            loading={subs.status === "loading"}
+            error={subs.error}
+            loopStatus={loop.status}
+            loopRepeats={loop.repeats}
+            onSelect={(i) => {
+              seekToCue(i);
+              if (loop.enabled) loop.enable(i);
+            }}
+          />
+        </aside>
+      </main>
+
+      <AnimatePresence>
+        {studio && (
+          <RecordStudio scene={scene} player={player} cues={cues} initialCueIndex={studio.cueIndex} onClose={() => setStudio(null)} />
+        )}
+      </AnimatePresence>
+    </div>
+  );
+}
+
+/** "3 / 30" line counter + previous/next line (same as ← / →). */
+function ScriptNav({ clock, cues, onPrev, onNext }: { clock: PlaybackClock; cues: CueLine[]; onPrev: () => void; onNext: () => void }) {
+  const current = useClock(clock, (t) => findCurrentCueIndex(cues, t));
+  const navBtn =
+    "grid size-8 place-items-center rounded-md text-steel-400 transition-colors hover:bg-white/[0.06] hover:text-steel-50 disabled:pointer-events-none disabled:opacity-30";
+  return (
+    <div className="flex items-center gap-1">
+      <ListOrdered className="mr-1 size-4 text-steel-500" aria-hidden />
+      <span className="mr-1 font-mono text-[13px] tabular-nums text-steel-300" aria-live="polite">
+        {cues.length ? current + 1 : 0} <span className="text-steel-600">/</span> {cues.length}
+      </span>
+      <button type="button" className={navBtn} onClick={onPrev} disabled={cues.length === 0} aria-label="Previous line (←)" title="Previous line (←)">
+        <ChevronUp className="size-4" />
+      </button>
+      <button type="button" className={navBtn} onClick={onNext} disabled={cues.length === 0} aria-label="Next line (→)" title="Next line (→)">
+        <ChevronDown className="size-4" />
+      </button>
+    </div>
+  );
+}
+
+function ShortcutHint() {
+  return (
+    <div className="group relative hidden md:block">
+      <span className="grid size-10 place-items-center rounded-lg text-steel-500 transition-colors hover:bg-white/[0.06] hover:text-steel-200" tabIndex={0} aria-label="Keyboard shortcuts">
+        <Keyboard className="size-4" />
+      </span>
+      <div className="glass invisible absolute right-0 top-12 z-30 w-56 rounded-lg p-3 text-xs opacity-0 transition-all group-focus-within:visible group-focus-within:opacity-100 group-hover:visible group-hover:opacity-100">
+        {[
+          ["Space", "Play / pause"],
+          ["← →", "Previous / next line"],
+          ["L", "Loop current line"],
+          ["R", "Record duet"],
+        ].map(([k, v]) => (
+          <div key={k} className="flex items-center justify-between py-1 text-steel-300">
+            {v}
+            <kbd className="rounded border border-white/10 bg-white/[0.04] px-1.5 font-mono text-[10px] text-steel-200">{k}</kbd>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
