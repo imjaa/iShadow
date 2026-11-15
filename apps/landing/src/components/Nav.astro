@@ -1,0 +1,14 @@
+---
+import { APP_URL } from "../config";
+import Logo from "./Logo.astro";
+---
+
+<header class="absolute inset-x-0 top-0 z-30">
+  <nav class="mx-auto flex h-20 max-w-page items-center justify-between px-5 sm:px-8" aria-label="Main">
+    <Logo />
+    <div class="flex items-center gap-6 sm:gap-8">
+      <a href="#how-it-works" class="hidden text-[15px] text-steel-300 transition-colors hover:text-steel-50 sm:block">How it works</a>
+      <a href={APP_URL} class="btn-primary h-10 px-5 text-sm">Get started</a>
+    </div>
+  </nav>
+</header>
