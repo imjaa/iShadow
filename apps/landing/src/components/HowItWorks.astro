@@ -1,0 +1,31 @@
+---
+import Icon from "./Icon.astro";
+
+const steps = [
+  { n: 1, title: "Watch", body: "Pick a scene and watch it with synced subtitles.", icon: "play" },
+  { n: 2, title: "Shadow", body: "Speak along line by line. Loop and slow down any line.", icon: "mic" },
+  { n: 3, title: "Record & share", body: "Record a duet with your camera and download it for TikTok.", icon: "share" },
+] as const;
+---
+
+<section id="how-it-works" class="mx-auto max-w-page scroll-mt-8 px-5 py-10 sm:px-8 sm:py-12" aria-labelledby="how-title">
+  <div class="mb-10 flex items-center gap-6">
+    <span class="h-px flex-1 bg-gradient-to-r from-transparent to-rune"></span>
+    <h2 id="how-title" class="display text-5xl sm:text-6xl">How it works</h2>
+    <span class="h-px flex-1 bg-gradient-to-l from-transparent to-rune"></span>
+  </div>
+  <ol class="grid gap-4 md:grid-cols-3 md:gap-5">
+    {steps.map((s) => (
+      <li class="glass-card group relative flex gap-3 p-6 transition-colors hover:border-ember-500/30">
+        <div class="flex-1">
+          <div class="flex items-center gap-3.5">
+            <span class="grid size-8 shrink-0 place-items-center rounded-full bg-ember-500 text-lg font-bold text-void">{s.n}</span>
+            <h3 class="whitespace-nowrap text-xl font-semibold text-steel-50">{s.title}</h3>
+          </div>
+          <p class="mt-4 leading-relaxed text-steel-400">{s.body}</p>
+        </div>
+        <Icon name={s.icon} class="size-8 shrink-0 text-steel-400 transition-colors group-hover:text-ember-400" strokeWidth={1.5} />
+      </li>
+    ))}
+  </ol>
+</section>

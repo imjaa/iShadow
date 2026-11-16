@@ -1,0 +1,16 @@
+---
+import Logo from "./Logo.astro";
+const year = new Date().getFullYear();
+---
+
+<footer class="mt-6 border-t border-white/[0.06]">
+  <div class="mx-auto flex max-w-page flex-col items-center gap-4 px-5 py-8 text-sm text-steel-500 sm:flex-row sm:justify-between sm:px-8">
+    <Logo class="text-2xl" />
+    <p>© {year} ShadowSpeak</p>
+    <nav class="flex items-center gap-2" aria-label="Legal">
+      <a href="/privacy" class="hover:text-steel-200">Privacy</a>
+      <span aria-hidden="true">·</span>
+      <a href="/terms" class="hover:text-steel-200">Terms</a>
+    </nav>
+  </div>
+</footer>
