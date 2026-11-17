@@ -1,5 +1,5 @@
 import { AnimatePresence } from "framer-motion";
-import { ChevronDown, ChevronLeft, ChevronUp, CircleDot, Keyboard, ListOrdered } from "lucide-react";
+import { ChevronDown, ChevronLeft, ChevronUp, CircleDot, Keyboard } from "lucide-react";
 import { useCallback, useState } from "react";
 import { useClock, type PlaybackClock } from "@/lib/playback-clock";
 import { Link, useParams } from "react-router";
@@ -9,11 +9,12 @@ import { useLoopLine } from "@/hooks/useLoopLine";
 import { usePlayer } from "@/hooks/usePlayer";
 import { useScene } from "@/hooks/useScene";
 import { useSubtitles } from "@/hooks/useSubtitles";
+import { cn } from "@/lib/utils";
 import { parseYouTubeId } from "@/lib/youtube";
 import { ErrorState } from "@/components/ErrorState";
 import { LoopControls } from "@/components/LoopControls";
 import { Logo } from "@/components/Logo";
-import { VideoPlayer } from "@/components/player/VideoPlayer";
+import { type DockRect, VideoPlayer } from "@/components/player/VideoPlayer";
 import { RecordStudio } from "@/components/record/RecordStudio";
 import { SubtitlePanel } from "@/components/subtitles/SubtitlePanel";
 import { DifficultyBadge } from "@/components/ui/badge";
@@ -48,6 +49,8 @@ function SceneView({ scene }: { scene: Scene }) {
   const player = usePlayer({ durationHint: scene.durationSec, youtubeId: parseYouTubeId(scene.videoUrl) });
   const loop = useLoopLine(player, cues);
   const [studio, setStudio] = useState<{ cueIndex: number } | null>(null);
+  /** Set while the duet studio pins the player over its "Live scene" slot (YouTube tab capture). */
+  const [dock, setDock] = useState<DockRect | null>(null);
 
   const seekToCue = useCallback(
     (i: number) => {
@@ -110,8 +113,12 @@ function SceneView({ scene }: { scene: Scene }) {
       <main className="mx-auto flex min-h-0 w-full max-w-[1680px] flex-1 flex-col gap-5 pb-5 pt-0 sm:px-6 sm:pt-6 lg:flex-row lg:gap-7 lg:pb-6">
         {/* Video + controls */}
         <section className="scene-main-col flex shrink-0 flex-col gap-5">
-          <div className="sticky top-0 z-10 bg-void sm:static">
-            <VideoPlayer scene={scene} player={player} cues={cues} loop={loop} className="rounded-none border-x-0 sm:rounded-xl sm:border-x" />
+          {/*
+            Careful with z-index here: a flex item with a z-index creates a stacking context even
+            when it isn't positioned, which would trap the docked player (z-70) below the studio (z-50).
+          */}
+          <div className={cn("sticky top-0 bg-void sm:static", dock ? "z-auto" : "z-10 sm:z-auto")}>
+            <VideoPlayer scene={scene} player={player} cues={cues} loop={loop} dock={dock} className="rounded-none border-x-0 sm:rounded-xl sm:border-x" />
           </div>
 
           <div className="flex flex-col gap-5 px-4 sm:px-0">
@@ -155,7 +162,17 @@ function SceneView({ scene }: { scene: Scene }) {
 
       <AnimatePresence>
         {studio && (
-          <RecordStudio scene={scene} player={player} cues={cues} initialCueIndex={studio.cueIndex} onClose={() => setStudio(null)} />
+          <RecordStudio
+            scene={scene}
+            player={player}
+            cues={cues}
+            initialCueIndex={studio.cueIndex}
+            onDockChange={setDock}
+            onClose={() => {
+              setDock(null);
+              setStudio(null);
+            }}
+          />
         )}
       </AnimatePresence>
     </div>
@@ -169,7 +186,6 @@ function ScriptNav({ clock, cues, onPrev, onNext }: { clock: PlaybackClock; cues
     "grid size-8 place-items-center rounded-md text-steel-400 transition-colors hover:bg-white/[0.06] hover:text-steel-50 disabled:pointer-events-none disabled:opacity-30";
   return (
     <div className="flex items-center gap-1">
-      <ListOrdered className="mr-1 size-4 text-steel-500" aria-hidden />
       <span className="mr-1 font-mono text-[13px] tabular-nums text-steel-300" aria-live="polite">
         {cues.length ? current + 1 : 0} <span className="text-steel-600">/</span> {cues.length}
       </span>

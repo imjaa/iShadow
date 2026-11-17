@@ -1,18 +1,22 @@
 import { motion } from "framer-motion";
-import { AlertTriangle, Camera, Circle, FlipHorizontal2, Headphones, Square, X } from "lucide-react";
+import { AlertTriangle, Camera, Circle, FlipHorizontal2, Headphones, MonitorUp, Square, X } from "lucide-react";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { type CueLine, type Scene, formatTime } from "@shadowspeak/shared";
 import { useDuetRecorder } from "@/hooks/useDuetRecorder";
 import { useKeyboardShortcuts } from "@/hooks/useKeyboardShortcuts";
 import type { PlayerHandle } from "@/hooks/usePlayer";
+import { useTabCapture } from "@/hooks/useTabCapture";
 import { useUserMedia } from "@/hooks/useUserMedia";
-import { checkRecordingSupport } from "@/lib/media-support";
+import { canCaptureTab, checkRecordingSupport } from "@/lib/media-support";
 import type { DuetLayout } from "@/recording/compositor";
 import { cn } from "@/lib/utils";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Segmented } from "@/components/ui/segmented";
+import type { DockRect } from "@/components/player/VideoPlayer";
+import { Dropdown } from "@/components/ui/dropdown";
 import { Countdown } from "./Countdown";
+import { MicMeter } from "./MicMeter";
 import { LayoutPicker } from "./LayoutPicker";
 import { RecordingPreview } from "./RecordingPreview";
 
@@ -22,12 +26,15 @@ export function RecordStudio({
   cues,
   initialCueIndex,
   onClose,
+  onDockChange,
 }: {
   scene: Scene;
   player: PlayerHandle;
   cues: CueLine[];
   initialCueIndex: number;
   onClose: () => void;
+  /** Where the page's YouTube player should be pinned (the "Live scene" slot), or null. */
+  onDockChange: (rect: DockRect | null) => void;
 }) {
   const support = useMemo(checkRecordingSupport, []);
   const media = useUserMedia();
@@ -35,6 +42,12 @@ export function RecordStudio({
   const [layout, setLayout] = useState<DuetLayout>("split");
   const [mirror, setMirror] = useState(true);
   const [startFrom, setStartFrom] = useState<"beginning" | "line">(initialCueIndex > 0 ? "line" : "beginning");
+
+  const tabCapture = useTabCapture();
+  const [skipCapture, setSkipCapture] = useState(false);
+  /** YouTube scene in a browser that can capture this tab → record the real picture + sound. */
+  const captureMode = player.mode === "youtube" && canCaptureTab() && !skipCapture;
+  const capture = tabCapture.state.status === "active" ? tabCapture.state : null;
 
   const ready = media.state.status === "ready" ? media.state : null;
   const recorder = useDuetRecorder({
@@ -46,6 +59,7 @@ export function RecordStudio({
     micStream: ready?.hasAudio ? ready.stream : null,
     posterUrl: scene.posterUrl,
     mimeType: support.ok ? support.mimeType : "",
+    sceneCapture: captureMode ? capture : null,
   });
   const busy = recorder.phase === "countdown" || recorder.phase === "recording";
 
@@ -62,24 +76,56 @@ export function RecordStudio({
     }
   }, [camEl, ready]);
 
+  // Pin the page's YouTube player over the "Live scene" slot (tab capture records what's on screen).
+  const [slotEl, setSlotEl] = useState<HTMLDivElement | null>(null);
+  useEffect(() => {
+    if (!slotEl) return;
+    const update = () => {
+      const r = slotEl.getBoundingClientRect();
+      onDockChange({ left: r.left, top: r.top, width: r.width, height: r.height });
+    };
+    update();
+    const raf = requestAnimationFrame(update);
+    const ro = new ResizeObserver(update);
+    ro.observe(slotEl);
+    window.addEventListener("resize", update);
+    window.addEventListener("scroll", update, true); // the studio body scrolls on small screens
+    return () => {
+      cancelAnimationFrame(raf);
+      ro.disconnect();
+      window.removeEventListener("resize", update);
+      window.removeEventListener("scroll", update, true);
+      onDockChange(null);
+    };
+  }, [slotEl, onDockChange]);
+
   const close = useCallback(() => {
     recorder.stop();
+    tabCapture.stop();
+    onDockChange(null);
     media.stop();
     player.pause();
     onClose();
-  }, [recorder, media, player, onClose]);
+  }, [recorder, tabCapture, media, player, onClose, onDockChange]);
 
   const startCue = cues[initialCueIndex];
   const fromTime = startFrom === "line" && startCue ? startCue.start : 0;
   const canRecord = support.ok && !!ready;
 
-  const toggleRecord = useCallback(() => {
-    if (recorder.phase === "recording" || recorder.phase === "countdown") recorder.stop();
-    else if (canRecord && recorder.phase !== "done") void recorder.start(fromTime);
-  }, [recorder, canRecord, fromTime]);
+  const toggleRecord = useCallback(async () => {
+    if (recorder.phase === "recording" || recorder.phase === "countdown") return recorder.stop();
+    if (!canRecord || recorder.phase === "done") return;
+    if (captureMode) {
+      // Must run inside this click/keypress: Chrome asks to share the tab (only the first time).
+      const cap = await tabCapture.ensure(player.frameRef.current);
+      if (!cap) return; // cancelled / wrong tab → message shown below the Record button
+      return void recorder.start(fromTime, cap);
+    }
+    void recorder.start(fromTime);
+  }, [recorder, canRecord, fromTime, captureMode, tabCapture, player.frameRef]);
 
   useKeyboardShortcuts({
-    KeyR: toggleRecord,
+    KeyR: () => void toggleRecord(),
     Escape: () => (busy ? recorder.stop() : close()),
     Space: () => {}, // swallow so the page player doesn't toggle behind the studio
   });
@@ -143,7 +189,7 @@ export function RecordStudio({
         </div>
 
         {/* Controls */}
-        <aside className="flex w-full max-w-sm shrink-0 flex-col gap-5 lg:py-2">
+        <aside className={cn("flex w-full shrink-0 flex-col gap-5 lg:py-2", captureMode ? "max-w-xl" : "max-w-sm")}>
           {recorder.phase === "done" && recorder.recording ? (
             <>
               <Section title="Your take">
@@ -152,6 +198,19 @@ export function RecordStudio({
             </>
           ) : (
             <>
+              {captureMode && (
+                <Section title="Live scene">
+                  {/* The page's YouTube player is pinned over this box; this area is what gets recorded. */}
+                  <div ref={setSlotEl} className="aspect-video w-full rounded-lg bg-black ring-1 ring-white/[0.08]" />
+                  <p className="mt-2 text-[11px] text-steel-500">
+                    {capture
+                      ? capture.audio
+                        ? "Sharing this tab: the scene's picture and sound go into your duet."
+                        : "Sharing this tab without audio: your take won't have the scene's sound."
+                      : "This area is captured into your duet when you press Record."}
+                  </p>
+                </Section>
+              )}
               <Section title="Layout">
                 <LayoutPicker value={layout} onChange={setLayout} disabled={busy} />
               </Section>
@@ -167,10 +226,27 @@ export function RecordStudio({
                 />
                 {startFrom === "line" && startCue && <p className="mt-2 line-clamp-2 text-xs italic text-steel-500">“{startCue.text}”</p>}
               </Section>
-              <Section title="Camera">
-                <Button variant={mirror ? "secondary" : "outline"} size="sm" onClick={() => setMirror((m) => !m)} disabled={busy}>
-                  <FlipHorizontal2 /> Mirror {mirror ? "on" : "off"}
-                </Button>
+              <Section title="Camera & microphone">
+                <div className="flex flex-wrap items-center gap-2">
+                  <Button variant={mirror ? "secondary" : "outline"} size="sm" onClick={() => setMirror((m) => !m)} disabled={busy}>
+                    <FlipHorizontal2 /> Mirror {mirror ? "on" : "off"}
+                  </Button>
+                  {media.mics.length > 0 && (
+                    <Dropdown
+                      side="bottom"
+                      aria-label="Microphone"
+                      label="Mic"
+                      disabled={busy}
+                      value={media.micId ?? media.mics[0]!.deviceId}
+                      onChange={media.selectMic}
+                      options={media.mics.map((d, i) => ({
+                        value: d.deviceId,
+                        label: <span className="inline-block max-w-[14rem] truncate align-bottom">{d.label || `Microphone ${i + 1}`}</span>,
+                      }))}
+                    />
+                  )}
+                </div>
+                {ready?.hasAudio && <MicMeter stream={ready.stream} className="mt-3" />}
                 {ready && (!ready.hasVideo || !ready.hasAudio) && (
                   <p className="mt-2 text-xs text-ember-400">
                     {!ready.hasVideo ? "No camera found: recording audio only." : "No microphone found: recording video only."}
@@ -183,13 +259,39 @@ export function RecordStudio({
                 Wear headphones so the scene audio doesn't leak into your mic.
                 {player.mode === "demo" && " (Demo mode: no scene audio yet.)"}
               </div>
-              {player.mode === "youtube" && (
+              {captureMode && !capture && (
+                <div className="flex items-start gap-2 rounded-lg border border-white/[0.08] bg-white/[0.03] p-3 text-xs text-steel-300">
+                  <MonitorUp className="mt-0.5 size-4 shrink-0 text-ember-400" />
+                  <span>
+                    When you press Record, Chrome asks to share this tab. Choose <b className="text-steel-100">This tab</b> and keep{" "}
+                    <b className="text-steel-100">Also share tab audio</b> on. That's how the scene's picture and sound get into your duet.
+                  </span>
+                </div>
+              )}
+              {capture && !capture.audio && (
                 <div className="flex items-start gap-2 rounded-lg border border-ember-500/25 bg-ember-500/[0.06] p-3 text-xs text-steel-300">
                   <AlertTriangle className="mt-0.5 size-4 shrink-0 text-ember-500" />
                   <span>
-                    This scene streams from YouTube, and browsers don't let a page capture a YouTube player's picture or sound.
-                    Your take will show the poster plus your camera and voice. For a full duet export, add the clip as{" "}
-                    <code className="text-ember-400">video.mp4</code>.
+                    Tab audio isn't being shared. Click <b className="text-steel-100">Stop sharing</b> in Chrome's bar, then press Record again
+                    with "Also share tab audio" on.
+                  </span>
+                </div>
+              )}
+              {captureMode && tabCapture.state.status === "error" && (
+                <div className="rounded-lg border border-blood/30 bg-blood/[0.07] p-3 text-xs text-steel-300">
+                  <p>{tabCapture.state.message}</p>
+                  <button type="button" onClick={() => setSkipCapture(true)} className="mt-2 text-steel-400 underline underline-offset-2 hover:text-steel-100">
+                    Record without the scene's video and sound instead
+                  </button>
+                </div>
+              )}
+              {player.mode === "youtube" && !captureMode && (
+                <div className="flex items-start gap-2 rounded-lg border border-ember-500/25 bg-ember-500/[0.06] p-3 text-xs text-steel-300">
+                  <AlertTriangle className="mt-0.5 size-4 shrink-0 text-ember-500" />
+                  <span>
+                    {skipCapture
+                      ? "Recording without the scene: your take will show the poster plus your camera and voice."
+                      : "Recording a YouTube scene's picture and sound needs desktop Chrome or Edge. Here your take will show the poster plus your camera and voice."}
                   </span>
                 </div>
               )}
@@ -198,8 +300,8 @@ export function RecordStudio({
               <Button
                 size="lg"
                 variant={busy ? "secondary" : "destructive"}
-                onClick={toggleRecord}
-                disabled={!canRecord}
+                onClick={() => void toggleRecord()}
+                disabled={!canRecord || tabCapture.state.status === "requesting"}
                 className="h-14 text-base"
               >
                 {busy ? <Square className="fill-current" /> : <Circle className="fill-current" />}

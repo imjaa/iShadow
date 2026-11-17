@@ -8,30 +8,61 @@ import { parseYouTubeId } from "@/lib/youtube";
 import { PlayerControls } from "./PlayerControls";
 import { YourTurnOverlay } from "./YourTurnOverlay";
 
+/** Viewport rect the picture frame is pinned to while docked in the duet studio. */
+export interface DockRect {
+  left: number;
+  top: number;
+  width: number;
+  height: number;
+}
+
 export function VideoPlayer({
   scene,
   player,
   cues,
   loop,
+  dock,
   className,
 }: {
   scene: Scene;
   player: PlayerHandle;
   cues: CueLine[];
   loop: LoopHandle;
+  /**
+   * When set, the picture frame is pinned (position: fixed) over the studio's
+   * "Live scene" slot so tab capture can record it. We reposition it instead of
+   * moving it in the DOM, which would reload the YouTube iframe. Our own overlays
+   * are hidden so they aren't captured.
+   */
+  dock?: DockRect | null;
   className?: string;
 }) {
   const isYouTube = parseYouTubeId(scene.videoUrl) !== null;
+  const docked = !!dock;
 
   return (
     <div className={cn("overflow-hidden rounded-xl border border-white/[0.07] bg-night shadow-[0_24px_60px_-30px_rgba(0,0,0,.9)]", className)}>
-    <div className="group relative aspect-video w-full cursor-pointer overflow-hidden bg-black" onClick={player.toggle}>
+    {/* placeholder keeps the page layout steady while the frame is docked */}
+    <div className="relative aspect-video w-full bg-black">
+    <div
+      ref={player.frameRef}
+      className={cn("group absolute inset-0 cursor-pointer overflow-hidden bg-black", docked && "pointer-events-none rounded-lg")}
+      style={dock ? { position: "fixed", left: dock.left, top: dock.top, width: dock.width, height: dock.height, zIndex: 70 } : undefined}
+      onClick={player.toggle}
+    >
       {isYouTube ? (
-        // The iframe ignores pointer events so clicks reach our own overlay controls.
+        /*
+          YouTube draws its own overlays inside the iframe (title bar, Share, Watch later,
+          "More videos", logo). We can't style them, so we hide them by cropping: the iframe
+          is taller than this 16:9 frame, YouTube letterboxes the picture exactly into our
+          frame, and its top/bottom overlays fall outside our overflow-hidden box.
+          pointer-events-none means YouTube's hover UI never appears and clicks reach our controls.
+        */
         <div
           ref={player.ytHostRef}
           className={cn(
-            "pointer-events-none absolute inset-0 [&_iframe]:absolute [&_iframe]:inset-0 [&_iframe]:size-full",
+            "pointer-events-none absolute inset-0 overflow-hidden",
+            "[&_iframe]:absolute [&_iframe]:inset-x-0 [&_iframe]:top-[-140px] [&_iframe]:h-[calc(100%_+_280px)] [&_iframe]:w-full",
             player.mode === "demo" && "invisible",
           )}
         />
@@ -47,6 +78,13 @@ export function VideoPlayer({
         disablePictureInPicture
         className={cn("absolute inset-0 size-full object-contain", player.mode === "demo" && "invisible")}
       />
+      )}
+
+      {!docked && (
+        <>
+      {/* If YouTube still reaches its end screen, cover it with the thumbnail. */}
+      {isYouTube && player.mode === "youtube" && player.ytEnded && (
+        <img src={scene.posterUrl} alt="" className="absolute inset-0 size-full object-cover" />
       )}
 
       {player.mode === "demo" && (
@@ -90,14 +128,17 @@ export function VideoPlayer({
             transition={{ duration: 0.18 }}
             className="pointer-events-none absolute inset-0 grid place-items-center"
           >
-            <div className="glass grid size-16 place-items-center rounded-full sm:size-20">
-              <Play className="ml-1 size-7 fill-steel-50 text-steel-50 sm:size-8" />
+            <div className="grid size-20 place-items-center rounded-full border border-white/10 bg-void/85 shadow-[0_10px_40px_rgba(0,0,0,.6)] backdrop-blur-xl sm:size-28">
+              <Play className="ml-1.5 size-8 fill-steel-50 text-steel-50 sm:size-11" />
             </div>
           </motion.div>
         )}
       </AnimatePresence>
 
       <YourTurnOverlay loop={loop} />
+        </>
+      )}
+    </div>
     </div>
 
     {/* controls live under the picture, not over it */}

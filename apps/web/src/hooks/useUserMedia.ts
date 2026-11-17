@@ -37,8 +37,28 @@ function classify(err: unknown): { kind: UserMediaErrorKind; message: string } {
  * Camera + mic, with graceful fallbacks: if one device is missing, continue
  * with the other (audio-only or video-only).
  */
+const MIC_KEY = "shadowspeak.micId";
+const loadMic = () => {
+  try {
+    return localStorage.getItem(MIC_KEY) ?? undefined;
+  } catch {
+    return undefined;
+  }
+};
+const saveMic = (id: string) => {
+  try {
+    localStorage.setItem(MIC_KEY, id);
+  } catch {
+    /* storage unavailable: just don't remember */
+  }
+};
+
 export function useUserMedia() {
   const [state, setState] = useState<UserMediaState>({ status: "idle" });
+  /** Available microphones (labels are only filled in after permission is granted). */
+  const [mics, setMics] = useState<MediaDeviceInfo[]>([]);
+  /** The microphone actually in use. */
+  const [micId, setMicId] = useState<string | undefined>(undefined);
   const streamRef = useRef<MediaStream | null>(null);
   const reqId = useRef(0);
 
@@ -49,7 +69,8 @@ export function useUserMedia() {
     setState({ status: "idle" });
   }, []);
 
-  const start = useCallback(async () => {
+  /** `audioDeviceId`: a specific microphone; defaults to the last one the user picked. */
+  const start = useCallback(async (audioDeviceId: string | undefined = loadMic()) => {
     const id = ++reqId.current;
     if (!window.isSecureContext) return setState({ status: "error", kind: "insecure", message: "Camera access needs HTTPS (or localhost)." });
     if (!navigator.mediaDevices?.getUserMedia)
@@ -58,7 +79,11 @@ export function useUserMedia() {
     setState({ status: "requesting" });
     let stream: MediaStream | null = null;
     let lastErr: unknown;
-    for (const constraints of [{ video: VIDEO, audio: AUDIO }, { audio: AUDIO }, { video: VIDEO }]) {
+    const audio: MediaTrackConstraints = audioDeviceId ? { ...AUDIO, deviceId: { exact: audioDeviceId } } : AUDIO;
+    const attempts: MediaStreamConstraints[] = [{ video: VIDEO, audio }, { audio }, { video: VIDEO }];
+    // A remembered mic that's been unplugged: fall back to the system default.
+    if (audioDeviceId) attempts.push({ video: VIDEO, audio: AUDIO });
+    for (const constraints of attempts) {
       try {
         stream = await navigator.mediaDevices.getUserMedia(constraints);
         break;
@@ -78,6 +103,11 @@ export function useUserMedia() {
 
     streamRef.current?.getTracks().forEach((t) => t.stop());
     streamRef.current = stream;
+    setMicId(stream.getAudioTracks()[0]?.getSettings().deviceId);
+    navigator.mediaDevices
+      .enumerateDevices()
+      .then((all) => setMics(all.filter((d) => d.kind === "audioinput" && d.deviceId)))
+      .catch(() => {});
     setState({
       status: "ready",
       stream,
@@ -86,7 +116,26 @@ export function useUserMedia() {
     });
   }, []);
 
+  /** Switch to another microphone (keeps the camera; re-requests the stream). */
+  const selectMic = useCallback(
+    (deviceId: string) => {
+      saveMic(deviceId);
+      void start(deviceId);
+    },
+    [start],
+  );
+
+  // Keep the list fresh when headsets are plugged in or out.
+  useEffect(() => {
+    const md = navigator.mediaDevices;
+    if (!md?.addEventListener) return;
+    const refresh = () =>
+      md.enumerateDevices().then((all) => setMics(all.filter((d) => d.kind === "audioinput" && d.deviceId))).catch(() => {});
+    md.addEventListener("devicechange", refresh);
+    return () => md.removeEventListener("devicechange", refresh);
+  }, []);
+
   useEffect(() => stop, [stop]);
 
-  return { state, start, stop };
+  return { state, start, stop, mics, micId, selectMic };
 }

@@ -27,6 +27,8 @@ export interface AudioMix {
 export async function createAudioMix(opts: {
   sceneEl?: HTMLMediaElement | null;
   micStream?: MediaStream | null;
+  /** Scene audio from a tab capture (YouTube scenes). Recorded only; the user already hears it. */
+  sceneStream?: MediaStream | null;
   sceneGain?: number;
   micGain?: number;
 }): Promise<AudioMix> {
@@ -45,6 +47,14 @@ export async function createAudioMix(opts: {
     g.gain.value = opts.sceneGain ?? 0.9;
     src.connect(g).connect(dest);
     nodes.push(g);
+  }
+
+  if (opts.sceneStream && opts.sceneStream.getAudioTracks().length > 0) {
+    const tab = ctx.createMediaStreamSource(opts.sceneStream);
+    const g = ctx.createGain();
+    g.gain.value = opts.sceneGain ?? 0.9;
+    tab.connect(g).connect(dest); // not to speakers: the tab is already playing it
+    nodes.push(tab, g);
   }
 
   if (opts.micStream && opts.micStream.getAudioTracks().length > 0) {

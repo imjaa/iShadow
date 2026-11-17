@@ -32,3 +32,18 @@ export function checkRecordingSupport(): SupportResult {
   if (reasons.length === 0 && mimeType === null) reasons.push("This browser can't record any video format we support.");
   return reasons.length ? { ok: false, reasons } : { ok: true, mimeType: mimeType ?? "" };
 }
+
+/**
+ * Can we record a YouTube scene's picture + sound? Needs current-tab capture
+ * with Region Capture (crop to an element), which only desktop Chrome/Edge have.
+ */
+export function canCaptureTab(): boolean {
+  return (
+    typeof window !== "undefined" &&
+    "CropTarget" in window &&
+    typeof navigator.mediaDevices?.getDisplayMedia === "function" &&
+    // cropTo lives on Chrome's capture-specific track type, not on MediaStreamTrack.
+    typeof (window as { BrowserCaptureMediaStreamTrack?: { prototype: { cropTo?: unknown } } }).BrowserCaptureMediaStreamTrack
+      ?.prototype.cropTo === "function"
+  );
+}

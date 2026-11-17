@@ -3,6 +3,7 @@ import { type CueLine, findActiveCueIndex } from "@shadowspeak/shared";
 import { createAudioMix, type AudioMix } from "@/recording/audio-mix";
 import { type DuetLayout, OUT_FPS, OUT_H, OUT_W, drawFrame, sourceFrom } from "@/recording/compositor";
 import type { PlayerHandle } from "./usePlayer";
+import type { TabCapture } from "./useTabCapture";
 
 export type RecorderPhase = "idle" | "countdown" | "recording" | "done";
 
@@ -22,6 +23,8 @@ interface Options {
   micStream: MediaStream | null;
   posterUrl: string;
   mimeType: string;
+  /** Live capture of the YouTube player (tab capture). Replaces the poster when present. */
+  sceneCapture: TabCapture | null;
 }
 
 const MAX_RECORDING_SEC = 5 * 60;
@@ -49,6 +52,10 @@ export function useDuetRecorder(opts: Options) {
   const prevRateRef = useRef(1);
   const cancelCountdown = useRef<(() => void) | null>(null);
   const posterRef = useRef<HTMLImageElement | null>(null);
+  const captureRef = useRef<TabCapture | null>(opts.sceneCapture);
+  useEffect(() => {
+    captureRef.current = opts.sceneCapture;
+  }, [opts.sceneCapture]);
 
   const setPhaseBoth = (p: RecorderPhase) => {
     phaseRef.current = p;
@@ -89,7 +96,9 @@ export function useDuetRecorder(opts: Options) {
       if (!ctx) return;
       const o = optsRef.current;
       const t = o.player.clock.getTime();
-      const sceneEl = o.player.mode === "video" ? o.player.videoRef.current : posterRef.current;
+      // Scene source: the real <video>, else the live YouTube tab capture, else the poster.
+      const sceneEl =
+        o.player.mode === "video" ? o.player.videoRef.current : (captureRef.current?.video ?? posterRef.current);
       const idx = findActiveCueIndex(o.cues, t);
       const cue = idx >= 0 ? o.cues[idx]! : null;
       drawFrame(ctx, {
@@ -105,7 +114,8 @@ export function useDuetRecorder(opts: Options) {
         const secs = (performance.now() - startedAtRef.current) / 1000;
         setElapsed(Math.floor(secs));
         const m = o.player.getMedia();
-        const ended = m ? m.paused && t >= o.player.duration - 0.15 : false;
+        // YouTube is paused a moment before its end (end-screen guard), so allow some slack.
+        const ended = m ? m.paused && t >= o.player.duration - 0.6 : false;
         if (ended || secs > MAX_RECORDING_SEC) stop();
       }
     };
@@ -113,11 +123,13 @@ export function useDuetRecorder(opts: Options) {
     return () => cancelAnimationFrame(raf);
   }, [stop]);
 
-  const start = useCallback(async (fromTime: number) => {
+  /** `capture`: a tab capture obtained in the same click, before React has re-rendered. */
+  const start = useCallback(async (fromTime: number, capture?: TabCapture | null) => {
     if (phaseRef.current === "countdown" || phaseRef.current === "recording") return;
     const o = optsRef.current;
     const canvas = canvasRef.current;
     if (!canvas) return;
+    if (capture) captureRef.current = capture;
     setError(null);
     if (recording) URL.revokeObjectURL(recording.url);
     setRecording(null);
@@ -127,6 +139,7 @@ export function useDuetRecorder(opts: Options) {
       mixRef.current?.dispose();
       mixRef.current = await createAudioMix({
         sceneEl: o.player.mode === "video" ? o.player.videoRef.current : null,
+        sceneStream: o.player.mode === "video" ? null : (captureRef.current?.audio ?? null),
         micStream: o.micStream,
       });
     } catch (err) {

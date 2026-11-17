@@ -40,6 +40,12 @@ declare global {
   }
 }
 
+/**
+ * Pause this many seconds before the end. If the video actually reaches its end,
+ * YouTube covers it with an end screen of suggested videos we can't hide.
+ */
+export const END_GUARD_SEC = 0.35;
+
 export const YT_STATE = { UNSTARTED: -1, ENDED: 0, PLAYING: 1, PAUSED: 2, BUFFERING: 3, CUED: 5 } as const;
 
 /** Extract the video id from youtu.be / watch?v= / embed / shorts URLs. */
@@ -156,6 +162,8 @@ export class YouTubeMedia implements MediaLike {
   }
 
   play() {
+    // We stop just short of the end (see END_GUARD_SEC), so "play" from there restarts.
+    if (this.duration > 0 && this.currentTime >= this.duration - END_GUARD_SEC - 0.1) this.currentTime = 0;
     this.p.playVideo();
     return Promise.resolve();
   }

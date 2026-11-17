@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { type MediaLike, PlaybackClock, SimulatedMedia } from "@/lib/playback-clock";
-import { YT_STATE, YouTubeMedia, hideYouTubeCaptions, loadYouTubeApi } from "@/lib/youtube";
+import { END_GUARD_SEC, YT_STATE, YouTubeMedia, hideYouTubeCaptions, loadYouTubeApi } from "@/lib/youtube";
 
 export type PlayerMode = "loading" | "video" | "youtube" | "demo";
 export type SeekSource = "user" | "loop" | "record";
@@ -17,6 +17,8 @@ export function usePlayer({ durationHint, youtubeId }: { durationHint: number; y
   const videoRef = useRef<HTMLVideoElement>(null);
   /** Container the YouTube iframe is mounted into (YouTube mode only). */
   const ytHostRef = useRef<HTMLDivElement>(null);
+  /** The 16:9 picture frame (video/iframe + overlays). Tab capture crops to it. */
+  const frameRef = useRef<HTMLDivElement>(null);
   const ytRef = useRef<YouTubeMedia | null>(null);
   const demoRef = useRef<SimulatedMedia | null>(null);
   const clock = useMemo(() => new PlaybackClock(), []);
@@ -27,6 +29,8 @@ export function usePlayer({ durationHint, youtubeId }: { durationHint: number; y
   const [rate, setRateState] = useState(1);
   const [duration, setDuration] = useState(durationHint);
   const [isBuffering, setIsBuffering] = useState(false);
+  /** YouTube reached ENDED anyway (e.g. seek to the very end while playing): cover its end screen. */
+  const [ytEnded, setYtEnded] = useState(false);
   /** YouTube IFrame API error code, if the embed refused to play. */
   const [youtubeError, setYoutubeError] = useState<number | null>(null);
   const seekListeners = useRef(new Set<SeekListener>());
@@ -50,6 +54,8 @@ export function usePlayer({ durationHint, youtubeId }: { durationHint: number; y
       const m = getMedia();
       if (m) {
         if (m instanceof SimulatedMedia) m.tick();
+        // Never let YouTube reach its end screen (suggested-videos grid over the picture).
+        if (m instanceof YouTubeMedia && !m.paused && m.duration > 0 && m.currentTime >= m.duration - END_GUARD_SEC) m.pause();
         clock.set(m.currentTime);
         const playing = !m.paused;
         if (playing !== playingRef.current) {
@@ -108,6 +114,7 @@ export function usePlayer({ durationHint, youtubeId }: { durationHint: number; y
             },
             onStateChange: (e) => {
               setIsBuffering(e.data === YT_STATE.BUFFERING);
+              setYtEnded(e.data === YT_STATE.ENDED);
               if (e.data === YT_STATE.PLAYING || e.data === YT_STATE.BUFFERING) hideYouTubeCaptions(e.target);
               const d = e.target.getDuration();
               if (d > 0) setDuration(d);
@@ -211,7 +218,9 @@ export function usePlayer({ durationHint, youtubeId }: { durationHint: number; y
     () => ({
       videoRef,
       ytHostRef,
+      frameRef,
       youtubeError,
+      ytEnded,
       clock,
       mode,
       isPlaying,
@@ -226,7 +235,7 @@ export function usePlayer({ durationHint, youtubeId }: { durationHint: number; y
       setRate,
       onSeek,
     }),
-    [clock, mode, youtubeError, isPlaying, isBuffering, rate, duration, getMedia, play, pause, toggle, seek, setRate, onSeek],
+    [clock, mode, youtubeError, ytEnded, isPlaying, isBuffering, rate, duration, getMedia, play, pause, toggle, seek, setRate, onSeek],
   );
 }
 
