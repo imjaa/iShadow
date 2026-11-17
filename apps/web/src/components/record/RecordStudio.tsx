@@ -45,8 +45,11 @@ export function RecordStudio({
 
   const tabCapture = useTabCapture();
   const [skipCapture, setSkipCapture] = useState(false);
+  const isYouTube = player.mode === "youtube";
   /** YouTube scene in a browser that can capture this tab → record the real picture + sound. */
-  const captureMode = player.mode === "youtube" && canCaptureTab() && !skipCapture;
+  const captureMode = isYouTube && canCaptureTab() && !skipCapture;
+  /** Show live YouTube player in all browsers so the user can watch & shadow. */
+  const showLiveSlot = isYouTube;
   const capture = tabCapture.state.status === "active" ? tabCapture.state : null;
 
   const ready = media.state.status === "ready" ? media.state : null;
@@ -202,7 +205,7 @@ export function RecordStudio({
         </div>
 
         {/* Controls */}
-        <aside className={cn("flex w-full shrink-0 flex-col gap-5 lg:py-2", captureMode ? "max-w-xl" : "max-w-sm")}>
+        <aside className={cn("flex w-full shrink-0 flex-col gap-5 lg:py-2", showLiveSlot ? "max-w-xl" : "max-w-sm")}>
           {recorder.phase === "done" && recorder.recording ? (
             <>
               <Section title="Your take">
@@ -211,16 +214,18 @@ export function RecordStudio({
             </>
           ) : (
             <>
-              {captureMode && (
+              {showLiveSlot && (
                 <Section title="Live scene">
-                  {/* The page's YouTube player is pinned over this box; this area is what gets recorded. */}
+                  {/* The page's YouTube player is pinned over this box */}
                   <div ref={setSlotEl} className="aspect-video w-full rounded-lg bg-black ring-1 ring-white/[0.08]" />
                   <p className="mt-2 text-[11px] text-steel-500">
-                    {capture
-                      ? capture.audio
-                        ? "Sharing this tab: the scene's picture and sound go into your duet."
-                        : "Sharing this tab without audio: your take won't have the scene's sound."
-                      : "This area is captured into your duet when you press Record."}
+                    {captureMode
+                      ? capture
+                        ? capture.audio
+                          ? "Sharing this tab: the scene's picture and sound go into your duet."
+                          : "Sharing this tab without audio: your take won't have the scene's sound."
+                        : "This area is captured into your duet when you press Record."
+                      : "The scene plays here live for you to watch while recording."}
                   </p>
                 </Section>
               )}
@@ -298,13 +303,13 @@ export function RecordStudio({
                   </button>
                 </div>
               )}
-              {player.mode === "youtube" && !captureMode && (
+              {isYouTube && !captureMode && (
                 <div className="flex items-start gap-2 rounded-lg border border-ember-500/25 bg-ember-500/[0.06] p-3 text-xs text-steel-300">
                   <AlertTriangle className="mt-0.5 size-4 shrink-0 text-ember-500" />
                   <span>
                     {skipCapture
                       ? "Recording without the scene: your take will show the poster plus your camera and voice."
-                      : "Recording a YouTube scene's picture and sound needs desktop Chrome or Edge. Here your take will show the poster plus your camera and voice."}
+                      : "The scene plays live above for you to shadow. Due to browser restrictions, Firefox records the scene poster plus your camera and voice in the saved take (desktop Chrome/Edge supports full tab video capture)."}
                   </span>
                 </div>
               )}
