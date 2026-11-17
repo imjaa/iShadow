@@ -34,6 +34,10 @@ export function useTabCapture() {
   const activeRef = useRef<TabCapture | null>(null);
 
   const stop = useCallback(() => {
+    const videoTrack = streamRef.current?.getVideoTracks()[0] as CroppableTrack | undefined;
+    if (videoTrack?.cropTo) {
+      void videoTrack.cropTo(null).catch(() => {});
+    }
     streamRef.current?.getTracks().forEach((t) => t.stop());
     streamRef.current = null;
     activeRef.current = null;

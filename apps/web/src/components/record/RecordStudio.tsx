@@ -99,6 +99,15 @@ export function RecordStudio({
     };
   }, [slotEl, onDockChange]);
 
+  // Stop tab capture when recording completes or stops, so Chrome immediately removes its
+  // Region Capture highlight rectangle and the "Sharing this tab" browser notification bar.
+  useEffect(() => {
+    if (recorder.phase === "done") {
+      tabCapture.stop();
+      onDockChange(null);
+    }
+  }, [recorder.phase, tabCapture, onDockChange]);
+
   const close = useCallback(() => {
     recorder.stop();
     tabCapture.stop();
@@ -113,7 +122,11 @@ export function RecordStudio({
   const canRecord = support.ok && !!ready;
 
   const toggleRecord = useCallback(async () => {
-    if (recorder.phase === "recording" || recorder.phase === "countdown") return recorder.stop();
+    if (recorder.phase === "recording" || recorder.phase === "countdown") {
+      recorder.stop();
+      tabCapture.stop();
+      return;
+    }
     if (!canRecord || recorder.phase === "done") return;
     if (captureMode) {
       // Must run inside this click/keypress: Chrome asks to share the tab (only the first time).
@@ -126,7 +139,7 @@ export function RecordStudio({
 
   useKeyboardShortcuts({
     KeyR: () => void toggleRecord(),
-    Escape: () => (busy ? recorder.stop() : close()),
+    Escape: () => (busy ? (recorder.stop(), tabCapture.stop()) : close()),
     Space: () => {}, // swallow so the page player doesn't toggle behind the studio
   });
 
