@@ -6,6 +6,9 @@
   :root {
     color-scheme: dark;
   }
+  html {
+    scroll-behavior: smooth;
+  }
   html,
   body {
     @apply bg-void text-steel-100 font-sans antialiased;
@@ -53,6 +56,22 @@
   .mask-fade-y {
     mask-image: linear-gradient(to bottom, transparent 0, black 12%, black 82%, transparent 100%);
   }
+
+  /* ---- Landing page (/, /privacy, /terms) ---- */
+  .display { @apply font-display uppercase leading-[0.92] tracking-display text-steel-50; }
+  .eyebrow { @apply font-display text-lg uppercase tracking-[0.08em] text-ember-500; }
+  .glass-card {
+    @apply rounded-xl border border-white/[0.07] bg-gradient-to-b from-iron/80 to-night/80 shadow-glass-lg backdrop-blur;
+  }
+  .btn {
+    @apply inline-flex items-center justify-center gap-2.5 whitespace-nowrap rounded-full font-semibold transition duration-200 active:scale-[0.97];
+  }
+  .btn-primary {
+    @apply btn bg-ember-500 text-void shadow-ember-lg hover:bg-ember-400 hover:shadow-[0_0_0_1px_rgba(255,168,74,.5),0_12px_50px_-8px_rgba(255,138,31,.75)];
+  }
+  .btn-outline {
+    @apply btn border-2 border-steel-100/85 text-steel-50 hover:border-steel-50 hover:bg-white/[0.06];
+  }
 }
 
 /* Scene page (desktop): size the video so the whole left column (video, controls,
@@ -72,6 +91,35 @@
   }
 }
 
+/* Landing page animations */
+@keyframes ember-rise {
+  0% { transform: translateY(0) scale(1); opacity: 0; }
+  15% { opacity: 1; }
+  100% { transform: translateY(-140px) scale(0.4); opacity: 0; }
+}
+@keyframes rec-blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.25; }
+}
+@keyframes scrub {
+  from { width: 18%; }
+  to { width: 62%; }
+}
+@keyframes wave {
+  0%, 100% { transform: scaleY(0.3); }
+  50% { transform: scaleY(1); }
+}
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: none; }
+}
+.anim-ember { animation: ember-rise var(--d, 6s) linear infinite; animation-delay: var(--delay, 0s); transform-box: fill-box; }
+.anim-rec { animation: rec-blink 1.2s ease-in-out infinite; }
+.anim-scrub { animation: scrub 12s linear infinite; }
+.anim-wave { animation: wave 0.9s ease-in-out infinite; transform-origin: 50% 100%; }
+.anim-fade-up { animation: fade-up 0.8s cubic-bezier(0.16, 1, 0.3, 1) both; animation-delay: var(--delay, 0s); }
+
 @media (prefers-reduced-motion: reduce) {
-  .grain::after { animation: none; }
+  html { scroll-behavior: auto; }
+  .grain::after, .anim-ember, .anim-rec, .anim-scrub, .anim-wave, .anim-fade-up { animation: none !important; }
 }
