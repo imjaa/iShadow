@@ -1,0 +1,274 @@
+// ShadowSpeak database schema.
+//
+// Auth models (User, Session, Account, Verification, RateLimit) come from the Better Auth CLI:
+// run `pnpm auth:generate` after changing plugins or user fields in packages/auth, then
+// `pnpm db:migrate`. App models and the extra User relations below are maintained by hand.
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+// ───────────────────────────── Auth (Better Auth) ─────────────────────────────
+
+model User {
+  id                  String        @id
+  name                String
+  email               String
+  emailVerified       Boolean       @default(false)
+  image               String?
+  createdAt           DateTime      @default(now())
+  updatedAt           DateTime      @updatedAt
+  // admin plugin
+  role                String?       @default("user")
+  banned              Boolean?      @default(false)
+  banReason           String?
+  banExpires          DateTime?
+  // anonymous plugin (guest mode)
+  isAnonymous         Boolean?      @default(false)
+  // additionalFields (packages/auth/src/fields.ts)
+  username            String?       @unique
+  displayName         String?
+  avatarUrl           String?
+  onboardingCompleted Boolean?      @default(false)
+  // app-only profile fields (set through /me and onboarding)
+  nativeLanguage      String?
+  englishLevel        EnglishLevel?
+
+  sessions         Session[]
+  accounts         Account[]
+  practiceSessions PracticeSession[]
+  sceneProgress    SceneProgress[]
+  recordings       Recording[]
+  favorites        Favorite[]
+  dailyStreaks     DailyStreak[]
+
+  @@unique([email])
+  @@map("user")
+}
+
+model Session {
+  id             String   @id
+  expiresAt      DateTime
+  token          String
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+  ipAddress      String?
+  userAgent      String?
+  userId         String
+  user           User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  impersonatedBy String?
+
+  @@unique([token])
+  @@index([userId])
+  @@map("session")
+}
+
+model Account {
+  id                    String    @id
+  accountId             String
+  providerId            String
+  userId                String
+  user                  User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  accessToken           String?
+  refreshToken          String?
+  idToken               String?
+  accessTokenExpiresAt  DateTime?
+  refreshTokenExpiresAt DateTime?
+  scope                 String?
+  password              String?
+  createdAt             DateTime  @default(now())
+  updatedAt             DateTime  @updatedAt
+
+  @@index([userId])
+  @@map("account")
+}
+
+model Verification {
+  id         String   @id
+  identifier String
+  value      String
+  expiresAt  DateTime
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  @@index([identifier])
+  @@map("verification")
+}
+
+model RateLimit {
+  id          String @id
+  key         String
+  count       Int
+  lastRequest BigInt
+
+  @@unique([key])
+  @@map("rateLimit")
+}
+
+// ───────────────────────────────── App ─────────────────────────────────
+
+enum EnglishLevel {
+  A1
+  A2
+  B1
+  B2
+  C1
+  C2
+}
+
+enum Difficulty {
+  BEGINNER
+  INTERMEDIATE
+  ADVANCED
+}
+
+enum RecordingLayout {
+  SPLIT
+  PIP
+}
+
+enum RecordingStatus {
+  UPLOADING
+  PROCESSING
+  READY
+  FAILED
+}
+
+enum RecordingVisibility {
+  PRIVATE
+  UNLISTED
+}
+
+/// A practice scene. Media is either a storage key (`*Key`, in the scenes/ prefix of the bucket)
+/// or an external URL (`videoUrl`/`posterUrl`, e.g. a YouTube link). The API resolves them to URLs.
+
+model Scene {
+  id           String     @id @default(cuid())
+  slug         String     @unique
+  title        String
+  character    String
+  show         String
+  difficulty   Difficulty
+  durationSec  Float
+  videoKey     String?
+  videoUrl     String?
+  posterKey    String?
+  posterUrl    String?
+  subtitlesKey String
+  tags         String[]
+  isPublished  Boolean    @default(false)
+  createdAt    DateTime   @default(now())
+  updatedAt    DateTime   @updatedAt
+
+  practiceSessions PracticeSession[]
+  progress         SceneProgress[]
+  recordings       Recording[]
+  favorites        Favorite[]
+
+  @@index([isPublished, createdAt])
+  @@map("scene")
+}
+
+model PracticeSession {
+  id             String   @id @default(cuid())
+  userId         String
+  sceneId        String
+  startedAt      DateTime
+  durationSec    Int
+  linesPracticed Int      @default(0)
+  loopsCount     Int      @default(0)
+  playbackRate   Float    @default(1)
+  createdAt      DateTime @default(now())
+
+  user  User  @relation(fields: [userId], references: [id], onDelete: Cascade)
+  scene Scene @relation(fields: [sceneId], references: [id], onDelete: Cascade)
+
+  @@index([userId, createdAt])
+  @@index([sceneId])
+  @@map("practice_session")
+}
+
+model SceneProgress {
+  id              String   @id @default(cuid())
+  userId          String
+  sceneId         String
+  /// Indexes of the subtitle lines the user has practiced.
+  completedLines  Int[]
+  bestStreak      Int      @default(0)
+  timesCompleted  Int      @default(0)
+  lastPracticedAt DateTime @default(now())
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  user  User  @relation(fields: [userId], references: [id], onDelete: Cascade)
+  scene Scene @relation(fields: [sceneId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, sceneId])
+  @@index([sceneId])
+  @@index([userId, createdAt])
+  @@map("scene_progress")
+}
+
+model Recording {
+  id          String              @id @default(cuid())
+  userId      String
+  sceneId     String
+  /// Object key of the uploaded original (recordings/<userId>/<id>/original.<ext>).
+  storageKey  String
+  /// Object key of the converted MP4, once processing succeeds.
+  mp4Key      String?
+  mimeType    String
+  sizeBytes   Int
+  durationSec Float
+  layout      RecordingLayout
+  status      RecordingStatus     @default(UPLOADING)
+  visibility  RecordingVisibility @default(PRIVATE)
+  error       String?
+  createdAt   DateTime            @default(now())
+  updatedAt   DateTime            @updatedAt
+
+  user  User  @relation(fields: [userId], references: [id], onDelete: Cascade)
+  scene Scene @relation(fields: [sceneId], references: [id], onDelete: Cascade)
+
+  @@index([userId, createdAt])
+  @@index([sceneId])
+  @@index([status])
+  @@map("recording")
+}
+
+model Favorite {
+  id        String   @id @default(cuid())
+  userId    String
+  sceneId   String
+  createdAt DateTime @default(now())
+
+  user  User  @relation(fields: [userId], references: [id], onDelete: Cascade)
+  scene Scene @relation(fields: [sceneId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, sceneId])
+  @@index([sceneId])
+  @@index([userId, createdAt])
+  @@map("favorite")
+}
+
+/// Minutes practiced per user per calendar day (UTC), for the streak counter.
+
+model DailyStreak {
+  id               String   @id @default(cuid())
+  userId           String
+  date             DateTime @db.Date
+  minutesPracticed Int      @default(0)
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, date])
+  @@index([userId, createdAt])
+  @@map("daily_streak")
+}
