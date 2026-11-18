@@ -1,64 +1,77 @@
+import { Prisma } from "@shadowspeak/db";
+import { toNodeHandler } from "better-auth/node";
 import cors from "cors";
 import express, { type ErrorRequestHandler } from "express";
 import multer from "multer";
-import type { AppConfig } from "./config";
-import { HttpError } from "./http-error";
-import { mediaRouter } from "./modules/media/media.routes";
+import type { AppContext } from "./context";
+import { HttpError } from "./lib/http-error";
+import { favoritesRouter } from "./modules/favorites/favorites.routes";
+import { progressRouter } from "./modules/progress/progress.routes";
+import { convertRouter } from "./modules/recordings/convert.routes";
 import { recordingsRouter } from "./modules/recordings/recordings.routes";
-import { JsonSceneRepository } from "./modules/scenes/json-scene.repository";
-import type { SceneRepository } from "./modules/scenes/scene.repository";
-import { scenesRouter } from "./modules/scenes/scenes.routes";
-import { ScenesService } from "./modules/scenes/scenes.service";
+import { adminScenesRouter, scenesRouter } from "./modules/scenes/scenes.routes";
+import { usersRouter } from "./modules/users/users.routes";
 
-export interface AppDeps {
-  sceneRepository?: SceneRepository;
-}
-
-/** Composition root: wires modules together. Each module only exposes a router + service. */
-export function createApp(config: AppConfig, deps: AppDeps = {}) {
+/**
+ * Composition root. Everything lives under /api: the web app proxies /api/* to this
+ * server, so auth cookies are first-party on the web origin.
+ */
+export function createApp(ctx: AppContext) {
+  const { config, guards } = ctx;
   const app = express();
   app.disable("x-powered-by");
-  app.set("trust proxy", true);
+  // One proxy hop (the web dev server / reverse proxy / load balancer) in front of us.
+  app.set("trust proxy", 1);
 
-  const allowAll = config.CORS_ORIGINS.includes("*");
+  // Only direct callers need CORS (the web goes through its same-origin proxy; native apps don't use CORS).
   app.use(
+    "/api",
     cors({
-      origin: allowAll ? true : config.CORS_ORIGINS,
-      exposedHeaders: ["Content-Length", "Content-Range", "Accept-Ranges", "Content-Disposition"],
+      origin: [config.webUrl, ...config.CORS_ORIGINS],
+      credentials: true,
+      exposedHeaders: ["Content-Length", "Content-Disposition"],
     }),
   );
+
+  // Better Auth must see the raw body: mount it BEFORE express.json().
+  app.all("/api/auth/*splat", toNodeHandler(ctx.auth));
+
   app.use(express.json({ limit: "1mb" }));
 
-  // --- modules ---
-  const sceneRepo = deps.sceneRepository ?? new JsonSceneRepository(config.SEED_FILE);
-  const scenes = new ScenesService(sceneRepo, `${config.publicBaseUrl}${config.mediaPrefix}`);
-
-  app.get("/health", (_req, res) => {
+  app.get(["/health", "/api/health"], (_req, res) => {
     res.json({ ok: true });
   });
-  app.use("/scenes", scenesRouter(scenes));
-  app.use(config.mediaPrefix, mediaRouter(config.scenesDir));
-  app.use(
-    "/recordings",
-    recordingsRouter({ ffmpegPath: config.FFMPEG_PATH, maxUploadMb: config.MAX_UPLOAD_MB }),
-  );
+
+  app.use("/api/scenes", scenesRouter(ctx.scenes));
+  app.use("/api/admin/scenes", adminScenesRouter(ctx.scenes, guards));
+  app.use("/api", progressRouter(ctx.progress, guards)); // /progress/*, /me/stats
+  app.use("/api/me", usersRouter({ prisma: ctx.prisma, storage: ctx.storage, guards, production: config.production }));
+  app.use("/api/favorites", favoritesRouter({ prisma: ctx.prisma, scenes: ctx.scenes, guards }));
+  // Guest-friendly local conversion (download without an account) comes before /:id routes.
+  app.use("/api/recordings", convertRouter({ ffmpegPath: config.FFMPEG_PATH, maxUploadMb: config.MAX_UPLOAD_MB }));
+  app.use("/api/recordings", recordingsRouter(ctx.recordings, guards));
 
   app.use((_req, _res) => {
     throw new HttpError(404, "NOT_FOUND", "Route not found");
   });
 
   const errorHandler: ErrorRequestHandler = (err, _req, res, _next) => {
-    if (err instanceof HttpError) {
-      res.status(err.status).json({ error: { code: err.code, message: err.message } });
-      return;
+    const send = (status: number, code: string, message: string, details?: unknown) =>
+      res.status(status).json({ error: { code, message, ...(details === undefined ? {} : { details }) } });
+
+    if (err instanceof HttpError) return send(err.status, err.code, err.message, err.details);
+    if (err instanceof multer.MulterError) return send(err.code === "LIMIT_FILE_SIZE" ? 413 : 400, err.code, err.message);
+    if (err instanceof Prisma.PrismaClientKnownRequestError) {
+      if (err.code === "P2002") return send(409, "CONFLICT", "That already exists");
+      if (err.code === "P2025") return send(404, "NOT_FOUND", "Not found");
     }
-    if (err instanceof multer.MulterError) {
-      const status = err.code === "LIMIT_FILE_SIZE" ? 413 : 400;
-      res.status(status).json({ error: { code: err.code, message: err.message } });
-      return;
+    // body-parser errors (bad JSON, too large) carry a status
+    const status = (err as { status?: number }).status;
+    if (status && status >= 400 && status < 500) {
+      return send(status, status === 413 ? "TOO_LARGE" : "BAD_REQUEST", (err as Error).message);
     }
     console.error(err);
-    res.status(500).json({ error: { code: "INTERNAL", message: "Internal server error" } });
+    return send(500, "INTERNAL", "Internal server error");
   };
   app.use(errorHandler);
 
