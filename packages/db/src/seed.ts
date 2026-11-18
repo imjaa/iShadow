@@ -1,6 +1,6 @@
 /**
  * Seeds the database and storage (idempotent, safe to re-run):
- *  1. Creates the bucket and makes scenes/* publicly readable (recordings/* stay private).
+ *  1. Creates the bucket and makes scenes/* and avatars/* publicly readable (recordings/* stay private).
  *  2. Uploads each scene's files from seed/scenes/<slug>/ to scenes/<slug>/ and upserts the Scene rows.
  *  3. Creates the admin user from SEED_ADMIN_* (or promotes an existing account to admin).
  */
@@ -64,7 +64,7 @@ async function ensureBucket() {
         Bucket: bucket,
         Policy: JSON.stringify({
           Version: "2012-10-17",
-          Statement: [{ Effect: "Allow", Principal: { AWS: ["*"] }, Action: ["s3:GetObject"], Resource: [`arn:aws:s3:::${bucket}/scenes/*`] }],
+          Statement: [{ Effect: "Allow", Principal: { AWS: ["*"] }, Action: ["s3:GetObject"], Resource: [`arn:aws:s3:::${bucket}/scenes/*`, `arn:aws:s3:::${bucket}/avatars/*`] }],
         }),
       }),
     );
