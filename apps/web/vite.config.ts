@@ -28,10 +28,16 @@ function siteMeta(siteUrl: string): Plugin {
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, import.meta.dirname);
   const siteUrl = (env.VITE_SITE_URL || "http://localhost:5173").replace(/\/$/, "");
+  // Same-origin /api: the browser talks only to the web origin, so auth cookies are first-party.
+  // Production does the same with a reverse proxy (see README).
+  const proxy = {
+    "/api": { target: env.BACKEND_URL || "http://localhost:4000", changeOrigin: false, xfwd: true },
+  };
   return {
     plugins: [react(), siteMeta(siteUrl)],
     resolve: { alias: { "@": path.resolve(import.meta.dirname, "src") } },
-    server: { port: 5173, host: true },
+    server: { port: 5173, host: true, proxy },
+    preview: { port: 4173, proxy },
     // ffmpeg.wasm ships its own worker; don't let Vite pre-bundle it.
     optimizeDeps: { exclude: ["@ffmpeg/ffmpeg", "@ffmpeg/util"] },
   };
