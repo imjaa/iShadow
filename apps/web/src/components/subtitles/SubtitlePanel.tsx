@@ -15,6 +15,7 @@ export function SubtitlePanel({
   error,
   loopStatus,
   loopRepeats,
+  practiced,
   onSelect,
   className,
 }: {
@@ -24,6 +25,8 @@ export function SubtitlePanel({
   error?: Error;
   loopStatus: LoopStatus | null;
   loopRepeats: number;
+  /** Line indexes the user has practiced before (saved progress). */
+  practiced?: ReadonlySet<number>;
   onSelect: (index: number) => void;
   className?: string;
 }) {
@@ -78,7 +81,7 @@ export function SubtitlePanel({
               ? `${Math.min(loopStatus.completed + 1, loopRepeats)}/${Number.isFinite(loopRepeats) ? loopRepeats : "∞"}`
               : undefined;
           return (
-            <SubtitleLine key={cue.id} cue={cue} index={i} state={state} clock={clock} loopLabel={loopLabel} onSelect={onSelect} />
+            <SubtitleLine key={cue.id} cue={cue} index={i} state={state} clock={clock} loopLabel={loopLabel} practiced={practiced?.has(i) ?? false} onSelect={onSelect} />
           );
         })}
       </div>

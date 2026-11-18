@@ -1,11 +1,12 @@
 import { AnimatePresence } from "framer-motion";
-import { ChevronDown, ChevronLeft, ChevronUp, CircleDot, Keyboard } from "lucide-react";
+import { CheckCircle2, ChevronDown, ChevronLeft, ChevronUp, CircleDot, Heart, Keyboard } from "lucide-react";
 import { useCallback, useState } from "react";
 import { useClock, type PlaybackClock } from "@/lib/playback-clock";
-import { Link, useParams } from "react-router";
+import { Link, useLocation, useParams } from "react-router";
 import { type CueLine, type Scene, findCurrentCueIndex, getNextCueIndex, getPrevCueIndex } from "@shadowspeak/shared";
 import { useKeyboardShortcuts } from "@/hooks/useKeyboardShortcuts";
 import { useLoopLine } from "@/hooks/useLoopLine";
+import { useFavorite, usePractice } from "@/hooks/usePractice";
 import { usePlayer } from "@/hooks/usePlayer";
 import { useScene } from "@/hooks/useScene";
 import { useSubtitles } from "@/hooks/useSubtitles";
@@ -14,6 +15,7 @@ import { parseYouTubeId } from "@/lib/youtube";
 import { ErrorState } from "@/components/ErrorState";
 import { LoopControls } from "@/components/LoopControls";
 import { Logo } from "@/components/Logo";
+import { UserMenu } from "@/components/auth/UserMenu";
 import { PageMeta } from "@/components/PageMeta";
 import { SCENES_PATH } from "@/lib/routes";
 import { type DockRect, VideoPlayer } from "@/components/player/VideoPlayer";
@@ -55,6 +57,7 @@ function SceneView({ scene }: { scene: Scene }) {
   const cues = subs.data ?? EMPTY;
   const player = usePlayer({ durationHint: scene.durationSec, youtubeId: parseYouTubeId(scene.videoUrl) });
   const loop = useLoopLine(player, cues);
+  const practice = usePractice(scene.id, player, cues, loop.status);
   const [studio, setStudio] = useState<{ cueIndex: number } | null>(null);
   /** Set while the duet studio pins the player over its "Live scene" slot (YouTube tab capture). */
   const [dock, setDock] = useState<DockRect | null>(null);
@@ -113,6 +116,7 @@ function SceneView({ scene }: { scene: Scene }) {
             <Button variant="destructive" onClick={openStudio} title="Record a duet (R)" className="h-10 rounded-lg px-4 shadow-[0_8px_30px_-8px_rgba(229,72,77,.6)]">
               <CircleDot /> Record
             </Button>
+            <UserMenu />
           </div>
         </div>
       </header>
@@ -136,8 +140,18 @@ function SceneView({ scene }: { scene: Scene }) {
                 </p>
                 <h1 className="mt-1.5 font-display text-4xl leading-[0.95] tracking-display text-steel-50 sm:text-5xl">{scene.title}</h1>
               </div>
-              <DifficultyBadge difficulty={scene.difficulty} className="mt-0.5 px-3 py-1 text-xs" />
+              <div className="mt-0.5 flex items-center gap-2">
+                <FavoriteButton sceneId={scene.id} />
+                <DifficultyBadge difficulty={scene.difficulty} className="px-3 py-1 text-xs" />
+              </div>
             </div>
+            {practice.progress && practice.progress.completedLines.length > 0 && cues.length > 0 && (
+              <p className="-mt-2 flex items-center gap-1.5 text-sm text-steel-400">
+                <CheckCircle2 className="size-4 text-emerald-400" />
+                {Math.min(practice.progress.completedLines.length, cues.length)} of {cues.length} lines practiced
+                {practice.progress.timesCompleted > 0 && <span className="text-steel-500">· completed {practice.progress.timesCompleted}×</span>}
+              </p>
+            )}
 
             <div className="rounded-xl border border-white/[0.07] bg-night/70 p-2.5 sm:p-3">
               <LoopControls loop={loop} disabled={cues.length === 0} />
@@ -159,6 +173,7 @@ function SceneView({ scene }: { scene: Scene }) {
             error={subs.error}
             loopStatus={loop.status}
             loopRepeats={loop.repeats}
+            practiced={practice.practiced}
             onSelect={(i) => {
               seekToCue(i);
               if (loop.enabled) loop.enable(i);
@@ -183,6 +198,33 @@ function SceneView({ scene }: { scene: Scene }) {
         )}
       </AnimatePresence>
     </div>
+  );
+}
+
+/** Heart toggle. Guests are invited to create an account (favorites are saved to it). */
+function FavoriteButton({ sceneId }: { sceneId: string }) {
+  const fav = useFavorite(sceneId);
+  const location = useLocation();
+  const cls = "grid size-9 place-items-center rounded-full border border-white/[0.08] transition-colors hover:border-white/20";
+  if (!fav.signedIn) {
+    return (
+      <Link to={`/sign-up?next=${encodeURIComponent(location.pathname)}`} className={cn(cls, "text-steel-400 hover:text-ember-400")} title="Sign up to save favorites" aria-label="Sign up to save favorites">
+        <Heart className="size-4" />
+      </Link>
+    );
+  }
+  return (
+    <button
+      type="button"
+      onClick={() => void fav.toggle()}
+      disabled={fav.busy}
+      className={cn(cls, fav.isFavorite ? "border-ember-500/40 text-ember-500" : "text-steel-400 hover:text-ember-400")}
+      aria-pressed={fav.isFavorite}
+      aria-label={fav.isFavorite ? "Remove from favorites" : "Add to favorites"}
+      title={fav.isFavorite ? "Remove from favorites" : "Add to favorites"}
+    >
+      <Heart className={cn("size-4", fav.isFavorite && "fill-current")} />
+    </button>
   );
 }
 

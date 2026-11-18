@@ -1,5 +1,5 @@
 import { memo } from "react";
-import { Repeat } from "lucide-react";
+import { Check, Repeat } from "lucide-react";
 import type { CueLine } from "@shadowspeak/shared";
 import { formatTime } from "@shadowspeak/shared";
 import type { PlaybackClock } from "@/lib/playback-clock";
@@ -14,6 +14,7 @@ export const SubtitleLine = memo(function SubtitleLine({
   state,
   clock,
   loopLabel,
+  practiced = false,
   onSelect,
 }: {
   cue: CueLine;
@@ -22,6 +23,8 @@ export const SubtitleLine = memo(function SubtitleLine({
   clock: PlaybackClock;
   /** e.g. "2/3" when this line is looping. */
   loopLabel?: string;
+  /** Practiced in an earlier session: shows a small check. */
+  practiced?: boolean;
   onSelect: (index: number) => void;
 }) {
   const current = state === "current";
@@ -36,6 +39,9 @@ export const SubtitleLine = memo(function SubtitleLine({
         current ? "py-4" : "",
       )}
     >
+      {practiced && !current && (
+        <Check className="absolute right-3 top-3 size-3.5 text-emerald-400/70" aria-label="Practiced" />
+      )}
       {current && (
         <span className="absolute inset-y-3 left-0 w-[3px] rounded-full bg-gradient-to-b from-ember-400 to-ember-600 shadow-[0_0_12px_rgba(255,138,31,.6)]" />
       )}
