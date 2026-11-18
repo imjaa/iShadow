@@ -5,6 +5,8 @@ import { extensionFor } from "@/lib/media-support";
 import { convertToMp4, type ConvertProgress } from "@/recording/convert";
 import { downloadBlob } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
+import type { DuetLayout } from "@/recording/compositor";
+import { SaveToLibrary } from "./SaveToLibrary";
 
 const stamp = () => new Date().toISOString().slice(0, 16).replace(/\D/g, ""); // "2026-11-16T15:55" → "202611161555"
 
@@ -15,7 +17,19 @@ function progressLabel(p: ConvertProgress | null) {
   return p.ratio !== undefined ? `Converting ${Math.round(p.ratio * 100)}%` : "Converting…";
 }
 
-export function RecordingPreview({ recording, slug, onRetake }: { recording: Recording; slug: string; onRetake: () => void }) {
+export function RecordingPreview({
+  recording,
+  slug,
+  sceneId,
+  layout,
+  onRetake,
+}: {
+  recording: Recording;
+  slug: string;
+  sceneId: string;
+  layout: DuetLayout;
+  onRetake: () => void;
+}) {
   const [converting, setConverting] = useState(false);
   const [progress, setProgress] = useState<ConvertProgress | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -56,6 +70,9 @@ export function RecordingPreview({ recording, slug, onRetake }: { recording: Rec
         {Math.round(recording.durationSec)}s · {(recording.blob.size / 1024 / 1024).toFixed(1)} MB · {recording.mimeType}
       </p>
       {error && <p className="text-xs text-blood">{error}</p>}
+      <div className="border-t border-white/[0.06] pt-3">
+        <SaveToLibrary recording={recording} sceneId={sceneId} layout={layout} />
+      </div>
     </div>
   );
 }

@@ -209,7 +209,7 @@ export function RecordStudio({
           {recorder.phase === "done" && recorder.recording ? (
             <>
               <Section title="Your take">
-                <RecordingPreview recording={recorder.recording} slug={scene.slug} onRetake={recorder.reset} />
+                <RecordingPreview recording={recorder.recording} slug={scene.slug} sceneId={scene.id} layout={layout} onRetake={recorder.reset} />
               </Section>
             </>
           ) : (
