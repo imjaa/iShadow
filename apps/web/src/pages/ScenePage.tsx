@@ -14,6 +14,8 @@ import { parseYouTubeId } from "@/lib/youtube";
 import { ErrorState } from "@/components/ErrorState";
 import { LoopControls } from "@/components/LoopControls";
 import { Logo } from "@/components/Logo";
+import { PageMeta } from "@/components/PageMeta";
+import { SCENES_PATH } from "@/lib/routes";
 import { type DockRect, VideoPlayer } from "@/components/player/VideoPlayer";
 import { RecordStudio } from "@/components/record/RecordStudio";
 import { SubtitlePanel } from "@/components/subtitles/SubtitlePanel";
@@ -40,7 +42,12 @@ export function ScenePage() {
       </div>
     );
   }
-  return <SceneView key={scene.data.id} scene={scene.data} />;
+  return (
+    <>
+      <PageMeta title={`${scene.data.title} · ${scene.data.character} · ShadowSpeak`} description={`Shadow ${scene.data.character} in ${scene.data.show}: "${scene.data.title}".`} />
+      <SceneView key={scene.data.id} scene={scene.data} />
+    </>
+  );
 }
 
 function SceneView({ scene }: { scene: Scene }) {
@@ -94,7 +101,7 @@ function SceneView({ scene }: { scene: Scene }) {
       <header className="shrink-0 border-b border-white/[0.06]">
         <div className="mx-auto flex h-16 max-w-[1680px] items-center gap-2 px-4 sm:gap-4 sm:px-6">
           <Link
-            to="/"
+            to={SCENES_PATH}
             className="grid size-10 place-items-center rounded-lg text-steel-300 transition-colors hover:bg-white/[0.06] hover:text-steel-50"
             aria-label="Back to scenes"
           >
