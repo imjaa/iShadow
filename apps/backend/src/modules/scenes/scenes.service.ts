@@ -97,9 +97,11 @@ export class ScenesService {
     return rows.map((r) => this.toAdmin(r));
   }
 
-  private checkMedia(d: { videoUrl?: string | null; videoKey?: string | null }) {
-    if (d.videoUrl === undefined && d.videoKey === undefined) return;
-    if (!d.videoUrl && !d.videoKey) throw new HttpError(400, "VALIDATION_ERROR", "A scene needs a videoUrl or a videoKey");
+  /** Drafts can be created first and get their media afterwards; a published scene must have a video. */
+  private checkPublishable(d: { isPublished: boolean; videoUrl: string | null; videoKey: string | null }) {
+    if (d.isPublished && !d.videoUrl && !d.videoKey) {
+      throw new HttpError(400, "VALIDATION_ERROR", "Add a video (YouTube link or uploaded file) before publishing");
+    }
   }
 
   private checkKeys(slug: string, d: { videoKey?: string | null; posterKey?: string | null; subtitlesKey?: string }) {
@@ -111,9 +113,8 @@ export class ScenesService {
   }
 
   async create(input: z.output<typeof CreateSceneSchema>): Promise<AdminSceneDto> {
-    this.checkMedia(input);
-    if (!input.videoUrl && !input.videoKey) throw new HttpError(400, "VALIDATION_ERROR", "A scene needs a videoUrl or a videoKey");
     this.checkKeys(input.slug, input);
+    this.checkPublishable({ isPublished: input.isPublished, videoUrl: input.videoUrl ?? null, videoKey: input.videoKey ?? null });
     const r = await this.prisma.scene.create({ data: { ...input, difficulty: fromDifficulty(input.difficulty) } });
     return this.toAdmin(r);
   }
@@ -125,10 +126,11 @@ export class ScenesService {
       throw new HttpError(400, "SLUG_IMMUTABLE", "A scene's slug can't change (its media lives under scenes/<slug>/)");
     }
     this.checkKeys(current.slug, input);
-    const merged = { videoUrl: input.videoUrl ?? current.videoUrl, videoKey: input.videoKey ?? current.videoKey };
-    if (input.videoUrl === null) merged.videoUrl = null;
-    if (input.videoKey === null) merged.videoKey = null;
-    if (!merged.videoUrl && !merged.videoKey) throw new HttpError(400, "VALIDATION_ERROR", "A scene needs a videoUrl or a videoKey");
+    this.checkPublishable({
+      isPublished: input.isPublished ?? current.isPublished,
+      videoUrl: input.videoUrl === undefined ? current.videoUrl : input.videoUrl,
+      videoKey: input.videoKey === undefined ? current.videoKey : input.videoKey,
+    });
 
     const data: Prisma.SceneUpdateInput = { ...input, difficulty: input.difficulty ? fromDifficulty(input.difficulty) : undefined };
     const r = await this.prisma.scene.update({ where: { id }, data });
