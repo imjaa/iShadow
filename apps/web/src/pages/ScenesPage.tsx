@@ -2,13 +2,15 @@ import { motion } from "framer-motion";
 import { useScenes } from "@/hooks/useScene";
 import { ErrorState } from "@/components/ErrorState";
 import { Logo } from "@/components/Logo";
+import { PageMeta } from "@/components/PageMeta";
 import { SceneCard } from "@/components/SceneCard";
 
-export function HomePage() {
+export function ScenesPage() {
   const scenes = useScenes();
 
   return (
     <div className="mx-auto min-h-dvh max-w-6xl px-4 pb-16 sm:px-6">
+      <PageMeta title="Scenes · ShadowSpeak" description="Pick a movie scene to shadow." />
       <header className="flex h-16 items-center">
         <Logo />
       </header>
