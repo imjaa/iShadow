@@ -16,7 +16,7 @@ const FFMPEG_ARGS = [
 function convertOnServer(blob: Blob, onProgress: OnProgress): Promise<Blob> {
   return new Promise((resolve, reject) => {
     const xhr = new XMLHttpRequest();
-    xhr.open("POST", `${API_URL}/recordings/convert`);
+    xhr.open("POST", `${API_URL}/api/recordings/convert`);
     xhr.responseType = "blob";
     xhr.upload.onprogress = (e) => {
       if (e.lengthComputable) onProgress({ stage: "uploading", ratio: e.loaded / e.total });
