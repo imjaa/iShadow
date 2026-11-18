@@ -1,0 +1,38 @@
+{
+  "name": "@shadowspeak/auth",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Better Auth config factory (backend) and typed auth clients (web, mobile). One place for plugins and user fields.",
+  "exports": {
+    "./server": "./src/server.ts",
+    "./client": "./src/client.ts",
+    "./expo": "./src/expo.ts",
+    "./fields": "./src/fields.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint src",
+    "generate": "auth generate --config ./auth.cli.ts --output ../db/prisma/schema.prisma --yes"
+  },
+  "dependencies": {
+    "@better-auth/expo": "1.7.25",
+    "@better-auth/prisma-adapter": "1.7.25",
+    "better-auth": "1.7.25"
+  },
+  "peerDependencies": {
+    "react": ">=18"
+  },
+  "peerDependenciesMeta": {
+    "react": { "optional": true }
+  },
+  "devDependencies": {
+    "@shadowspeak/config": "workspace:*",
+    "@types/node": "^24.7.0",
+    "@types/react": "^19.2.2",
+    "auth": "1.7.25",
+    "eslint": "^9.37.0",
+    "react": "^19.2.0",
+    "typescript": "^5.9.3"
+  }
+}
