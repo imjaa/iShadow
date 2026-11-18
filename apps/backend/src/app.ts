@@ -42,6 +42,11 @@ export function createApp(ctx: AppContext) {
     res.json({ ok: true });
   });
 
+  // Public client config (what the sign-in screen can offer).
+  app.get("/api/config", (_req, res) => {
+    res.json({ googleEnabled: !!config.google, maxUploadMb: config.MAX_UPLOAD_MB });
+  });
+
   app.use("/api/scenes", scenesRouter(ctx.scenes));
   app.use("/api/admin/scenes", adminScenesRouter(ctx.scenes, guards));
   app.use("/api", progressRouter(ctx.progress, guards)); // /progress/*, /me/stats
