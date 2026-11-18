@@ -6,5 +6,8 @@ dist
 .DS_Store
 apps/backend/tmp
 # user-supplied media (keep the sample vtt/poster)
-apps/backend/storage/scenes/*/video.*
+packages/db/seed/scenes/*/video.*
 .astro
+
+# Prisma generated client
+packages/db/src/generated
