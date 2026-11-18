@@ -2,14 +2,24 @@
   "name": "shadowspeak",
   "private": true,
   "packageManager": "pnpm@10.34.9",
-  "engines": { "node": ">=20" },
+  "engines": {
+    "node": ">=20"
+  },
   "scripts": {
     "dev": "turbo run dev",
     "build": "turbo run build",
     "test": "turbo run test",
     "typecheck": "turbo run typecheck",
     "lint": "turbo run lint",
-    "format": "prettier --write ."
+    "format": "prettier --write .",
+    "db:up": "docker compose up -d --wait postgres minio mailpit",
+    "db:down": "docker compose down",
+    "db:migrate": "pnpm --filter @shadowspeak/db migrate",
+    "db:deploy": "pnpm --filter @shadowspeak/db migrate:deploy",
+    "db:generate": "pnpm --filter @shadowspeak/db generate",
+    "db:seed": "pnpm --filter @shadowspeak/db seed",
+    "db:studio": "pnpm --filter @shadowspeak/db studio",
+    "auth:generate": "pnpm --filter @shadowspeak/auth generate && pnpm --filter @shadowspeak/db exec prisma format"
   },
   "devDependencies": {
     "prettier": "^3.6.2",
