@@ -19,7 +19,8 @@
     "db:generate": "pnpm --filter @shadowspeak/db generate",
     "db:seed": "pnpm --filter @shadowspeak/db seed",
     "db:studio": "pnpm --filter @shadowspeak/db studio",
-    "auth:generate": "pnpm --filter @shadowspeak/auth generate && pnpm --filter @shadowspeak/db exec prisma format"
+    "auth:generate": "pnpm --filter @shadowspeak/auth generate && pnpm --filter @shadowspeak/db exec prisma format",
+    "test:integration": "docker compose --profile test up -d --wait postgres-test && pnpm --filter @shadowspeak/backend test:integration"
   },
   "devDependencies": {
     "prettier": "^3.6.2",
