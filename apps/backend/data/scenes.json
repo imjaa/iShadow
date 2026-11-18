@@ -34,5 +34,23 @@
       "long-sentences",
       "british-accent"
     ]
+  },
+  {
+    "id": "scn_franklin_001",
+    "slug": "brick-by-brick",
+    "title": "I Built This, Brick by Brick",
+    "character": "Franklin Saint",
+    "show": "Snowfall",
+    "difficulty": "intermediate",
+    "durationSec": 69,
+    "video": "https://www.youtube.com/watch?v=n0BAnGEbe3E",
+    "poster": "https://i.ytimg.com/vi/n0BAnGEbe3E/maxresdefault.jpg",
+    "subtitles": "subtitles.vtt",
+    "tags": [
+      "confrontation",
+      "street-slang",
+      "dramatic-pauses",
+      "american-accent"
+    ]
   }
 ]
