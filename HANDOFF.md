@@ -4,7 +4,7 @@ Status as of 2026-11-17. The changes below are **uncommitted** (`git status` sho
 
 ## Context (read first)
 
-- Monorepo: pnpm + Turborepo. `pnpm dev` runs backend `:4000`, web `:5173`, landing `:4321`. See `README.md`.
+- Monorepo: pnpm + Turborepo. `pnpm dev` runs backend `:4000` and web `:5173` (the landing page is the web app's `/` route; scenes are at `/scenes`). See `README.md`.
 - Scenes are defined in `apps/backend/data/scenes.json`. Both current scenes use **YouTube URLs** as `video`, so the web app plays them through the YouTube IFrame API (`apps/web/src/lib/youtube.ts`, `usePlayer.ts`).
 - The **Duet Studio** (`apps/web/src/components/record/RecordStudio.tsx`) composites the scene + the user's webcam onto a 1080×1920 canvas (`recording/compositor.ts`), mixes audio with Web Audio (`recording/audio-mix.ts`), and records with MediaRecorder (`hooks/useDuetRecorder.ts`).
 - **Core constraint:** a page cannot draw a cross-origin YouTube iframe onto a canvas or route its audio into Web Audio. With a local `video.mp4` scene, recording works fully (that path predates this work and is unchanged).
