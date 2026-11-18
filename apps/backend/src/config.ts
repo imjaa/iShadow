@@ -24,6 +24,8 @@ const EnvSchema = z
     /** Web app origin: trusted origin, CORS, and links in emails. */
     WEB_URL: z.url(),
     TRUSTED_ORIGINS: list,
+    /** Email + password sign-in/sign-up. Off (default) = "Continue with Google" only. */
+    EMAIL_PASSWORD_AUTH: bool,
     GOOGLE_CLIENT_ID: z.string().optional(),
     GOOGLE_CLIENT_SECRET: z.string().optional(),
     RATE_LIMIT_STORAGE: z.enum(["database", "memory"]).default("database"),

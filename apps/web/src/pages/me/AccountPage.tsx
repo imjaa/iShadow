@@ -5,6 +5,7 @@ import { type ReactNode, useRef, useState } from "react";
 import { useForm } from "react-hook-form";
 import { useNavigate } from "react-router";
 import { z } from "zod";
+import { useEmailPasswordEnabled } from "@/components/auth/AuthMethods";
 import { AppHeader, Avatar } from "@/components/auth/UserMenu";
 import { ErrorState } from "@/components/ErrorState";
 import { Logo } from "@/components/Logo";
@@ -34,7 +35,7 @@ export function AccountPage() {
           <>
             <ProfileSection me={me.data} onSaved={me.reload} />
             <EmailSection me={me.data} />
-            <PasswordSection />
+            <PasswordSectionIfEnabled />
             <SessionsSection />
             <DangerSection />
           </>
@@ -188,6 +189,11 @@ function EmailSection({ me }: { me: MeDto }) {
 const PasswordFormSchema = z
   .object({ current: z.string().min(1, "Enter your current password"), password: PasswordSchema, confirm: z.string() })
   .refine((v) => v.password === v.confirm, { path: ["confirm"], message: "Passwords don't match" });
+
+/** Hidden while sign-in is Google only (EMAIL_PASSWORD_AUTH=false). */
+function PasswordSectionIfEnabled() {
+  return useEmailPasswordEnabled() ? <PasswordSection /> : null;
+}
 
 function PasswordSection() {
   const [status, setStatus] = useState<{ kind: "success" | "error"; text: string } | null>(null);

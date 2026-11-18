@@ -1,12 +1,9 @@
 import { Loader2 } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Divider, FormAlert } from "@/components/ui/form";
-import { api } from "@/lib/api";
+import { useClientConfig } from "@/hooks/useClientConfig";
 import { authClient, authErrorMessage } from "@/lib/auth";
-
-let googleEnabled: Promise<boolean> | null = null;
-const isGoogleEnabled = () => (googleEnabled ??= api.config().then((c) => c.googleEnabled, () => false));
 
 function GoogleLogo() {
   return (
@@ -19,21 +16,17 @@ function GoogleLogo() {
   );
 }
 
-/** "Continue with Google" + an "or" divider; renders nothing when the server has no Google credentials. Comes back to `next`. */
-export function GoogleButton({ next, label = "Continue with Google" }: { next: string; label?: string }) {
-  const [enabled, setEnabled] = useState(false);
+/**
+ * "Continue with Google". Comes back to `next` (new accounts go through onboarding first).
+ * `divider` adds an "or" line below (when an email form follows). Renders nothing if the
+ * server has no Google credentials; the sign-in pages explain that case.
+ */
+export function GoogleButton({ next, label = "Continue with Google", divider = false }: { next: string; label?: string; divider?: boolean }) {
+  const config = useClientConfig();
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  useEffect(() => {
-    let alive = true;
-    void isGoogleEnabled().then((v) => alive && setEnabled(v));
-    return () => {
-      alive = false;
-    };
-  }, []);
-
-  if (!enabled) return null;
+  if (!config?.googleEnabled) return null;
 
   const go = async () => {
     setBusy(true);
@@ -59,7 +52,7 @@ export function GoogleButton({ next, label = "Continue with Google" }: { next: s
         {label}
       </Button>
       {error && <FormAlert>{error}</FormAlert>}
-      <Divider>or</Divider>
+      {divider && <Divider>or</Divider>}
     </div>
   );
 }

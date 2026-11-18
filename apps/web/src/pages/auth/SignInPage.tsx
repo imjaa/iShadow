@@ -5,7 +5,7 @@ import { useForm } from "react-hook-form";
 import { Link, useNavigate, useSearchParams } from "react-router";
 import { z } from "zod";
 import { AuthLayout } from "@/components/auth/AuthLayout";
-import { GoogleButton } from "@/components/auth/GoogleButton";
+import { AuthMethods } from "@/components/auth/AuthMethods";
 import { RedirectIfSignedIn } from "@/components/auth/RequireAuth";
 import { Button } from "@/components/ui/button";
 import { FormAlert, TextField } from "@/components/ui/form";
@@ -29,7 +29,9 @@ export function SignInPage() {
 
 function SignInForm({ next, googleError }: { next: string; googleError: boolean }) {
   const navigate = useNavigate();
-  const [error, setError] = useState<string | null>(googleError ? "Google sign-in didn't complete. Try again." : null);
+  const [error, setError] = useState<string | null>(
+    googleError ? "Google sign-in didn't complete. Try again." : null,
+  );
   const {
     register,
     handleSubmit,
@@ -38,16 +40,24 @@ function SignInForm({ next, googleError }: { next: string; googleError: boolean 
 
   const onSubmit = handleSubmit(async ({ email, password }) => {
     setError(null);
-    const { data, error: err } = await authClient.signIn.email({ email, password, rememberMe: true });
+    const { data, error: err } = await authClient.signIn.email({
+      email,
+      password,
+      rememberMe: true,
+    });
     if (err) {
       setError(err.status === 401 ? "Wrong email or password." : authErrorMessage(err));
       return;
     }
-    const onboarded = (data?.user as { onboardingCompleted?: boolean } | undefined)?.onboardingCompleted;
-    navigate(onboarded === false ? `/onboarding?next=${encodeURIComponent(next)}` : next, { replace: true });
+    const onboarded = (data?.user as { onboardingCompleted?: boolean } | undefined)
+      ?.onboardingCompleted;
+    navigate(onboarded === false ? `/onboarding?next=${encodeURIComponent(next)}` : next, {
+      replace: true,
+    });
   });
 
-  const withNext = (path: string) => (next !== "/scenes" ? `${path}?next=${encodeURIComponent(next)}` : path);
+  const withNext = (path: string) =>
+    next !== "/scenes" ? `${path}?next=${encodeURIComponent(next)}` : path;
 
   return (
     <AuthLayout
@@ -56,32 +66,44 @@ function SignInForm({ next, googleError }: { next: string; googleError: boolean 
       footer={
         <>
           New to ShadowSpeak?{" "}
-          <Link to={withNext("/sign-up")} className="font-medium text-ember-400 hover:text-ember-300">
+          <Link
+            to={withNext("/sign-up")}
+            className="font-medium text-ember-400 hover:text-ember-300"
+          >
             Create an account
           </Link>
         </>
       }
     >
-      <GoogleButton next={next} />
-      <form onSubmit={onSubmit} className="space-y-4" noValidate>
-        {error && <FormAlert>{error}</FormAlert>}
-        <TextField label="Email" type="email" autoComplete="email" autoFocus error={errors.email?.message} {...register("email")} />
-        <TextField
-          label="Password"
-          type="password"
-          autoComplete="current-password"
-          error={errors.password?.message}
-          action={
-            <Link to="/forgot-password" className="text-xs text-steel-400 hover:text-ember-400">
-              Forgot password?
-            </Link>
-          }
-          {...register("password")}
-        />
-        <Button type="submit" size="lg" className="w-full rounded-lg" disabled={isSubmitting}>
-          {isSubmitting && <Loader2 className="animate-spin" />} Sign in
-        </Button>
-      </form>
+      {error && googleError && <FormAlert>{error}</FormAlert>}
+      <AuthMethods next={next} googleLabel="Continue with Google">
+        <form onSubmit={onSubmit} className="space-y-4" noValidate>
+          {error && !googleError && <FormAlert>{error}</FormAlert>}
+          <TextField
+            label="Email"
+            type="email"
+            autoComplete="email"
+            autoFocus
+            error={errors.email?.message}
+            {...register("email")}
+          />
+          <TextField
+            label="Password"
+            type="password"
+            autoComplete="current-password"
+            error={errors.password?.message}
+            action={
+              <Link to="/forgot-password" className="text-xs text-steel-400 hover:text-ember-400">
+                Forgot password?
+              </Link>
+            }
+            {...register("password")}
+          />
+          <Button type="submit" size="lg" className="w-full rounded-lg" disabled={isSubmitting}>
+            {isSubmitting && <Loader2 className="animate-spin" />} Sign in
+          </Button>
+        </form>
+      </AuthMethods>
     </AuthLayout>
   );
 }

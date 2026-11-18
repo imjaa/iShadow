@@ -20,6 +20,7 @@ export function buildAuth(deps: {
     webUrl: config.webUrl,
     extraTrustedOrigins: config.TRUSTED_ORIGINS,
     production: config.production,
+    emailPassword: config.EMAIL_PASSWORD_AUTH,
     google: config.google,
     rateLimitStorage: config.RATE_LIMIT_STORAGE,
     rateLimitEnabled: config.RATE_LIMIT_ENABLED,

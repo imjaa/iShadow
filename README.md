@@ -60,7 +60,7 @@ Open http://localhost:5173. Routes: `/` landing · `/scenes` · `/scene/:slug` �
 | MinIO console (S3 storage) | http://localhost:9001 | `minioadmin` / `minioadmin` |
 | MinIO S3 API | http://localhost:9000 | same keys |
 | Postgres | `localhost:5432` | `shadowspeak` / `shadowspeak`, db `shadowspeak` |
-| Seeded admin | sign in at `/sign-in` | `SEED_ADMIN_EMAIL` / `SEED_ADMIN_PASSWORD` from `packages/db/.env` |
+| Seeded admin | sign in at `/sign-in` | Set `SEED_ADMIN_EMAIL` to **your Google address**: signing in with Google links to that account, which the seed made an admin |
 
 The official MinIO images are no longer published to public registries, so `docker-compose.yml` uses `pgsty/minio`, a maintained community build of the same server.
 
@@ -75,6 +75,7 @@ Every app has its own `.env.example`. The backend validates its env with Zod at 
 | backend | `BETTER_AUTH_URL` | none | Public URL of the auth server. **The web origin** (the browser reaches auth through the web's `/api` proxy) |
 | backend | `WEB_URL` | none | Web origin: trusted origin (CSRF), CORS, email links |
 | backend | `TRUSTED_ORIGINS` | | Extra trusted origins, comma-separated. `shadowspeak://` (mobile) is always trusted |
+| backend | `EMAIL_PASSWORD_AUTH` | `false` | `false` = sign-in and sign-up are **"Continue with Google" only** (current setup). `true` turns the email + password forms (and their API) back on |
 | backend | `GOOGLE_CLIENT_ID` / `GOOGLE_CLIENT_SECRET` | | Google sign-in; both or neither |
 | backend | `RATE_LIMIT_STORAGE` · `RATE_LIMIT_ENABLED` | `database` · off in dev | Auth rate limiter (always on in production) |
 | backend | `S3_ENDPOINT` · `S3_REGION` · `S3_BUCKET` · `S3_ACCESS_KEY_ID` · `S3_SECRET_ACCESS_KEY` · `S3_FORCE_PATH_STYLE` | MinIO | Storage (MinIO, Cloudflare R2 or AWS S3) |
@@ -125,6 +126,7 @@ sequenceDiagram
   B->>B: upload file straight to S3/MinIO
 ```
 
+- **Right now sign-in is Google only** (`EMAIL_PASSWORD_AUTH=false`). Set it to `true` to bring back everything below about email + password.
 - **Email + password:** sign-up signs you in right away. Verification is required only to upload recordings. Forgot / reset password by email. Resetting signs out other sessions.
 - **Google:** "Continue with Google" appears when `GOOGLE_CLIENT_*` are set. An existing password account with the same email is linked. Apple sign-in: TODO for the iOS release.
 - **Sessions:** stored in Postgres, 30-day expiry, renewed daily while used. The cookie caches the session for 5 minutes, but API guards always re-check the database, so "Sign out of all devices" and account deletion take effect immediately.

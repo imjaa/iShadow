@@ -23,6 +23,8 @@ export interface CreateAuthOptions {
   /** Extra trusted origins (comma-separated env, e.g. a staging site). */
   extraTrustedOrigins?: string[];
   production: boolean;
+  /** Email + password sign-up/sign-in (off = Google only). Default on. */
+  emailPassword?: boolean;
   google?: { clientId: string; clientSecret: string };
   rateLimitStorage?: "database" | "memory";
   /** Turn the rate limiter on outside production (it's off in dev by default). */
@@ -54,7 +56,7 @@ export function createAuth(o: CreateAuthOptions) {
     ],
 
     emailAndPassword: {
-      enabled: true,
+      enabled: o.emailPassword ?? true,
       // Users can sign in unverified; uploading recordings requires a verified email (backend guard).
       requireEmailVerification: false,
       minPasswordLength: 8,

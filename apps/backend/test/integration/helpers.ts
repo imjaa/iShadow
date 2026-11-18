@@ -35,6 +35,7 @@ export function makeApp(env: Record<string, string> = {}) {
       S3_SECRET_ACCESS_KEY: "test",
       FFMPEG_PATH: "/nonexistent/ffmpeg", // keep uploads as-is (no transcoding in tests)
       RATE_LIMIT_STORAGE: "memory",
+      EMAIL_PASSWORD_AUTH: "true", // the tests sign up with email + password
       MAX_UPLOAD_MB: "5",
       ...env,
     }),

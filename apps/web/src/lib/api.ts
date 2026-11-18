@@ -65,6 +65,7 @@ export interface Capabilities {
 }
 export interface ClientConfig {
   googleEnabled: boolean;
+  emailPasswordEnabled: boolean;
   maxUploadMb: number;
 }
 

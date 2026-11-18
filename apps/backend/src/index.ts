@@ -12,7 +12,11 @@ if (interrupted) console.warn(`[backend] marked ${interrupted} interrupted recor
 
 const server = app.listen(config.PORT, async () => {
   console.log(`[backend] listening on :${config.PORT} · auth at ${config.authUrl}/api/auth · web ${config.webUrl}`);
-  if (!config.google) console.log("[backend] Google sign-in disabled (set GOOGLE_CLIENT_ID / GOOGLE_CLIENT_SECRET)");
+  if (!config.google) {
+    const msg = "Google sign-in is not configured (set GOOGLE_CLIENT_ID / GOOGLE_CLIENT_SECRET)";
+    if (config.EMAIL_PASSWORD_AUTH) console.log(`[backend] ${msg}`);
+    else console.warn(`[backend] ⚠ ${msg}. Email + password is off (EMAIL_PASSWORD_AUTH=false), so nobody can sign in yet.`);
+  }
   if (!(await isFfmpegAvailable(config.FFMPEG_PATH))) {
     console.warn("[backend] ffmpeg not found: recordings are kept as uploaded (no MP4 conversion)");
   }

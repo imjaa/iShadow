@@ -44,7 +44,7 @@ export function createApp(ctx: AppContext) {
 
   // Public client config (what the sign-in screen can offer).
   app.get("/api/config", (_req, res) => {
-    res.json({ googleEnabled: !!config.google, maxUploadMb: config.MAX_UPLOAD_MB });
+    res.json({ googleEnabled: !!config.google, emailPasswordEnabled: config.EMAIL_PASSWORD_AUTH, maxUploadMb: config.MAX_UPLOAD_MB });
   });
 
   app.use("/api/scenes", scenesRouter(ctx.scenes));

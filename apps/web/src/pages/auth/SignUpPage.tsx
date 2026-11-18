@@ -6,7 +6,7 @@ import { useForm } from "react-hook-form";
 import { Link, useNavigate, useSearchParams } from "react-router";
 import { z } from "zod";
 import { AuthLayout } from "@/components/auth/AuthLayout";
-import { GoogleButton } from "@/components/auth/GoogleButton";
+import { AuthMethods } from "@/components/auth/AuthMethods";
 import { RedirectIfSignedIn } from "@/components/auth/RequireAuth";
 import { Button } from "@/components/ui/button";
 import { FormAlert, TextField } from "@/components/ui/form";
@@ -53,10 +53,17 @@ function SignUpForm({ next }: { next: string }) {
       callbackURL: `/verify-email?verified=1&next=${encodeURIComponent(next)}`,
     });
     if (err) {
-      setError(err.code === "USER_ALREADY_EXISTS" || err.status === 422 ? "An account with this email already exists. Sign in instead." : authErrorMessage(err));
+      setError(
+        err.code === "USER_ALREADY_EXISTS" || err.status === 422
+          ? "An account with this email already exists. Sign in instead."
+          : authErrorMessage(err),
+      );
       return;
     }
-    navigate(`/verify-email?sent=1&email=${encodeURIComponent(email)}&next=${encodeURIComponent(next)}`, { replace: true });
+    navigate(
+      `/verify-email?sent=1&email=${encodeURIComponent(email)}&next=${encodeURIComponent(next)}`,
+      { replace: true },
+    );
   });
 
   return (
@@ -70,34 +77,63 @@ function SignUpForm({ next }: { next: string }) {
       footer={
         <>
           Already have an account?{" "}
-          <Link to={next !== "/scenes" ? `/sign-in?next=${encodeURIComponent(next)}` : "/sign-in"} className="font-medium text-ember-400 hover:text-ember-300">
+          <Link
+            to={next !== "/scenes" ? `/sign-in?next=${encodeURIComponent(next)}` : "/sign-in"}
+            className="font-medium text-ember-400 hover:text-ember-300"
+          >
             Sign in
           </Link>
         </>
       }
     >
-      <GoogleButton next={next} label="Sign up with Google" />
-      <form onSubmit={onSubmit} className="space-y-4" noValidate>
-        {error && <FormAlert>{error}</FormAlert>}
-        <TextField label="Name" autoComplete="name" autoFocus error={errors.name?.message} {...register("name")} />
-        <TextField label="Email" type="email" autoComplete="email" error={errors.email?.message} {...register("email")} />
-        <TextField label="Password" type="password" autoComplete="new-password" hint="At least 8 characters" error={errors.password?.message} {...register("password")} />
-        <TextField label="Confirm password" type="password" autoComplete="new-password" error={errors.confirm?.message} {...register("confirm")} />
-        <Button type="submit" size="lg" className="w-full rounded-lg" disabled={isSubmitting}>
-          {isSubmitting && <Loader2 className="animate-spin" />} Create account
-        </Button>
-        <p className="text-center text-xs text-steel-500">
-          By signing up you agree to our{" "}
-          <Link to="/terms" className="underline hover:text-steel-300">
-            Terms
-          </Link>{" "}
-          and{" "}
-          <Link to="/privacy" className="underline hover:text-steel-300">
-            Privacy policy
-          </Link>
-          .
-        </p>
-      </form>
+      <AuthMethods next={next} googleLabel="Sign up with Google">
+        <form onSubmit={onSubmit} className="space-y-4" noValidate>
+          {error && <FormAlert>{error}</FormAlert>}
+          <TextField
+            label="Name"
+            autoComplete="name"
+            autoFocus
+            error={errors.name?.message}
+            {...register("name")}
+          />
+          <TextField
+            label="Email"
+            type="email"
+            autoComplete="email"
+            error={errors.email?.message}
+            {...register("email")}
+          />
+          <TextField
+            label="Password"
+            type="password"
+            autoComplete="new-password"
+            hint="At least 8 characters"
+            error={errors.password?.message}
+            {...register("password")}
+          />
+          <TextField
+            label="Confirm password"
+            type="password"
+            autoComplete="new-password"
+            error={errors.confirm?.message}
+            {...register("confirm")}
+          />
+          <Button type="submit" size="lg" className="w-full rounded-lg" disabled={isSubmitting}>
+            {isSubmitting && <Loader2 className="animate-spin" />} Create account
+          </Button>
+        </form>
+      </AuthMethods>
+      <p className="mt-5 text-center text-xs text-steel-500">
+        By continuing you agree to our{" "}
+        <Link to="/terms" className="underline hover:text-steel-300">
+          Terms
+        </Link>{" "}
+        and{" "}
+        <Link to="/privacy" className="underline hover:text-steel-300">
+          Privacy policy
+        </Link>
+        .
+      </p>
     </AuthLayout>
   );
 }
