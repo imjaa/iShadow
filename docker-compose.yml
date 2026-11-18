@@ -1,0 +1,64 @@
+# Local infrastructure for ShadowSpeak. Start with `pnpm db:up`.
+#   Postgres  localhost:5432  (shadowspeak / shadowspeak)
+#   MinIO     S3 API localhost:9000, console http://localhost:9001  (minioadmin / minioadmin)
+#   Mailpit   SMTP localhost:1025, inbox http://localhost:8025
+name: shadowspeak
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: shadowspeak
+      POSTGRES_PASSWORD: shadowspeak
+      POSTGRES_DB: shadowspeak
+    ports: ["5432:5432"]
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U shadowspeak -d shadowspeak"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  # Separate throwaway database for integration tests (`pnpm test:integration`). No volume: wiped on restart.
+  postgres-test:
+    image: postgres:16-alpine
+    profiles: [test]
+    environment:
+      POSTGRES_USER: shadowspeak
+      POSTGRES_PASSWORD: shadowspeak
+      POSTGRES_DB: shadowspeak_test
+    ports: ["5433:5432"]
+    tmpfs: [/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U shadowspeak -d shadowspeak_test"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+  # Official MinIO images are no longer published to public registries; pgsty/minio is a maintained
+  # community build of the same server. The bucket and its public-read policy for scenes/* are created
+  # by `pnpm db:seed` through the S3 API (works the same against R2 / AWS S3).
+  minio:
+    image: pgsty/minio:RELEASE.2026-08-04T00-00-00Z
+    restart: unless-stopped
+    command: server /data --console-address ":9001"
+    environment:
+      MINIO_ROOT_USER: minioadmin
+      MINIO_ROOT_PASSWORD: minioadmin
+    ports: ["9000:9000", "9001:9001"]
+    volumes: [miniodata:/data]
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fs http://localhost:9000/minio/health/live || wget -qO- http://localhost:9000/minio/health/live"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  mailpit:
+    image: axllent/mailpit:v1.34.0
+    restart: unless-stopped
+    ports: ["1025:1025", "8025:8025"]
+
+volumes:
+  pgdata:
+  miniodata:
