@@ -4,9 +4,8 @@ Shadow iconic movie scenes to practice spoken English. Subtitles stay in sync an
 
 ```
 apps/
-  web/        React + Vite + Tailwind (shadcn-style) + Framer Motion: the practice app
+  web/        React + Vite + Tailwind (shadcn-style) + Framer Motion: landing page + the practice app
   backend/    Express modular monolith: scenes · media · recordings
-  landing/    Astro static marketing page (SEO, sitemap, OG image), separate deploy
   mobile/     (empty, TODO: Expo)
 packages/
   shared/     Pure TS domain logic: types, VTT/SRT parser, cue sync, loop state machine (+ tests)
@@ -24,11 +23,10 @@ Requirements: Node ≥ 20, pnpm 10 (`npm i -g pnpm`; Node 26 no longer ships cor
 pnpm install
 cp apps/backend/.env.example apps/backend/.env   # already done if you cloned as-is
 cp apps/web/.env.example apps/web/.env
-cp apps/landing/.env.example apps/landing/.env
-pnpm dev          # backend :4000 + web :5173 + landing :4321 (Turborepo)
+pnpm dev          # backend :4000 + web :5173 (Turborepo)
 ```
 
-Open http://localhost:5173 (app) or http://localhost:4321 (landing page).
+Open http://localhost:5173. Routes: `/` landing page, `/scenes` scene library, `/scene/:slug` practice, `/privacy`, `/terms`.
 
 Other scripts: `pnpm test` (shared unit tests), `pnpm typecheck`, `pnpm lint`, `pnpm build`.
 
@@ -43,8 +41,7 @@ Other scripts: `pnpm test` (shared unit tests), `pnpm typecheck`, `pnpm lint`, `
 | backend | `MAX_UPLOAD_MB` | `300` | Upload limit for `/recordings/convert` |
 | backend | `STORAGE_DIR` / `SEED_FILE` | `storage/`, `data/scenes.json` | Override media / seed locations |
 | web | `VITE_API_URL` | `http://localhost:4000` | Backend URL |
-| landing | `PUBLIC_APP_URL` | `http://localhost:5173` | Where the "Get started" / "Watch demo" buttons link |
-| landing | `SITE_URL` | `http://localhost:4321` | Public landing URL for canonical, Open Graph and sitemap. **Set it in production** |
+| web | `VITE_SITE_URL` | `http://localhost:5173` | Public site URL for canonical, Open Graph, `robots.txt` and `sitemap.xml`. **Set it in production** |
 
 ### ffmpeg (optional, recommended)
 
@@ -128,10 +125,11 @@ Scenes sit behind a `SceneRepository` interface (`apps/backend/src/modules/scene
 
 ## Landing page
 
-`apps/landing` is a static Astro site: zero client JS except the small hero karaoke loop, self-hosted fonts, and `prefers-reduced-motion` support.
+The landing page is part of the web app (`/`). Its sections are in `apps/web/src/components/landing/`, and its pages are `src/pages/LandingPage.tsx` and `LegalPage.tsx`. Every "Get started" button goes to `/scenes`, and "Watch demo" opens `/scene/who-wants-to-be-king` (both in `src/lib/routes.ts`).
 
-- `pnpm --filter @shadowspeak/landing build` outputs plain files in `apps/landing/dist/`. Deploy them to any static host (Netlify, Vercel, Cloudflare Pages, S3).
-- Artwork lives in `public/images/`. Each image ships as `<name>.webp` (1672 px) plus `-960` and `-640` copies, so browsers download only the size they need. `src/components/Artwork.astro` renders them, and each placement sets its own focal point with `position`:
+- Social-preview tags, canonical URL and JSON-LD are static in `apps/web/index.html`, because crawlers don't run JS. `vite.config.ts` fills in `VITE_SITE_URL` and emits `robots.txt` and `sitemap.xml` on build.
+- The app is a single-page app: in production, the host must serve `index.html` for unknown paths (SPA fallback) so `/scenes`, `/privacy` etc. load on refresh.
+- Artwork lives in `apps/web/public/images/`. Each image ships as `<name>.webp` (1672 px) plus `-960` and `-640` copies, so browsers download only the size they need. `components/landing/Artwork.tsx` renders them, and each placement sets its own focal point with `position`:
   - `shadowspeak-castle-background`: hero background, video card, phone
   - `shadowspeak-first-scene-cta-background`: the "Your first scene is waiting" banner
 
