@@ -6,7 +6,10 @@ import { useScenes } from "@/hooks/useScene";
 import { ErrorState } from "@/components/ErrorState";
 import { PageMeta } from "@/components/PageMeta";
 import { SceneCard, SceneCardSkeleton } from "@/components/SceneCard";
-import { SceneFilters } from "@/components/catalog/SceneFilters";
+import { SceneFacets, SceneSearch } from "@/components/catalog/SceneFilters";
+import { FeaturedScene, FeaturedSceneSkeleton } from "@/components/catalog/FeaturedScene";
+import { useAuth } from "@/hooks/useAuth";
+import { useLastScene } from "@/hooks/useLastScene";
 import { Button } from "@/components/ui/button";
 import { EMPTY_FILTER, type SceneFilter, filterFromParams, filterScenes, filterToParams, isFiltered, popularTags } from "@/lib/scene-filter";
 
@@ -14,6 +17,8 @@ const GRID = "grid gap-5 sm:grid-cols-2 lg:grid-cols-3";
 
 export function ScenesPage() {
   const scenes = useScenes();
+  const { user, isSignedIn } = useAuth();
+  const { last } = useLastScene();
   const [params, setParams] = useSearchParams();
   const query = params.toString();
   const fromUrl = useMemo(() => filterFromParams(new URLSearchParams(query)), [query]);
@@ -46,86 +51,98 @@ export function ScenesPage() {
   const tags = useMemo(() => (all ? popularTags(all) : []), [all]);
   const shown = useMemo(() => (all ? filterScenes(all, filter) : []), [all, filter]);
 
+  // Banner: the scene this browser was last practicing, else the first scene.
+  const lastScene = all?.find((sc) => sc.slug === last?.slug);
+  const featured = lastScene ?? all?.[0];
+  const showFeatured = !isFiltered(filter);
+  const firstName = (user?.displayName || user?.name || "").split(/\s+/)[0];
+
   return (
     <div className="min-h-dvh">
       <PageMeta title="Scenes · iShadow" description="Pick a movie scene to shadow." />
-      <main className="mx-auto max-w-6xl px-4 pb-20 sm:px-6">
-        <section className="relative pb-8 pt-10 sm:pb-10 sm:pt-14">
-          <div aria-hidden className="pointer-events-none absolute -left-20 -top-10 size-72 rounded-full bg-ember-500/10 blur-[100px]" />
-          <motion.h1
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.42, ease: [0.16, 1, 0.3, 1] }}
-            className="relative font-display text-5xl leading-[0.95] tracking-display text-steel-50 sm:text-6xl"
-          >
-            Speak like
-            <br />
-            the <span className="text-ember-500">screen</span>.
-          </motion.h1>
-          <motion.p
+      <main className="mx-auto max-w-6xl space-y-8 px-4 pb-20 pt-8 sm:px-6 sm:pt-10">
+        {/* Header: title + tagline on the left, search on the right */}
+        <header className="flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
+          <motion.div
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.08, duration: 0.42, ease: [0.16, 1, 0.3, 1] }}
-            className="relative mt-4 max-w-md text-steel-300"
+            transition={{ duration: 0.42, ease: [0.16, 1, 0.3, 1] }}
+            className="min-w-0"
           >
-            Pick a scene. Shadow every word in sync. Record your duet and share it.
-          </motion.p>
-        </section>
-
-        <div className="mb-6">
-          <SceneFilters filter={filter} onChange={setFilter} tags={tags} resultCount={shown.length} />
-        </div>
-
-        <div className="mb-4 flex items-baseline justify-between">
-          <h2 className="text-xs font-semibold uppercase tracking-wide text-steel-400">
-            {all ? (isFiltered(filter) ? `${shown.length} of ${all.length} scenes` : `${all.length} scenes`) : "Scenes"}
-          </h2>
-          {all && isFiltered(filter) && (
-            <button type="button" onClick={() => setFilter(EMPTY_FILTER)} className="text-xs font-medium text-ember-400 hover:text-ember-300">
-              Clear filters
-            </button>
-          )}
-        </div>
-
-        {scenes.status === "loading" && (
-          <div className={GRID} aria-busy="true" aria-label="Loading scenes">
-            {[0, 1, 2].map((i) => (
-              <SceneCardSkeleton key={i} />
-            ))}
-          </div>
-        )}
-
-        {scenes.status === "error" && <ErrorState error={scenes.error} onRetry={scenes.reload} />}
-
-        {all && all.length === 0 && (
-          <EmptyState icon={<Clapperboard className="size-6" />} title="No scenes yet" body="New scenes are on the way. Check back soon." />
-        )}
-
-        {all && all.length > 0 && shown.length === 0 && (
-          <EmptyState
-            icon={<SearchX className="size-6" />}
-            title="No scenes match"
-            body="Try another word, or loosen the difficulty and tag filters."
-            action={
-              <Button variant="secondary" size="sm" onClick={() => setFilter(EMPTY_FILTER)}>
-                Clear filters
-              </Button>
-            }
-          />
-        )}
-
-        {shown.length > 0 && (
-          <motion.div layout className={GRID}>
-            <AnimatePresence mode="popLayout" initial={false}>
-              {shown.map((s, i) => (
-                <SceneCard key={s.id} scene={s} index={i} />
-              ))}
-            </AnimatePresence>
+            <p className="eyebrow">{isSignedIn && firstName ? `${greeting()}, ${firstName}` : "Scene library"}</p>
+            <h1 className="mt-1 font-display text-4xl leading-none tracking-display text-steel-50 sm:text-5xl">
+              Speak like the <span className="text-ember-500">screen</span>.
+            </h1>
+            <p className="mt-2 max-w-lg text-steel-300">Pick a scene. Shadow every word in sync. Record your duet and share it.</p>
           </motion.div>
-        )}
+          <SceneSearch value={filter.q} onChange={(q) => setFilter({ ...filter, q })} className="w-full md:w-80 lg:w-96" />
+        </header>
+
+        {/* Featured / continue banner (hidden while filtering, to focus on results) */}
+        {scenes.status === "loading" && <FeaturedSceneSkeleton />}
+        {featured && showFeatured && <FeaturedScene scene={featured} resume={!!lastScene} />}
+
+        {/* Filters + results */}
+        <section aria-labelledby="all-scenes" className="space-y-5">
+          <div className="flex items-center justify-between gap-4">
+            <h2 id="all-scenes" className="font-display text-2xl tracking-display text-steel-50 sm:text-3xl">
+              All scenes
+            </h2>
+            {all && isFiltered(filter) && (
+              <button type="button" onClick={() => setFilter(EMPTY_FILTER)} className="text-sm font-medium text-ember-400 hover:text-ember-300">
+                Clear filters
+              </button>
+            )}
+          </div>
+
+          {all && all.length > 0 && <SceneFacets filter={filter} onChange={setFilter} tags={tags} resultCount={shown.length} total={all.length} />}
+
+          {scenes.status === "loading" && (
+            <div className={GRID} aria-busy="true" aria-label="Loading scenes">
+              {[0, 1, 2].map((i) => (
+                <SceneCardSkeleton key={i} />
+              ))}
+            </div>
+          )}
+
+          {scenes.status === "error" && <ErrorState error={scenes.error} onRetry={scenes.reload} />}
+
+          {all && all.length === 0 && (
+            <EmptyState icon={<Clapperboard className="size-6" />} title="No scenes yet" body="New scenes are on the way. Check back soon." />
+          )}
+
+          {all && all.length > 0 && shown.length === 0 && (
+            <EmptyState
+              icon={<SearchX className="size-6" />}
+              title="No scenes match"
+              body="Try another word, or loosen the difficulty and tag filters."
+              action={
+                <Button variant="secondary" size="sm" onClick={() => setFilter(EMPTY_FILTER)}>
+                  Clear filters
+                </Button>
+              }
+            />
+          )}
+
+          {shown.length > 0 && (
+            <motion.div layout className={GRID}>
+              <AnimatePresence mode="popLayout" initial={false}>
+                {shown.map((sc, i) => (
+                  <SceneCard key={sc.id} scene={sc} index={i} />
+                ))}
+              </AnimatePresence>
+            </motion.div>
+          )}
+        </section>
       </main>
     </div>
   );
+}
+
+/** "Good morning" / "Good afternoon" / "Good evening" by local time. */
+function greeting() {
+  const h = new Date().getHours();
+  return h < 12 ? "Good morning" : h < 18 ? "Good afternoon" : "Good evening";
 }
 
 function EmptyState({ icon, title, body, action }: { icon: React.ReactNode; title: string; body: string; action?: React.ReactNode }) {
