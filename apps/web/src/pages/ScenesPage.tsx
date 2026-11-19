@@ -4,7 +4,6 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useSearchParams } from "react-router";
 import { useScenes } from "@/hooks/useScene";
 import { ErrorState } from "@/components/ErrorState";
-import { AppHeader } from "@/components/shell/AppHeader";
 import { PageMeta } from "@/components/PageMeta";
 import { SceneCard, SceneCardSkeleton } from "@/components/SceneCard";
 import { SceneFilters } from "@/components/catalog/SceneFilters";
@@ -50,7 +49,6 @@ export function ScenesPage() {
   return (
     <div className="min-h-dvh">
       <PageMeta title="Scenes · iShadow" description="Pick a movie scene to shadow." />
-      <AppHeader />
       <main className="mx-auto max-w-6xl px-4 pb-20 sm:px-6">
         <section className="relative pb-8 pt-10 sm:pb-10 sm:pt-14">
           <div aria-hidden className="pointer-events-none absolute -left-20 -top-10 size-72 rounded-full bg-ember-500/10 blur-[100px]" />

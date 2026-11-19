@@ -2,7 +2,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { Film } from "lucide-react";
 import { Link, Route, Routes, useLocation } from "react-router";
 import { PageMeta } from "./components/PageMeta";
-import { AppHeader } from "./components/shell/AppHeader";
+import { AppShell } from "./components/shell/AppShell";
 import { buttonVariants } from "./components/ui/button";
 import { LandingPage } from "./pages/LandingPage";
 import { PrivacyPage, TermsPage } from "./pages/LegalPage";
@@ -20,11 +20,13 @@ import { AccountPage } from "./pages/me/AccountPage";
 import { MyProgressPage } from "./pages/me/MyProgressPage";
 import { MyRecordingsPage } from "./pages/me/MyRecordingsPage";
 
+/** Pages outside the app shell (landing, legal, auth). Everything else renders inside AppShell. */
+const STANDALONE_PATHS = new Set(["/", "/privacy", "/terms", "/sign-in", "/sign-up", "/verify-email", "/forgot-password", "/reset-password", "/onboarding"]);
+
 function NotFound() {
   return (
     <div className="flex min-h-dvh flex-col">
       <PageMeta title="Page not found · iShadow" />
-      <AppHeader />
       <main className="grid flex-1 place-items-center px-4 py-20 text-center">
         <div className="flex max-w-sm flex-col items-center gap-4">
           <span className="grid size-14 place-items-center rounded-full bg-white/[0.04] text-steel-300" aria-hidden>
@@ -48,7 +50,8 @@ export function App() {
       {/* New page starts at the top (after the old one has faded out). */}
       <AnimatePresence mode="wait" onExitComplete={() => window.scrollTo({ top: 0, behavior: "instant" })}>
         <motion.div
-          key={location.pathname}
+          // App pages share one key so the sidebar shell stays mounted; it fades its own content.
+          key={STANDALONE_PATHS.has(location.pathname) ? location.pathname : "app"}
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
@@ -56,10 +59,8 @@ export function App() {
         >
           <Routes location={location}>
             <Route path="/" element={<LandingPage />} />
-            <Route path={SCENES_PATH} element={<ScenesPage />} />
             <Route path="/privacy" element={<PrivacyPage />} />
             <Route path="/terms" element={<TermsPage />} />
-            <Route path="/scene/:slug" element={<ScenePage />} />
 
             {/* auth */}
             <Route path="/sign-in" element={<SignInPage />} />
@@ -69,13 +70,16 @@ export function App() {
             <Route path="/reset-password" element={<ResetPasswordPage />} />
             <Route path="/onboarding" element={<OnboardingPage />} />
 
-            {/* signed-in */}
-            <Route path="/account" element={<RequireAuth><AccountPage /></RequireAuth>} />
-            <Route path="/me/recordings" element={<RequireAuth><MyRecordingsPage /></RequireAuth>} />
-            <Route path="/me/progress" element={<RequireAuth><MyProgressPage /></RequireAuth>} />
-            <Route path="/admin/scenes" element={<RequireAdmin><AdminScenesPage /></RequireAdmin>} />
-
-            <Route path="*" element={<NotFound />} />
+            {/* app pages: left sidebar (bottom tabs on phones) */}
+            <Route element={<AppShell />}>
+              <Route path={SCENES_PATH} element={<ScenesPage />} />
+              <Route path="/scene/:slug" element={<ScenePage />} />
+              <Route path="/account" element={<RequireAuth><AccountPage /></RequireAuth>} />
+              <Route path="/me/recordings" element={<RequireAuth><MyRecordingsPage /></RequireAuth>} />
+              <Route path="/me/progress" element={<RequireAuth><MyProgressPage /></RequireAuth>} />
+              <Route path="/admin/scenes" element={<RequireAdmin><AdminScenesPage /></RequireAdmin>} />
+              <Route path="*" element={<NotFound />} />
+            </Route>
           </Routes>
         </motion.div>
       </AnimatePresence>

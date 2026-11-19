@@ -6,8 +6,7 @@ import { Controller, useForm } from "react-hook-form";
 import { useNavigate } from "react-router";
 import { z } from "zod";
 import { useEmailPasswordEnabled } from "@/components/auth/AuthMethods";
-import { Avatar } from "@/components/auth/UserMenu";
-import { AppHeader } from "@/components/shell/AppHeader";
+import { Avatar } from "@/components/ui/avatar";
 import { ErrorState } from "@/components/ErrorState";
 import { PageMeta } from "@/components/PageMeta";
 import { Button } from "@/components/ui/button";
@@ -24,7 +23,6 @@ export function AccountPage() {
   return (
     <div className="min-h-dvh pb-20">
       <PageMeta title="Account · iShadow" />
-      <AppHeader crumbs={[{ label: "Account" }]} />
       <main className="mx-auto max-w-3xl space-y-6 px-4 pt-10 sm:px-6">
         <h1 className="font-display text-5xl tracking-display text-steel-50">Account</h1>
         {me.status === "loading" && <div className="h-64 animate-pulse rounded-2xl bg-night" />}

@@ -165,10 +165,15 @@ Audit found `rounded-[3px]`, `[5px]`, `[8px]` ×2, `[21px]` and `[26px]`. Each o
 ### Native controls
 `<select>` in `form.tsx` stays native for accessibility, but is styled with tokens (chevron background and `bg-slate`). There are no unstyled inputs.
 
-### App shell (header)
-- **One `AppHeader` component.** Today `UserMenu.tsx` and `ScenePage.tsx` each render their own header.
-- Glass, `h-16`, `border-b border-white/[0.06]`, sticky.
-- Content: logo, then a breadcrumb (`Scenes / <scene title>` on the studio), then route links with an ember underline indicator (`layoutId`), then a `?` shortcuts popover, then the user menu.
+### App shell (sidebar)
+- **`AppShell`** is the layout route for every app page (scenes, scene, progress, recordings, account, admin, 404). There is no top navbar on these pages; the landing page and auth screens keep their own headers.
+- **Left sidebar (md+):** sticky, `w-64`, or `w-[76px]` when collapsed. Contents, top to bottom:
+  - logo with a collapse chevron (the choice is remembered in localStorage);
+  - nav items Scenes, Progress, Recordings and Manage scenes (admin only), with the active item on a `bg-white/[0.07]` pill that slides between items (`layoutId`) and an ember icon;
+  - an ember **Continue practicing** button that reopens the last scene this browser opened (or **Start practicing**, which opens the library);
+  - a profile card pinned to the bottom (avatar, name, day streak, and a "⋯" menu with Account and Sign out). Signed-out visitors and guests see a sign-in card in that spot.
+- **Scene page:** the sidebar auto-collapses to the icon rail. Expanding it there lasts only until you leave the page. `PageToolbar` (back, breadcrumb, `?` shortcuts popover, Record) sits above the video.
+- **Phones (< md):** a fixed glass bottom tab bar with Scenes, Progress, Recordings and Profile (or Sign in), with safe-area padding.
 
 ### Scene card
 - 16:9 poster in a `rounded-lg` frame; image scales 1.05 on hover over 420ms `out`.

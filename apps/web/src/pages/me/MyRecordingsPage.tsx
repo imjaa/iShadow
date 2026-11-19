@@ -3,7 +3,6 @@ import { formatTime } from "@ishadow/shared";
 import { AlertTriangle, Download, Film, Loader2, RotateCcw, Trash2 } from "lucide-react";
 import { useEffect, useState } from "react";
 import { Link } from "react-router";
-import { AppHeader } from "@/components/shell/AppHeader";
 import { ErrorState } from "@/components/ErrorState";
 import { PageMeta } from "@/components/PageMeta";
 import { Button, buttonVariants } from "@/components/ui/button";
@@ -25,7 +24,6 @@ export function MyRecordingsPage() {
   return (
     <div className="min-h-dvh pb-20">
       <PageMeta title="My recordings · iShadow" />
-      <AppHeader />
       <main className="mx-auto max-w-6xl px-4 pt-10 sm:px-6">
         <h1 className="font-display text-5xl tracking-display text-steel-50">My recordings</h1>
         <p className="mt-2 text-steel-400">Duets you saved to your library. Download links expire after a few minutes.</p>

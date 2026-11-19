@@ -2,7 +2,6 @@ import type { Scene } from "@ishadow/shared";
 import { Clock, Flame, Trophy, Zap } from "lucide-react";
 import type { ReactNode } from "react";
 import { Link } from "react-router";
-import { AppHeader } from "@/components/shell/AppHeader";
 import { ErrorState } from "@/components/ErrorState";
 import { PageMeta } from "@/components/PageMeta";
 import { useAsync } from "@/hooks/useAsync";
@@ -17,7 +16,6 @@ export function MyProgressPage() {
   return (
     <div className="min-h-dvh pb-20">
       <PageMeta title="My progress · iShadow" />
-      <AppHeader />
       <main className="mx-auto max-w-6xl px-4 pt-10 sm:px-6">
         <h1 className="font-display text-5xl tracking-display text-steel-50">My progress</h1>
         {data.status === "loading" && <div className="mt-8 h-40 animate-pulse rounded-2xl bg-night" />}

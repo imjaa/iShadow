@@ -1,10 +1,11 @@
 import { AnimatePresence } from "framer-motion";
 import { CheckCircle2, ChevronDown, ChevronUp, CircleDot, Heart } from "lucide-react";
-import { useCallback, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { useClock, type PlaybackClock } from "@/lib/playback-clock";
 import { Link, useLocation, useParams } from "react-router";
 import { type CueLine, type Scene, findCurrentCueIndex, getNextCueIndex, getPrevCueIndex } from "@ishadow/shared";
 import { useKeyboardShortcuts } from "@/hooks/useKeyboardShortcuts";
+import { useLastScene } from "@/hooks/useLastScene";
 import { useLoopLine } from "@/hooks/useLoopLine";
 import { useFavorite, usePractice } from "@/hooks/usePractice";
 import { usePlayer } from "@/hooks/usePlayer";
@@ -14,7 +15,7 @@ import { cn } from "@/lib/utils";
 import { parseYouTubeId } from "@/lib/youtube";
 import { ErrorState } from "@/components/ErrorState";
 import { LoopControls } from "@/components/LoopControls";
-import { AppHeader } from "@/components/shell/AppHeader";
+import { PageToolbar } from "@/components/shell/PageToolbar";
 import type { Shortcut } from "@/components/shell/ShortcutsPopover";
 import { PageMeta } from "@/components/PageMeta";
 import { SCENES_PATH } from "@/lib/routes";
@@ -53,6 +54,8 @@ export function ScenePage() {
 }
 
 function SceneView({ scene }: { scene: Scene }) {
+  const { remember } = useLastScene();
+  useEffect(() => remember({ slug: scene.slug, title: scene.title }), [remember, scene.slug, scene.title]);
   const subs = useSubtitles(scene.subtitlesUrl);
   const cues = subs.data ?? EMPTY;
   const player = usePlayer({ durationHint: scene.durationSec, youtubeId: parseYouTubeId(scene.videoUrl) });
@@ -101,9 +104,8 @@ function SceneView({ scene }: { scene: Scene }) {
 
   return (
     <div className="flex min-h-dvh flex-col lg:h-dvh">
-      <AppHeader
+      <PageToolbar
         wide
-        hideNav
         back={{ to: SCENES_PATH, label: "Back to scenes" }}
         crumbs={[{ label: "Scenes", to: SCENES_PATH }, { label: scene.title }]}
         shortcuts={SCENE_SHORTCUTS}

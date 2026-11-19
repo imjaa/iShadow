@@ -5,7 +5,6 @@ import { Eye, EyeOff, Loader2, Pencil, Plus, Trash2, X } from "lucide-react";
 import { useState } from "react";
 import { Controller, useForm } from "react-hook-form";
 import { z } from "zod";
-import { AppHeader } from "@/components/shell/AppHeader";
 import { ErrorState } from "@/components/ErrorState";
 import { PageMeta } from "@/components/PageMeta";
 import { Button } from "@/components/ui/button";
@@ -37,7 +36,6 @@ export function AdminScenesPage() {
   return (
     <div className="min-h-dvh pb-20">
       <PageMeta title="Manage scenes · iShadow" />
-      <AppHeader crumbs={[{ label: "Manage scenes" }]} />
       <main className="mx-auto max-w-6xl px-4 pt-10 sm:px-6">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
