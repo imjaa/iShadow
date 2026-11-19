@@ -125,5 +125,24 @@
       "dramatic-pauses",
       "famous-quotes"
     ]
+  },
+  {
+    "id": "scn_tyrion_002",
+    "slug": "a-mind-needs-books",
+    "title": "A Mind Needs Books (\"Tyrion & Jon Snow\")",
+    "character": "Tyrion Lannister & Jon Snow",
+    "show": "Game of Thrones",
+    "difficulty": "intermediate",
+    "durationSec": 92,
+    "video": "https://www.youtube.com/watch?v=ljGAEZKrhPs",
+    "poster": "https://i.ytimg.com/vi/ljGAEZKrhPs/maxresdefault.jpg",
+    "subtitles": "subtitles.vtt",
+    "tags": [
+      "dialogue",
+      "wit",
+      "british-accent",
+      "famous-quotes",
+      "duet"
+    ]
   }
 ]
