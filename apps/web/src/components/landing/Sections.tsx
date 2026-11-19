@@ -1,11 +1,12 @@
 import type { CSSProperties } from "react";
 import { Link } from "react-router";
-import { Columns2, Gauge, Mic, Music, Play, Repeat, Share } from "lucide-react";
+import { Columns2, Gauge, Music, Play, Repeat } from "lucide-react";
 import { Logo } from "@/components/Logo";
 import { DEMO_PATH, SCENES_PATH } from "@/lib/routes";
 import { Artwork } from "./Artwork";
 import { Embers } from "./Embers";
 import { ProductMockup } from "./ProductMockup";
+import { Walkthrough } from "./Walkthrough";
 
 const delay = (s: number) => ({ "--delay": `${s}s` }) as CSSProperties;
 
@@ -15,7 +16,7 @@ export function LandingNav() {
       <nav className="mx-auto flex h-20 max-w-page items-center justify-between px-5 sm:px-8" aria-label="Main">
         <Logo className="text-3xl" />
         <div className="flex items-center gap-6 sm:gap-8">
-          <a href="#how-it-works" className="hidden text-[15px] text-steel-300 transition-colors hover:text-steel-50 sm:block">
+          <a href="#how-it-works" className="hidden text-sm font-medium text-steel-300 transition-colors hover:text-steel-50 sm:block">
             How it works
           </a>
           <Link to={SCENES_PATH} className="btn-primary h-10 px-5 text-sm">
@@ -68,15 +69,9 @@ export function Hero() {
   );
 }
 
-const STEPS = [
-  { n: 1, title: "Watch", body: "Pick a scene and watch it with synced subtitles.", Icon: Play },
-  { n: 2, title: "Shadow", body: "Speak along line by line. Loop and slow down any line.", Icon: Mic },
-  { n: 3, title: "Record & share", body: "Record a duet with your camera and download it for TikTok.", Icon: Share },
-];
-
 export function HowItWorks() {
   return (
-    <section id="how-it-works" className="mx-auto max-w-page scroll-mt-8 px-5 py-10 sm:px-8 sm:py-12" aria-labelledby="how-title">
+    <section id="how-it-works" className="mx-auto max-w-page scroll-mt-8 px-5 py-10 sm:px-8 sm:py-14" aria-labelledby="how-title">
       <div className="mb-10 flex items-center gap-6">
         <span className="h-px flex-1 bg-gradient-to-r from-transparent to-rune" />
         <h2 id="how-title" className="display text-5xl sm:text-6xl">
@@ -84,20 +79,7 @@ export function HowItWorks() {
         </h2>
         <span className="h-px flex-1 bg-gradient-to-l from-transparent to-rune" />
       </div>
-      <ol className="grid gap-4 md:grid-cols-3 md:gap-5">
-        {STEPS.map(({ n, title, body, Icon }) => (
-          <li key={n} className="glass-card group relative flex gap-3 p-6 transition-colors hover:border-ember-500/30">
-            <div className="flex-1">
-              <div className="flex items-center gap-3.5">
-                <span className="grid size-8 shrink-0 place-items-center rounded-full bg-ember-500 text-lg font-bold text-void">{n}</span>
-                <h3 className="whitespace-nowrap text-xl font-semibold text-steel-50">{title}</h3>
-              </div>
-              <p className="mt-4 leading-relaxed text-steel-400">{body}</p>
-            </div>
-            <Icon className="size-8 shrink-0 text-steel-400 transition-colors group-hover:text-ember-400" strokeWidth={1.5} aria-hidden />
-          </li>
-        ))}
-      </ol>
+      <Walkthrough />
     </section>
   );
 }
