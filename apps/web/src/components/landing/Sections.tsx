@@ -2,7 +2,8 @@ import type { CSSProperties } from "react";
 import { Link } from "react-router";
 import { ArrowRight, Clapperboard, Columns2, Gauge, Music, Play, Repeat } from "lucide-react";
 import { Logo } from "@/components/Logo";
-import { DEMO_PATH, SCENES_PATH } from "@/lib/routes";
+import { useStartPath } from "@/hooks/useStartPath";
+import { DEMO_PATH } from "@/lib/routes";
 import { Artwork } from "./Artwork";
 import { Embers } from "./Embers";
 import { ProductMockup } from "./ProductMockup";
@@ -11,6 +12,7 @@ import { Walkthrough } from "./Walkthrough";
 const delay = (s: number) => ({ "--delay": `${s}s` }) as CSSProperties;
 
 export function LandingNav() {
+  const startPath = useStartPath(); // signed in → scenes, otherwise sign in first
   return (
     <header className="absolute inset-x-0 top-0 z-30">
       <nav className="mx-auto flex h-20 max-w-page items-center justify-between px-5 sm:px-8" aria-label="Main">
@@ -19,7 +21,7 @@ export function LandingNav() {
           <a href="#how-it-works" className="hidden min-h-10 items-center text-sm font-medium text-steel-300 sm:inline-flex transition-colors hover:text-steel-50">
             How it works
           </a>
-          <Link to={SCENES_PATH} className="btn-primary h-10 px-5 text-sm">
+          <Link to={startPath} className="btn-primary h-10 px-5 text-sm">
             Get started
           </Link>
         </div>
@@ -29,6 +31,7 @@ export function LandingNav() {
 }
 
 export function Hero() {
+  const startPath = useStartPath(); // signed in → scenes, otherwise sign in first
   return (
     <section className="relative flex flex-1 flex-col justify-center overflow-hidden pt-28 sm:pt-32 lg:pt-36">
       {/* backdrop art, faded into the page on the left and bottom */}
@@ -55,7 +58,7 @@ export function Hero() {
             {/* CTA wrapper: positions the "It's Free" tag over the button's top-right edge.
                 The tag is decorative (pointer-events-none) so the whole button stays clickable. */}
             <div className="relative">
-              <Link to={SCENES_PATH} className="btn-primary h-14 px-8 text-[17px]">
+              <Link to={startPath} className="btn-primary h-14 px-8 text-[17px]">
                 Let&apos;s Practice <ArrowRight className="size-5" strokeWidth={2.25} aria-hidden />
                 <span className="sr-only">, it&apos;s free</span>
               </Link>
@@ -155,6 +158,7 @@ export function Features() {
 const CATALOG_SHOWS = ["Vikings", "Game of Thrones", "Snowfall"];
 
 export function FinalCta() {
+  const startPath = useStartPath(); // signed in → scenes, otherwise sign in first
   return (
     <section className="relative isolate w-full overflow-hidden pb-28 pt-14 sm:pb-32 sm:pt-20" aria-labelledby="cta-title">
       {/* Stage horizon: a glowing curved floor line casting warm light upward. Full-bleed,
@@ -179,7 +183,7 @@ export function FinalCta() {
         <p className="mt-3 max-w-2xl text-lg text-steel-200 sm:text-xl">
           Pick a scene from Vikings, Game of Thrones or Snowfall and speak your first line in under 30 seconds.
         </p>
-        <Link to={SCENES_PATH} className="btn-primary mt-9 h-14 px-14 text-[17px]">
+        <Link to={startPath} className="btn-primary mt-9 h-14 px-14 text-[17px]">
           Choose a scene
         </Link>
         <p className="mt-3 text-sm text-steel-300">100% free · Runs in your browser</p>
