@@ -29,11 +29,21 @@ export function LogoMark({ className }: { className?: string }) {
 }
 
 /**
- * Logo link to the landing page: the mark plus the iShadow wordmark.
- * `markOnly` for tight spots (the collapsed sidebar). Size it with a text-* class:
- * the mark scales with the font size.
+ * Logo link to the landing page: the mark plus the wordmark.
+ * - default: "iSHADOW" in the display face (Bebas Neue is caps-only)
+ * - `wordmark="mixed"`: "iShadow" in Inter, for UI chrome like the sidebar
+ * - `markOnly`: the mark alone (collapsed sidebar)
+ * Size it with a text-* class: the mark scales with the font size.
  */
-export function Logo({ className, markOnly = false }: { className?: string; markOnly?: boolean }) {
+export function Logo({
+  className,
+  markOnly = false,
+  wordmark = "display",
+}: {
+  className?: string;
+  markOnly?: boolean;
+  wordmark?: "display" | "mixed";
+}) {
   return (
     <Link
       to="/"
@@ -41,11 +51,16 @@ export function Logo({ className, markOnly = false }: { className?: string; mark
       className={cn("inline-flex items-center gap-2 font-display text-2xl leading-none tracking-display text-steel-50", className)}
     >
       <LogoMark className="h-[1.15em]" />
-      {!markOnly && (
-        <span className="translate-y-[0.06em]">
-          <span className="text-ember-500">i</span>SHADOW
-        </span>
-      )}
+      {!markOnly &&
+        (wordmark === "mixed" ? (
+          <span className="font-sans font-bold tracking-tight">
+            <span className="text-ember-500">i</span>Shadow
+          </span>
+        ) : (
+          <span className="translate-y-[0.06em]">
+            <span className="text-ember-500">i</span>SHADOW
+          </span>
+        ))}
     </Link>
   );
 }

@@ -107,7 +107,7 @@ function Sidebar({ collapsed, onToggle }: { collapsed: boolean; onToggle: () => 
         {collapsed ? (
           <Logo markOnly className="grid size-10 place-items-center text-[26px]" />
         ) : (
-          <Logo className="text-[26px]" />
+          <Logo wordmark="mixed" className="text-[22px]" />
         )}
         <button
           type="button"

@@ -32,7 +32,9 @@ export function PageToolbar({
     // Floating bar: inset by the page padding (so it spans exactly the content
     // width) with space above it, rounded, sticky while the page scrolls.
     <header className="sticky top-0 z-header shrink-0 px-4 pt-4 sm:px-6">
-      <div className="glass flex h-14 items-center gap-2 rounded-2xl px-3 sm:gap-4 sm:px-4">
+      {/* Frosted glass: translucent fill, strong blur with a little saturation boost,
+          a light top-edge highlight and a soft drop shadow. */}
+      <div className="flex h-14 items-center gap-2 rounded-xl border border-white/[0.09] bg-white/[0.045] px-3 shadow-[inset_0_1px_0_theme(colors.white/10%),0_10px_30px_-12px_theme(colors.void/85%)] backdrop-blur-2xl backdrop-saturate-150 sm:gap-4 sm:px-4">
         {back && (
           <Link
             to={back.to}
