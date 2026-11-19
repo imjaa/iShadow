@@ -88,5 +88,23 @@
       "british-accent",
       "famous-quotes"
     ]
+  },
+  {
+    "id": "scn_ragnar_002",
+    "slug": "king-ragnar",
+    "title": "King Ragnar (\"That is my name!\")",
+    "character": "Ragnar Lothbrok",
+    "show": "Vikings",
+    "difficulty": "advanced",
+    "durationSec": 119,
+    "video": "https://www.youtube.com/watch?v=5lhfvO9oktw",
+    "poster": "https://i.ytimg.com/vi/5lhfvO9oktw/maxresdefault.jpg",
+    "subtitles": "subtitles.vtt",
+    "tags": [
+      "monologue",
+      "confrontation",
+      "british-accent",
+      "dramatic-pauses"
+    ]
   }
 ]
