@@ -174,6 +174,26 @@ export function FinalCta() {
 }
 
 /**
+ * Backdrop for How it works: dark woven fabric with soft curtain folds and a warm
+ * stage wash from above, vignetted so it fades into the sections around it. Pure CSS.
+ */
+export function FabricBackdrop({ children }: { children: React.ReactNode }) {
+  return (
+    <div className="relative isolate flex flex-1 flex-col">
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-0 -z-10 overflow-hidden [mask-image:radial-gradient(ellipse_90%_75%_at_50%_50%,black_45%,transparent_100%)]"
+      >
+        <div className="fabric-folds absolute inset-0" />
+        <div className="fabric-weave absolute inset-0" />
+        <div className="absolute inset-x-0 top-0 h-2/3 bg-[radial-gradient(ellipse_at_top,theme(colors.ember.500/9%)_0%,transparent_65%)]" />
+      </div>
+      {children}
+    </div>
+  );
+}
+
+/**
  * Backdrop for the closing section ("cinema soundstage"): a wide ember spotlight
  * behind the features and a faint micro-dot acoustic panel pattern. Pure CSS.
  */

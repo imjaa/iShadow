@@ -1,5 +1,5 @@
 import { useRef } from "react";
-import { Features, FinalCta, Hero, HowItWorks, LandingNav, SiteFooter, Soundstage } from "@/components/landing/Sections";
+import { FabricBackdrop, Features, FinalCta, Hero, HowItWorks, LandingNav, SiteFooter, Soundstage } from "@/components/landing/Sections";
 import { ScrollSection, useSectionPaging } from "@/components/landing/SectionPager";
 import { PageMeta } from "@/components/PageMeta";
 
@@ -28,9 +28,11 @@ export function LandingPage() {
           <Hero />
         </ScrollSection>
         <ScrollSection containerRef={scroller} className="snap-start">
-          <div className="flex flex-1 flex-col justify-center">
-            <HowItWorks />
-          </div>
+          <FabricBackdrop>
+            <div className="flex flex-1 flex-col justify-center">
+              <HowItWorks />
+            </div>
+          </FabricBackdrop>
         </ScrollSection>
         <ScrollSection containerRef={scroller} exit={false} className="snap-start">
           <Soundstage>
