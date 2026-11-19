@@ -69,23 +69,34 @@ export function Hero() {
   );
 }
 
-export function HowItWorks() {
+/** Section opener: eyebrow + one supporting line + big title between two rules. */
+function SectionHeading({ id, eyebrow, lead, title }: { id: string; eyebrow: string; lead: string; title: string }) {
   return (
-    <section id="how-it-works" className="mx-auto max-w-page scroll-mt-8 px-5 py-10 sm:px-8 sm:py-14" aria-labelledby="how-title">
-      {/* The method behind it, in one line */}
+    <>
       <div className="mx-auto mb-8 max-w-3xl text-center">
-        <p className="eyebrow">The secret of polyglots &amp; actors: speech shadowing</p>
-        <p className="mt-2 text-steel-300">
-          Shadowing trains your ear and your voice at the same time, building a natural speech rhythm without translating in your head.
-        </p>
+        <p className="eyebrow">{eyebrow}</p>
+        <p className="mt-2 text-steel-300">{lead}</p>
       </div>
       <div className="mb-10 flex items-center gap-6">
         <span className="h-px flex-1 bg-gradient-to-r from-transparent to-rune" />
-        <h2 id="how-title" className="display text-5xl sm:text-6xl">
-          How it works
+        <h2 id={id} className="display text-5xl sm:text-6xl">
+          {title}
         </h2>
         <span className="h-px flex-1 bg-gradient-to-l from-transparent to-rune" />
       </div>
+    </>
+  );
+}
+
+export function HowItWorks() {
+  return (
+    <section id="how-it-works" className="mx-auto max-w-page scroll-mt-8 px-5 py-10 sm:px-8 sm:py-14" aria-labelledby="how-title">
+      <SectionHeading
+        id="how-title"
+        eyebrow="The secret of polyglots & actors: speech shadowing"
+        lead="Shadowing trains your ear and your voice at the same time, building a natural speech rhythm without translating in your head."
+        title="How it works"
+      />
       <Walkthrough />
     </section>
   );
@@ -100,7 +111,13 @@ const FEATURES = [
 
 export function Features() {
   return (
-    <section className="mx-auto max-w-page px-5 py-8 sm:px-8 sm:py-12" aria-label="Features">
+    <section className="mx-auto max-w-page px-5 py-8 sm:px-8 sm:py-12" aria-labelledby="features-title">
+      <SectionHeading
+        id="features-title"
+        eyebrow="Built for real spoken English"
+        lead="Every tool is designed around one goal: hearing the rhythm of real dialogue and saying it back with confidence."
+        title="What you get"
+      />
       <ul className="grid gap-4 md:grid-cols-2 md:gap-5">
         {FEATURES.map(({ title, body, Icon }) => (
           <li key={title} className="glass-card flex items-center gap-6 px-7 py-7 transition-colors hover:border-ember-500/30">
