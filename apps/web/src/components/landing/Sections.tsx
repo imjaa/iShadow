@@ -190,8 +190,9 @@ export function FabricBackdrop({ children }: { children: React.ReactNode }) {
         <div className="absolute inset-0 [mask-image:radial-gradient(ellipse_75%_100%_at_50%_50%,black_40%,transparent_100%)]">
           <div className="fabric-folds absolute inset-0" />
           <div className="fabric-weave absolute inset-0" />
-          {/* Warm stage wash, centred a little above the cards rather than at the edge. */}
-          <div className="absolute inset-x-0 top-[12%] h-2/3 bg-[radial-gradient(ellipse_at_top,theme(colors.ember.500/9%)_0%,transparent_65%)]" />
+          {/* Warm stage wash: an oval glow that reaches transparent inside its own radius,
+              so it has no edge anywhere (a top-anchored gradient left a hard line). */}
+          <div className="absolute inset-0 bg-[radial-gradient(ellipse_55%_40%_at_50%_32%,theme(colors.ember.500/9%)_0%,theme(colors.ember.500/4%)_45%,transparent_100%)]" />
         </div>
       </div>
       {children}
