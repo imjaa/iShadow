@@ -1,6 +1,6 @@
 import type { CSSProperties } from "react";
 import { Link } from "react-router";
-import { Clapperboard, Columns2, Gauge, Music, Play, Repeat } from "lucide-react";
+import { ArrowRight, Clapperboard, Columns2, Gauge, Music, Play, Repeat } from "lucide-react";
 import { Logo } from "@/components/Logo";
 import { DEMO_PATH, SCENES_PATH } from "@/lib/routes";
 import { Artwork } from "./Artwork";
@@ -52,9 +52,24 @@ export function Hero() {
             Pick an iconic scene, match the actor’s cadence with real-time karaoke subtitles, and record your duet in seconds.
           </p>
           <div className="anim-fade-up mt-9 flex flex-wrap gap-4" style={delay(0.24)}>
-            <Link to={SCENES_PATH} className="btn-primary h-14 px-8 text-[17px]">
-              Practice a scene free
-            </Link>
+            {/* CTA wrapper: positions the "It's Free" tag over the button's top-right edge.
+                The tag is decorative (pointer-events-none) so the whole button stays clickable. */}
+            <div className="relative">
+              <Link to={SCENES_PATH} className="btn-primary h-14 px-8 text-[17px]">
+                Let&apos;s Practice <ArrowRight className="size-5" strokeWidth={2.25} aria-hidden />
+                <span className="sr-only">, it&apos;s free</span>
+              </Link>
+              <span
+                aria-hidden
+                className="pointer-events-none absolute -right-3 -top-4 z-10 -rotate-[8deg] rounded-md bg-green-600 px-2 py-0.5 text-sm font-bold text-white shadow-[0_6px_16px_-4px_theme(colors.void/70%)] sm:-right-5"
+              >
+                It&apos;s Free
+                {/* little "pop" marks */}
+                <svg viewBox="0 0 24 24" className="absolute -right-3 -top-3 size-5 rotate-[8deg] text-ember-400" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round">
+                  <path d="M6 3l1.5 5M14 5l-4 4M18 13l-6-1" />
+                </svg>
+              </span>
+            </div>
             <Link to={DEMO_PATH} className="btn-outline h-14 px-7 text-[17px]">
               <Play className="size-4" fill="currentColor" strokeWidth={1.75} /> Watch demo
             </Link>
