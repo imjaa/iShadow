@@ -130,7 +130,8 @@ export function RecordStudio({
       tabCapture.stop();
       return;
     }
-    if (!canRecord || recorder.phase === "done") return;
+    if (recorder.phase === "done") return recorder.reset(); // R = retake from the preview
+    if (!canRecord) return;
     if (captureMode) {
       // Must run inside this click/keypress: Chrome asks to share the tab (only the first time).
       const cap = await tabCapture.ensure(player.frameRef.current);
@@ -148,21 +149,21 @@ export function RecordStudio({
 
   return (
     <motion.div
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      exit={{ opacity: 0 }}
-      className="fixed inset-0 z-50 flex flex-col bg-void/95 backdrop-blur-xl"
+      initial={{ opacity: 0, scale: 0.985 }}
+      animate={{ opacity: 1, scale: 1, transition: { duration: 0.42, ease: [0.16, 1, 0.3, 1] } }}
+      exit={{ opacity: 0, scale: 0.985, transition: { duration: 0.22 } }}
+      className="grain fixed inset-0 z-overlay flex flex-col bg-void/95 backdrop-blur-xl"
       role="dialog"
       aria-modal="true"
       aria-label="Duet studio"
     >
       <header className="flex items-center gap-3 border-b border-white/[0.06] px-4 py-3 sm:px-6">
-        <Camera className="size-4 text-ember-500" />
+        <Camera className="size-4 text-ember-500" aria-hidden />
         <h2 className="font-display text-xl tracking-display text-steel-50">Duet Studio</h2>
         <span className="hidden truncate text-sm text-steel-400 sm:inline">{scene.title}</span>
         {recorder.phase === "recording" && (
-          <Badge variant="live" className="ml-2 gap-1.5">
-            <span className="size-1.5 animate-pulse rounded-full bg-steel-50" /> REC {formatTime(recorder.elapsed)}
+          <Badge variant="live" dot className="ml-2 font-mono tabular-nums" role="status" aria-label={`Recording, ${formatTime(recorder.elapsed)}`}>
+            REC {formatTime(recorder.elapsed)}
           </Badge>
         )}
         <Button variant="ghost" size="icon-sm" className="ml-auto" onClick={close} aria-label="Close studio (Esc)" disabled={busy}>
@@ -317,16 +318,16 @@ export function RecordStudio({
 
               <Button
                 size="lg"
-                variant={busy ? "secondary" : "destructive"}
+                variant={busy ? "secondary" : "record"}
                 onClick={() => void toggleRecord()}
                 disabled={!canRecord || tabCapture.state.status === "requesting"}
-                className="h-14 text-base"
+                className="h-14 rounded-xl text-base"
               >
-                {busy ? <Square className="fill-current" /> : <Circle className="fill-current" />}
+                {busy ? <Square className="fill-current" aria-hidden /> : <Circle className="fill-current" aria-hidden />}
                 {recorder.phase === "countdown" ? "Cancel" : recorder.phase === "recording" ? "Stop" : "Record"}
-                <kbd className="ml-1 rounded border border-white/20 px-1 font-mono text-xs">R</kbd>
+                <kbd className="ml-1 rounded-sm border border-white/25 px-1 font-mono text-xs">R</kbd>
               </Button>
-              <p className="-mt-3 text-center text-xs text-steel-600">Recording stops by itself when the scene ends.</p>
+              <p className="-mt-3 text-center text-xs text-steel-400">Recording stops by itself when the scene ends.</p>
             </>
           )}
         </aside>
