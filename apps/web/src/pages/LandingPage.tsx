@@ -1,22 +1,21 @@
 import { useRef } from "react";
 import { FabricBackdrop, Features, FinalCta, Hero, HowItWorks, LandingNav, SiteFooter, Soundstage } from "@/components/landing/Sections";
-import { ScrollSection, useSectionPaging } from "@/components/landing/SectionPager";
+import { ScrollSection, useSmoothAnchors } from "@/components/landing/SectionPager";
 import { PageMeta } from "@/components/PageMeta";
 
 /**
  * Three full-screen sections: 1. Hero  2. How it works  3. Features + final CTA + footer.
- * Desktop: wheel/keys glide between sections (useSectionPaging). Phones: native
- * scrolling with gentle snap. Each section's content is tied to scroll position, so
- * the outgoing one lifts and fades while the incoming one rises into place.
+ * Scrolling is free and native (no paging or snapping). Each section's content eases
+ * in gently with scroll position; the nav's in-page link glides to its section.
  */
 export function LandingPage() {
   const scroller = useRef<HTMLDivElement>(null);
-  useSectionPaging(scroller);
+  useSmoothAnchors(scroller);
 
   return (
     <div
       ref={scroller}
-      className="relative h-dvh snap-y snap-proximity overflow-y-auto overflow-x-hidden overscroll-y-contain text-steel-300 lg:snap-none"
+      className="relative h-dvh overflow-y-auto overflow-x-hidden overscroll-y-contain text-steel-300"
     >
       <PageMeta
         title="iShadow: Shadow movie scenes, master spoken English"
@@ -24,17 +23,17 @@ export function LandingPage() {
       />
       <LandingNav />
       <main>
-        <ScrollSection containerRef={scroller} enter={false} className="snap-start">
+        <ScrollSection containerRef={scroller} enter={false}>
           <Hero />
         </ScrollSection>
-        <ScrollSection containerRef={scroller} className="snap-start">
+        <ScrollSection containerRef={scroller}>
           <FabricBackdrop>
             <div className="flex flex-1 flex-col justify-center">
               <HowItWorks />
             </div>
           </FabricBackdrop>
         </ScrollSection>
-        <ScrollSection containerRef={scroller} exit={false} className="snap-start">
+        <ScrollSection containerRef={scroller} exit={false}>
           <Soundstage>
             <div className="flex flex-1 flex-col justify-center">
               <Features />
