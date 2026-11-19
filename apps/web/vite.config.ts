@@ -1,3 +1,5 @@
+import fs from "node:fs";
+import { createRequire } from "node:module";
 import path from "node:path";
 import react from "@vitejs/plugin-react";
 import { defineConfig, loadEnv, type Plugin } from "vite";
@@ -27,18 +29,26 @@ function siteMeta(siteUrl: string): Plugin {
 
 /**
  * Tailwind only reloads its own config file, not the `@ishadow/ui-tokens` preset it
- * imports, so token edits left the dev server with stale classes (500 on index.css).
- * Restart the server when a token file changes.
+ * imports: that module stays in Node's require cache, so token edits left the dev
+ * server serving stale classes (missing utilities, or a 500 on index.css). On a token
+ * change: drop the cached token modules, bump the Tailwind config's mtime so Tailwind
+ * re-reads it, and restart Vite.
  */
 function restartOnTokenChange(): Plugin {
   const tokensDir = path.resolve(import.meta.dirname, "../../packages/ui-tokens/src");
+  const twConfig = path.resolve(import.meta.dirname, "tailwind.config.ts");
+  const cache = createRequire(import.meta.url).cache;
   return {
     name: "ishadow-restart-on-token-change",
     apply: "serve",
     configureServer(server) {
       server.watcher.add(tokensDir);
       server.watcher.on("change", (file) => {
-        if (file.startsWith(tokensDir)) void server.restart();
+        if (!file.startsWith(tokensDir)) return;
+        for (const key of Object.keys(cache)) if (key.startsWith(tokensDir) || key === twConfig) delete cache[key];
+        const now = new Date();
+        fs.utimesSync(twConfig, now, now);
+        void server.restart();
       });
     },
   };
