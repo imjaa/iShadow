@@ -47,6 +47,22 @@
     @apply bg-night/55 backdrop-blur-xl border border-white/[0.06] shadow-glass;
   }
 
+  /* Loading placeholder with a slow sheen. */
+  .skeleton {
+    @apply relative overflow-hidden bg-iron;
+  }
+  .skeleton::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    transform: translateX(-100%);
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.04), transparent);
+    animation: shimmer 1.6s ease-in-out infinite;
+  }
+  @keyframes shimmer {
+    to { transform: translateX(100%); }
+  }
+
   .scrollbar-thin {
     scrollbar-width: thin;
     scrollbar-color: theme("colors.steel.700") transparent;
@@ -121,5 +137,5 @@
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .grain::after, .anim-ember, .anim-rec, .anim-scrub, .anim-wave, .anim-fade-up { animation: none !important; }
+  .grain::after, .skeleton::after, .anim-ember, .anim-rec, .anim-scrub, .anim-wave, .anim-fade-up { animation: none !important; }
 }
