@@ -1,6 +1,6 @@
 import type { CSSProperties } from "react";
 import { Link } from "react-router";
-import { Columns2, Gauge, Music, Play, Repeat } from "lucide-react";
+import { Clapperboard, Columns2, Gauge, Music, Play, Repeat } from "lucide-react";
 import { Logo } from "@/components/Logo";
 import { DEMO_PATH, SCENES_PATH } from "@/lib/routes";
 import { Artwork } from "./Artwork";
@@ -120,7 +120,10 @@ export function Features() {
       />
       <ul className="grid gap-4 md:grid-cols-2 md:gap-5">
         {FEATURES.map(({ title, body, Icon }) => (
-          <li key={title} className="glass-card flex items-center gap-6 px-7 py-7 transition-colors hover:border-ember-500/30">
+          <li
+            key={title}
+            className="glass-card flex items-center gap-6 px-7 py-7 transition-[border-color,box-shadow] duration-base hover:border-ember-500/40 hover:shadow-[0_0_30px_-10px_theme(colors.ember.500/20%)]"
+          >
             <Icon className="size-12 shrink-0 text-ember-500" strokeWidth={1.6} aria-hidden />
             <div>
               <h3 className="text-xl font-semibold text-steel-50">{title}</h3>
@@ -133,28 +136,56 @@ export function Features() {
   );
 }
 
+/** Shows in the scene catalog (keep in sync with the seed). */
+const CATALOG_SHOWS = ["Vikings", "Game of Thrones", "Snowfall"];
+
 export function FinalCta() {
   return (
-    <section className="mx-auto max-w-page px-5 py-14 sm:px-8 sm:py-20" aria-labelledby="cta-title">
-      <div className="relative overflow-hidden rounded-2xl border border-ember-500/50 shadow-[0_0_60px_-10px_theme(colors.ember.500/35%),inset_0_0_40px_-10px_theme(colors.ember.500/25%)]">
-        <Artwork name="ishadow-first-scene-cta-background" className="absolute inset-0 size-full" position="50% 58%" sizes="(min-width: 1200px) 1136px, 100vw" />
-        {/* darken the center for the headline; the braziers at the edges stay bright */}
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,theme(colors.void/78%)_0%,theme(colors.void/45%)_55%,theme(colors.void/10%)_100%)]" />
-        <Embers className="absolute inset-0 size-full" count={14} />
-        <div className="relative flex flex-col items-center px-6 py-14 text-center sm:py-16">
-          <h2 id="cta-title" className="display text-[2.6rem] sm:text-6xl">
-            Take the stage. No account required.
-          </h2>
-          <p className="mt-3 max-w-2xl text-lg text-steel-200 sm:text-xl">
-            Pick a scene from Vikings, Game of Thrones or Snowfall and speak your first line in under 30 seconds.
-          </p>
-          <Link to={SCENES_PATH} className="btn-primary mt-8 h-14 px-14 text-[17px]">
-            Choose a scene
-          </Link>
-          <p className="mt-3 text-sm text-steel-300">100% free · Runs in your browser</p>
-        </div>
+    <section className="relative isolate w-full overflow-hidden pb-28 pt-14 sm:pb-32 sm:pt-20" aria-labelledby="cta-title">
+      {/* Stage horizon: a glowing curved floor line casting warm light upward. Full-bleed,
+          fading out at the bottom so it melts into the footer instead of stopping in a line. */}
+      <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 [mask-image:linear-gradient(to_bottom,black_72%,transparent_100%)]">
+        <div className="absolute bottom-0 left-1/2 h-72 w-[130%] -translate-x-1/2 bg-[radial-gradient(ellipse_at_bottom,theme(colors.ember.500/30%)_0%,theme(colors.ember.600/10%)_40%,transparent_70%)]" />
+        <div className="absolute -bottom-36 left-1/2 h-64 w-[140%] -translate-x-1/2 rounded-[50%] border-t border-ember-400/60 shadow-[0_-10px_50px_-8px_theme(colors.ember.500/55%),inset_0_12px_40px_-12px_theme(colors.ember.400/40%)]" />
+        <Embers className="absolute inset-x-0 bottom-0 h-full w-full opacity-70" count={12} />
+      </div>
+
+      <div className="relative mx-auto flex max-w-page flex-col items-center px-5 text-center sm:px-8">
+        <p className="inline-flex items-center gap-2 rounded-full border border-glass bg-white/[0.04] px-3.5 py-1.5 text-sm text-steel-200 backdrop-blur">
+          <Clapperboard className="size-4 text-ember-400" aria-hidden />
+          <span>
+            <span className="sr-only">Scenes from </span>
+            {CATALOG_SHOWS.join(" · ")}
+          </span>
+        </p>
+        <h2 id="cta-title" className="display mt-6 text-[2.6rem] sm:text-6xl">
+          Take the stage. No account required.
+        </h2>
+        <p className="mt-3 max-w-2xl text-lg text-steel-200 sm:text-xl">
+          Pick a scene from Vikings, Game of Thrones or Snowfall and speak your first line in under 30 seconds.
+        </p>
+        <Link to={SCENES_PATH} className="btn-primary mt-9 h-14 px-14 text-[17px]">
+          Choose a scene
+        </Link>
+        <p className="mt-3 text-sm text-steel-300">100% free · Runs in your browser</p>
       </div>
     </section>
+  );
+}
+
+/**
+ * Backdrop for the closing section ("cinema soundstage"): a wide ember spotlight
+ * behind the features and a faint micro-dot acoustic panel pattern. Pure CSS.
+ */
+export function Soundstage({ children }: { children: React.ReactNode }) {
+  return (
+    <div className="relative isolate flex flex-1 flex-col">
+      <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
+        <div className="absolute left-1/2 top-[8%] h-[38rem] w-[60rem] max-w-[140%] -translate-x-1/2 rounded-full bg-[radial-gradient(ellipse_at_center,theme(colors.ember.500/12%)_0%,theme(colors.ember.600/5%)_45%,transparent_70%)] blur-2xl" />
+        <div className="absolute inset-0 bg-[radial-gradient(theme(colors.white/7%)_1px,transparent_1.5px)] bg-[length:24px_24px] [mask-image:radial-gradient(ellipse_at_50%_35%,black_0%,transparent_75%)]" />
+      </div>
+      {children}
+    </div>
   );
 }
 
