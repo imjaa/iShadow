@@ -52,5 +52,23 @@
       "dramatic-pauses",
       "american-accent"
     ]
+  },
+  {
+    "id": "scn_alonzo_001",
+    "slug": "king-kong-aint-got-shit-on-me",
+    "title": "King Kong Ain't Got Shit on Me",
+    "character": "Alonzo Harris",
+    "show": "Training Day",
+    "difficulty": "advanced",
+    "durationSec": 93,
+    "video": "https://www.youtube.com/watch?v=ymvbuzbJRb0",
+    "poster": "https://i.ytimg.com/vi/ymvbuzbJRb0/maxresdefault.jpg",
+    "subtitles": "subtitles.vtt",
+    "tags": [
+      "monologue",
+      "confrontation",
+      "street-slang",
+      "american-accent"
+    ]
   }
 ]
