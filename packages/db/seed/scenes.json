@@ -106,5 +106,24 @@
       "british-accent",
       "dramatic-pauses"
     ]
+  },
+  {
+    "id": "scn_ragnar_003",
+    "slug": "be-ruthless",
+    "title": "Be Ruthless (\"Ragnar's Farewell to Ivar\")",
+    "character": "Ragnar Lothbrok & Ivar the Boneless",
+    "show": "Vikings",
+    "difficulty": "intermediate",
+    "durationSec": 247,
+    "video": "https://www.youtube.com/watch?v=HA7gZRApCyQ",
+    "poster": "https://i.ytimg.com/vi/HA7gZRApCyQ/maxresdefault.jpg",
+    "subtitles": "subtitles.vtt",
+    "tags": [
+      "dialogue",
+      "farewell",
+      "british-accent",
+      "dramatic-pauses",
+      "famous-quotes"
+    ]
   }
 ]
