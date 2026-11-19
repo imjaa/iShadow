@@ -159,7 +159,7 @@ export function FinalCta() {
           </span>
         </p>
         <h2 id="cta-title" className="display mt-6 text-[2.6rem] sm:text-6xl">
-          Take the stage. No account required.
+          Take the stage. No subscription needed.
         </h2>
         <p className="mt-3 max-w-2xl text-lg text-steel-200 sm:text-xl">
           Pick a scene from Vikings, Game of Thrones or Snowfall and speak your first line in under 30 seconds.
