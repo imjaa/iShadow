@@ -30,7 +30,7 @@ export function LandingNav() {
 
 export function Hero() {
   return (
-    <section className="relative overflow-hidden pt-28 sm:pt-32 lg:pt-36">
+    <section className="relative flex flex-1 flex-col justify-center overflow-hidden pt-28 sm:pt-32 lg:pt-36">
       {/* backdrop art, faded into the page on the left and bottom */}
       <div className="pointer-events-none absolute inset-0">
         <Artwork name="ishadow-castle-background" priority className="absolute inset-0 size-full opacity-60 lg:opacity-100" position="58% 40%" />
@@ -41,7 +41,7 @@ export function Hero() {
         <div className="absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-void/80 to-transparent" />
       </div>
 
-      <div className="relative mx-auto grid max-w-page grid-cols-1 items-center gap-14 px-5 pb-14 sm:px-8 lg:grid-cols-[1.05fr_1fr] lg:gap-8 lg:pb-16">
+      <div className="relative mx-auto grid w-full max-w-page grid-cols-1 items-center gap-14 px-5 pb-14 sm:px-8 lg:grid-cols-[1.05fr_1fr] lg:gap-8 lg:pb-16">
         <div className="min-w-0">
           <p className="eyebrow anim-fade-up">Speak English like the screen</p>
           <h1 className="display anim-fade-up mt-3 text-[clamp(2.75rem,10.5vw,4.5rem)] lg:text-[clamp(4.25rem,6.6vw,5.5rem)]" style={delay(0.08)}>
