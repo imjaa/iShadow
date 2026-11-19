@@ -1,6 +1,6 @@
 import { useEffect, useRef } from "react";
 import { AlertTriangle } from "lucide-react";
-import { type CueLine, findCurrentCueIndex } from "@shadowspeak/shared";
+import { type CueLine, findCurrentCueIndex } from "@ishadow/shared";
 import { type PlaybackClock, useClock } from "@/lib/playback-clock";
 import type { LoopStatus } from "@/hooks/useLoopLine";
 import { cn } from "@/lib/utils";

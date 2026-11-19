@@ -5,7 +5,7 @@ export function LandingPage() {
   return (
     <div className="text-steel-300">
       <PageMeta
-        title="ShadowSpeak: Shadow movie scenes, master spoken English"
+        title="iShadow: Shadow movie scenes, master spoken English"
         description="Pick a famous scene, speak along with word-by-word karaoke subtitles, and record your own TikTok-style duet in seconds. Free, no signup."
       />
       <LandingNav />

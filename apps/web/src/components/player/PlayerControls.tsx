@@ -1,5 +1,5 @@
 import { Pause, Play } from "lucide-react";
-import { formatTime, type CueLine } from "@shadowspeak/shared";
+import { formatTime, type CueLine } from "@ishadow/shared";
 import { PLAYBACK_RATES, type PlayerHandle } from "@/hooks/usePlayer";
 import { useClock } from "@/lib/playback-clock";
 import { Dropdown } from "@/components/ui/dropdown";

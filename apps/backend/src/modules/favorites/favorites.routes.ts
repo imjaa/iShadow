@@ -1,5 +1,5 @@
-import type { PrismaClient } from "@shadowspeak/db";
-import { type FavoriteDto, SceneIdParamSchema } from "@shadowspeak/shared/api";
+import type { PrismaClient } from "@ishadow/db";
+import { type FavoriteDto, SceneIdParamSchema } from "@ishadow/shared/api";
 import { Router } from "express";
 import { params } from "../../lib/validate";
 import { authOf, type Guards } from "../auth/guards";

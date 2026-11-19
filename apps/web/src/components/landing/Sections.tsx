@@ -32,7 +32,7 @@ export function Hero() {
     <section className="relative overflow-hidden pt-28 sm:pt-32 lg:pt-36">
       {/* backdrop art, faded into the page on the left and bottom */}
       <div className="pointer-events-none absolute inset-0">
-        <Artwork name="shadowspeak-castle-background" priority className="absolute inset-0 size-full opacity-60 lg:opacity-100" position="58% 40%" />
+        <Artwork name="ishadow-castle-background" priority className="absolute inset-0 size-full opacity-60 lg:opacity-100" position="58% 40%" />
         {/* keep the headline readable over the sky, then fade into the page */}
         <div className="absolute inset-0 bg-gradient-to-r from-void via-void/75 to-void/20 lg:from-void/95 lg:via-void/55 lg:to-void/10" />
         <Embers className="absolute inset-0 size-full" />
@@ -131,7 +131,7 @@ export function FinalCta() {
   return (
     <section className="mx-auto max-w-page px-5 py-14 sm:px-8 sm:py-20" aria-labelledby="cta-title">
       <div className="relative overflow-hidden rounded-2xl border border-ember-500/50 shadow-[0_0_60px_-10px_rgba(255,138,31,.35),inset_0_0_40px_-10px_rgba(255,138,31,.25)]">
-        <Artwork name="shadowspeak-first-scene-cta-background" className="absolute inset-0 size-full" position="50% 58%" sizes="(min-width: 1200px) 1136px, 100vw" />
+        <Artwork name="ishadow-first-scene-cta-background" className="absolute inset-0 size-full" position="50% 58%" sizes="(min-width: 1200px) 1136px, 100vw" />
         {/* darken the center for the headline; the braziers at the edges stay bright */}
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(5,6,8,.78)_0%,rgba(5,6,8,.45)_55%,rgba(5,6,8,.1)_100%)]" />
         <Embers className="absolute inset-0 size-full" count={14} />
@@ -154,7 +154,7 @@ export function SiteFooter() {
     <footer className="mt-6 border-t border-white/[0.06]">
       <div className="mx-auto flex max-w-page flex-col items-center gap-4 px-5 py-8 text-sm text-steel-500 sm:flex-row sm:justify-between sm:px-8">
         <Logo />
-        <p>© {new Date().getFullYear()} ShadowSpeak</p>
+        <p>© {new Date().getFullYear()} iShadow</p>
         <nav className="flex items-center gap-2" aria-label="Legal">
           <Link to="/privacy" className="hover:text-steel-200">
             Privacy

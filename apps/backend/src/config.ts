@@ -42,7 +42,7 @@ const EnvSchema = z
     S3_PUBLIC_URL: z.url().optional(),
 
     // Email: Resend in production, SMTP (Mailpit) in development
-    MAIL_FROM: z.string().default("ShadowSpeak <no-reply@shadowspeak.local>"),
+    MAIL_FROM: z.string().default("iShadow <no-reply@ishadow.local>"),
     RESEND_API_KEY: z.string().optional(),
     SMTP_HOST: z.string().optional(),
     SMTP_PORT: z.coerce.number().int().positive().default(1025),

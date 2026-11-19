@@ -65,7 +65,7 @@ function SignInForm({ next, googleError }: { next: string; googleError: boolean 
       subtitle="Sign in to save your progress, favorites and duets."
       footer={
         <>
-          New to ShadowSpeak?{" "}
+          New to iShadow?{" "}
           <Link
             to={withNext("/sign-up")}
             className="font-medium text-ember-400 hover:text-ember-300"

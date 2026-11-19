@@ -1,5 +1,5 @@
-import { type CueLine, findCurrentCueIndex } from "@shadowspeak/shared";
-import type { SceneProgressDto } from "@shadowspeak/shared/api";
+import { type CueLine, findCurrentCueIndex } from "@ishadow/shared";
+import type { SceneProgressDto } from "@ishadow/shared/api";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { api } from "@/lib/api";
 import { authClient } from "@/lib/auth";

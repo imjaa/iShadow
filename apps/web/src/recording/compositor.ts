@@ -1,5 +1,5 @@
-import type { CueWord } from "@shadowspeak/shared";
-import { colors } from "@shadowspeak/ui-tokens";
+import type { CueWord } from "@ishadow/shared";
+import { colors } from "@ishadow/ui-tokens";
 
 export type DuetLayout = "split" | "pip";
 
@@ -152,13 +152,13 @@ function drawWatermark(ctx: CanvasRenderingContext2D, x: number, y: number) {
   ctx.font = MARK_FONT;
   ctx.textAlign = "left";
   ctx.textBaseline = "top";
-  ctx.fillStyle = "rgba(242, 245, 248, 0.7)";
   ctx.shadowColor = "rgba(0,0,0,.6)";
   ctx.shadowBlur = 12;
-  ctx.fillText("SHADOW", x, y);
-  const w = ctx.measureText("SHADOW").width;
   ctx.fillStyle = colors.ember[500];
-  ctx.fillText("SPEAK", x + w + 4, y);
+  ctx.fillText("i", x, y);
+  const w = ctx.measureText("i").width;
+  ctx.fillStyle = "rgba(242, 245, 248, 0.7)";
+  ctx.fillText("SHADOW", x + w + 2, y);
   ctx.restore();
 }
 

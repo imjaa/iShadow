@@ -1,5 +1,5 @@
 import { randomBytes } from "node:crypto";
-import { type PrismaClient, Prisma, type User } from "@shadowspeak/db";
+import { type PrismaClient, Prisma, type User } from "@ishadow/db";
 import {
   AVATAR_MAX_BYTES,
   type AvatarUploadResponse,
@@ -7,7 +7,7 @@ import {
   type MeDto,
   OnboardingSchema,
   UpdateMeSchema,
-} from "@shadowspeak/shared/api";
+} from "@ishadow/shared/api";
 import { Router } from "express";
 import type { Response } from "express";
 import { HttpError, notFound } from "../../lib/http-error";

@@ -30,7 +30,7 @@ function env(name: string, fallback?: string): string {
 }
 
 const prisma = createPrismaClient(env("DATABASE_URL"));
-const bucket = env("S3_BUCKET", "shadowspeak");
+const bucket = env("S3_BUCKET", "ishadow");
 const s3 = new S3Client({
   endpoint: process.env.S3_ENDPOINT || undefined,
   region: env("S3_REGION", "us-east-1"),

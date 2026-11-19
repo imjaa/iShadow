@@ -1,4 +1,4 @@
-import { PracticeSessionSchema, SceneIdParamSchema, UpdateProgressSchema } from "@shadowspeak/shared/api";
+import { PracticeSessionSchema, SceneIdParamSchema, UpdateProgressSchema } from "@ishadow/shared/api";
 import { Router } from "express";
 import { z } from "zod";
 import { body, params, query } from "../../lib/validate";

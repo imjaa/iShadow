@@ -23,7 +23,7 @@ export function Layout({ preview, children }: { preview: string; children: React
         <meta charSet="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <meta name="color-scheme" content="dark" />
-        <title>ShadowSpeak</title>
+        <title>iShadow</title>
       </head>
       <body style={{ margin: 0, padding: 0, backgroundColor: c.void, fontFamily: font }}>
         {/* inbox preview line */}
@@ -45,7 +45,7 @@ export function Layout({ preview, children }: { preview: string; children: React
                     </tr>
                     <tr>
                       <td style={{ paddingTop: 20, fontSize: 12, lineHeight: "18px", color: c.muted }}>
-                        You're receiving this because someone used this address on ShadowSpeak. If it wasn't you, ignore this email.
+                        You're receiving this because someone used this address on iShadow. If it wasn't you, ignore this email.
                       </td>
                     </tr>
                   </tbody>

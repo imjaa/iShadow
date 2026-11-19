@@ -1,7 +1,7 @@
 import { defineConfig } from "tsup";
 
 /**
- * Production bundle. Workspace packages (@shadowspeak/*) ship as TypeScript source, so they're
+ * Production bundle. Workspace packages (@ishadow/*) ship as TypeScript source, so they're
  * bundled in; their npm dependencies stay external and are listed in this package.json.
  */
 export default defineConfig({
@@ -11,5 +11,5 @@ export default defineConfig({
   platform: "node",
   clean: true,
   sourcemap: true,
-  noExternal: [/^@shadowspeak\//],
+  noExternal: [/^@ishadow\//],
 });

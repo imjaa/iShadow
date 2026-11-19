@@ -1,5 +1,5 @@
 {
-  "name": "@shadowspeak/backend",
+  "name": "@ishadow/backend",
   "version": "0.0.0",
   "private": true,
   "type": "module",
@@ -17,9 +17,9 @@
     "@aws-sdk/s3-presigned-post": "^3.1171.0",
     "@aws-sdk/s3-request-presigner": "^3.1171.0",
     "@react-email/render": "^2.3.1",
-    "@shadowspeak/auth": "workspace:*",
-    "@shadowspeak/db": "workspace:*",
-    "@shadowspeak/shared": "workspace:*",
+    "@ishadow/auth": "workspace:*",
+    "@ishadow/db": "workspace:*",
+    "@ishadow/shared": "workspace:*",
     "better-auth": "1.7.25",
     "cors": "^2.8.5",
     "dotenv": "^17.2.3",
@@ -36,7 +36,7 @@
     "@better-auth/prisma-adapter": "1.7.25"
   },
   "devDependencies": {
-    "@shadowspeak/config": "workspace:*",
+    "@ishadow/config": "workspace:*",
     "@types/cors": "^2.8.19",
     "@types/express": "^5.0.3",
     "@types/multer": "^2.0.0",

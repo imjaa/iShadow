@@ -1,6 +1,6 @@
 import { AnimatePresence, motion } from "framer-motion";
 import { Loader2, Play } from "lucide-react";
-import type { CueLine, Scene } from "@shadowspeak/shared";
+import type { CueLine, Scene } from "@ishadow/shared";
 import type { PlayerHandle } from "@/hooks/usePlayer";
 import type { LoopHandle } from "@/hooks/useLoopLine";
 import { cn } from "@/lib/utils";

@@ -1,4 +1,4 @@
-import { createWebAuthClient, type SessionUser } from "@shadowspeak/auth/client";
+import { createWebAuthClient, type SessionUser } from "@ishadow/auth/client";
 
 /** Better Auth client. Same-origin (/api/auth via the proxy), so the session cookie is first-party. */
 export const authClient = createWebAuthClient();

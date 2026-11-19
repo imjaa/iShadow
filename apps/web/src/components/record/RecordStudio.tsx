@@ -1,7 +1,7 @@
 import { motion } from "framer-motion";
 import { AlertTriangle, Camera, Circle, FlipHorizontal2, Headphones, MonitorUp, Square, X } from "lucide-react";
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { type CueLine, type Scene, formatTime } from "@shadowspeak/shared";
+import { type CueLine, type Scene, formatTime } from "@ishadow/shared";
 import { useDuetRecorder } from "@/hooks/useDuetRecorder";
 import { useKeyboardShortcuts } from "@/hooks/useKeyboardShortcuts";
 import type { PlayerHandle } from "@/hooks/usePlayer";

@@ -1,5 +1,5 @@
 {
-  "extends": "@shadowspeak/config/tsconfig.node.json",
+  "extends": "@ishadow/config/tsconfig.node.json",
   "compilerOptions": { "lib": ["ES2023", "DOM"] },
   "include": ["src", "auth.cli.ts"]
 }

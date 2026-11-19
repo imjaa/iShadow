@@ -1,5 +1,5 @@
 import { zodResolver } from "@hookform/resolvers/zod";
-import { AVATAR_MAX_BYTES, AVATAR_TYPES, ENGLISH_LEVELS, EnglishLevelSchema, type MeDto, PasswordSchema, UsernameSchema } from "@shadowspeak/shared/api";
+import { AVATAR_MAX_BYTES, AVATAR_TYPES, ENGLISH_LEVELS, EnglishLevelSchema, type MeDto, PasswordSchema, UsernameSchema } from "@ishadow/shared/api";
 import { BadgeCheck, Camera, Laptop, Loader2, LogOut, Smartphone, Trash2 } from "lucide-react";
 import { type ReactNode, useRef, useState } from "react";
 import { useForm } from "react-hook-form";
@@ -23,7 +23,7 @@ export function AccountPage() {
   const me = useAsync((signal) => api.me(signal), []);
   return (
     <div className="min-h-dvh pb-20">
-      <PageMeta title="Account · ShadowSpeak" />
+      <PageMeta title="Account · iShadow" />
       <AppHeader>
         <Logo />
       </AppHeader>

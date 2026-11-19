@@ -1,4 +1,4 @@
-import { createPrismaClient, type PrismaClient } from "@shadowspeak/db";
+import { createPrismaClient, type PrismaClient } from "@ishadow/db";
 import request from "supertest";
 import { createApp } from "../../src/app";
 import { buildConfig, parseEnv } from "../../src/config";

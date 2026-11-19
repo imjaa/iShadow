@@ -1,2 +1,2 @@
-import { node } from "@shadowspeak/config/eslint";
+import { node } from "@ishadow/config/eslint";
 export default node;

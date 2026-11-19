@@ -20,4 +20,4 @@ export type Role = (typeof ROLES)[number];
 export const AUTH_BASE_PATH = "/api/auth";
 
 /** Mobile deep-link scheme (trusted origin for the Expo client). */
-export const APP_SCHEME = "shadowspeak";
+export const APP_SCHEME = "ishadow";

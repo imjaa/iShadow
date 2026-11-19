@@ -17,7 +17,7 @@ interface Options {
 
 export function convertRouter({ ffmpegPath, maxUploadMb, maxConcurrent = 2 }: Options): Router {
   const router = Router();
-  const tmpDir = path.join(os.tmpdir(), "shadowspeak");
+  const tmpDir = path.join(os.tmpdir(), "ishadow");
   mkdirSync(tmpDir, { recursive: true });
   let running = 0;
 
@@ -66,7 +66,7 @@ export function convertRouter({ ffmpegPath, maxUploadMb, maxConcurrent = 2 }: Op
         running--;
       }
 
-      const name = (typeof req.body?.filename === "string" ? req.body.filename : "shadowspeak").replace(/[^\w.-]+/g, "_");
+      const name = (typeof req.body?.filename === "string" ? req.body.filename : "ishadow").replace(/[^\w.-]+/g, "_");
       res.download(output, `${name.replace(/\.\w+$/, "")}.mp4`, { headers: { "Content-Type": "video/mp4" } }, () => {
         void cleanup();
       });

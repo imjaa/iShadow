@@ -7,7 +7,7 @@ function VerifyEmail({ name, url }: { name: string; url: string }) {
   return (
     <Layout preview="Confirm your email to start saving your duets.">
       <h1 style={styles.h1}>Confirm your email</h1>
-      <p style={styles.p}>Hi {name}, welcome to ShadowSpeak. Confirm your email address to save recordings to your library.</p>
+      <p style={styles.p}>Hi {name}, welcome to iShadow. Confirm your email address to save recordings to your library.</p>
       <Button href={url}>Confirm email</Button>
       <p style={styles.small}>
         Or paste this link into your browser:{" "}
@@ -21,7 +21,7 @@ function VerifyEmail({ name, url }: { name: string; url: string }) {
 
 function ResetPassword({ name, url }: { name: string; url: string }) {
   return (
-    <Layout preview="Reset your ShadowSpeak password.">
+    <Layout preview="Reset your iShadow password.">
       <h1 style={styles.h1}>Reset your password</h1>
       <p style={styles.p}>Hi {name}, we got a request to reset your password. The link expires in 1 hour.</p>
       <Button href={url}>Choose a new password</Button>
@@ -41,6 +41,6 @@ async function build(to: string, subject: string, node: ReactElement): Promise<M
 }
 
 export const emails = {
-  verify: (to: string, name: string, url: string) => build(to, "Confirm your email · ShadowSpeak", <VerifyEmail name={name} url={url} />),
-  resetPassword: (to: string, name: string, url: string) => build(to, "Reset your password · ShadowSpeak", <ResetPassword name={name} url={url} />),
+  verify: (to: string, name: string, url: string) => build(to, "Confirm your email · iShadow", <VerifyEmail name={name} url={url} />),
+  resetPassword: (to: string, name: string, url: string) => build(to, "Reset your password · iShadow", <ResetPassword name={name} url={url} />),
 };

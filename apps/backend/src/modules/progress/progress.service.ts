@@ -1,5 +1,5 @@
-import type { PrismaClient, SceneProgress } from "@shadowspeak/db";
-import type { PracticeSessionSchema, SceneProgressDto, StatsDto, UpdateProgressSchema } from "@shadowspeak/shared/api";
+import type { PrismaClient, SceneProgress } from "@ishadow/db";
+import type { PracticeSessionSchema, SceneProgressDto, StatsDto, UpdateProgressSchema } from "@ishadow/shared/api";
 import type { z } from "zod";
 import type { ScenesService } from "../scenes/scenes.service";
 import { addDays, computeStreaks, dateToDay, dayToDate, localDay, mergeLines, sessionMinutes } from "./streak";

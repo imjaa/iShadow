@@ -12,9 +12,9 @@ export function createPrismaClient(databaseUrl: string) {
 }
 
 // One client per process. Kept on globalThis so `tsx watch` reloads don't open new pools.
-const globalForPrisma = globalThis as unknown as { __shadowspeakPrisma?: PrismaClient };
+const globalForPrisma = globalThis as unknown as { __ishadowPrisma?: PrismaClient };
 
 export function getPrisma(databaseUrl: string): PrismaClient {
-  globalForPrisma.__shadowspeakPrisma ??= createPrismaClient(databaseUrl);
-  return globalForPrisma.__shadowspeakPrisma;
+  globalForPrisma.__ishadowPrisma ??= createPrismaClient(databaseUrl);
+  return globalForPrisma.__ishadowPrisma;
 }

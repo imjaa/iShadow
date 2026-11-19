@@ -1,4 +1,4 @@
-import { CreateRecordingSchema, IdParamSchema } from "@shadowspeak/shared/api";
+import { CreateRecordingSchema, IdParamSchema } from "@ishadow/shared/api";
 import { Router } from "express";
 import { body, params } from "../../lib/validate";
 import { authOf, type Guards } from "../auth/guards";

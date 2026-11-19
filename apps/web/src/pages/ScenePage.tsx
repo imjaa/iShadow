@@ -3,7 +3,7 @@ import { CheckCircle2, ChevronDown, ChevronLeft, ChevronUp, CircleDot, Heart, Ke
 import { useCallback, useState } from "react";
 import { useClock, type PlaybackClock } from "@/lib/playback-clock";
 import { Link, useLocation, useParams } from "react-router";
-import { type CueLine, type Scene, findCurrentCueIndex, getNextCueIndex, getPrevCueIndex } from "@shadowspeak/shared";
+import { type CueLine, type Scene, findCurrentCueIndex, getNextCueIndex, getPrevCueIndex } from "@ishadow/shared";
 import { useKeyboardShortcuts } from "@/hooks/useKeyboardShortcuts";
 import { useLoopLine } from "@/hooks/useLoopLine";
 import { useFavorite, usePractice } from "@/hooks/usePractice";
@@ -46,7 +46,7 @@ export function ScenePage() {
   }
   return (
     <>
-      <PageMeta title={`${scene.data.title} · ${scene.data.character} · ShadowSpeak`} description={`Shadow ${scene.data.character} in ${scene.data.show}: "${scene.data.title}".`} />
+      <PageMeta title={`${scene.data.title} · ${scene.data.character} · iShadow`} description={`Shadow ${scene.data.character} in ${scene.data.show}: "${scene.data.title}".`} />
       <SceneView key={scene.data.id} scene={scene.data} />
     </>
   );

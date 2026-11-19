@@ -1,4 +1,4 @@
-import { CreateSceneSchema, IdParamSchema, SceneMediaUploadSchema, UpdateSceneSchema } from "@shadowspeak/shared/api";
+import { CreateSceneSchema, IdParamSchema, SceneMediaUploadSchema, UpdateSceneSchema } from "@ishadow/shared/api";
 import { Router } from "express";
 import { z } from "zod";
 import { body, params } from "../../lib/validate";

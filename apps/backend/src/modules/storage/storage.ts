@@ -1,4 +1,4 @@
-import type { PresignedUpload } from "@shadowspeak/shared/api";
+import type { PresignedUpload } from "@ishadow/shared/api";
 
 /** Max lifetime of any signed URL we hand out (security checklist: ≤ 15 minutes). */
 export const MAX_SIGNED_URL_SECONDS = 15 * 60;

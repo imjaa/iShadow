@@ -1,5 +1,5 @@
 import { useRef, useState } from "react";
-import type { CueLine } from "@shadowspeak/shared";
+import type { CueLine } from "@ishadow/shared";
 import { useClock, type PlaybackClock } from "@/lib/playback-clock";
 import { cn } from "@/lib/utils";
 

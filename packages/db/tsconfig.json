@@ -1,4 +1,4 @@
 {
-  "extends": "@shadowspeak/config/tsconfig.node.json",
+  "extends": "@ishadow/config/tsconfig.node.json",
   "include": ["src", "prisma.config.ts"]
 }

@@ -1,1 +1,1 @@
-module.exports = require("@shadowspeak/config/prettier");
+module.exports = require("@ishadow/config/prettier");

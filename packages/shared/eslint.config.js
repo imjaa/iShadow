@@ -1,1 +1,1 @@
-export { default } from "@shadowspeak/config/eslint";
+export { default } from "@ishadow/config/eslint";

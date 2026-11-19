@@ -11,7 +11,7 @@ const PUBLIC_PATHS = ["/", "/scenes", "/privacy", "/terms"];
  */
 function siteMeta(siteUrl: string): Plugin {
   return {
-    name: "shadowspeak-site-meta",
+    name: "ishadow-site-meta",
     transformIndexHtml: (html) => html.replaceAll("__SITE_URL__", siteUrl),
     generateBundle() {
       const urls = PUBLIC_PATHS.map((p) => `  <url><loc>${siteUrl}${p}</loc></url>`).join("\n");

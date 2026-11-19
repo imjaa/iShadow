@@ -44,13 +44,13 @@ importers:
       '@react-email/render':
         specifier: ^2.3.1
         version: 2.3.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
-      '@shadowspeak/auth':
+      '@ishadow/auth':
         specifier: workspace:*
         version: link:../../packages/auth
-      '@shadowspeak/db':
+      '@ishadow/db':
         specifier: workspace:*
         version: link:../../packages/db
-      '@shadowspeak/shared':
+      '@ishadow/shared':
         specifier: workspace:*
         version: link:../../packages/shared
       better-auth:
@@ -84,7 +84,7 @@ importers:
         specifier: ^4.1.12
         version: 4.6.7
     devDependencies:
-      '@shadowspeak/config':
+      '@ishadow/config':
         specifier: workspace:*
         version: link:../../packages/config
       '@types/cors':
@@ -147,13 +147,13 @@ importers:
       '@hookform/resolvers':
         specifier: ^5.2.2
         version: 5.9.2(@standard-schema/spec@1.1.0)(ajv@8.20.0)(effect@3.20.0)(react-hook-form@7.92.0(@types/react@19.3.0)(react@19.3.1))(valibot@1.4.2(typescript@5.9.3))(zod@4.6.7)
-      '@shadowspeak/auth':
+      '@ishadow/auth':
         specifier: workspace:*
         version: link:../../packages/auth
-      '@shadowspeak/shared':
+      '@ishadow/shared':
         specifier: workspace:*
         version: link:../../packages/shared
-      '@shadowspeak/ui-tokens':
+      '@ishadow/ui-tokens':
         specifier: workspace:*
         version: link:../../packages/ui-tokens
       better-auth:
@@ -190,7 +190,7 @@ importers:
         specifier: ^4.1.12
         version: 4.6.7
     devDependencies:
-      '@shadowspeak/config':
+      '@ishadow/config':
         specifier: workspace:*
         version: link:../../packages/config
       '@types/react':
@@ -236,7 +236,7 @@ importers:
         specifier: 1.7.25
         version: 1.7.25(@prisma/client@7.10.1(prisma@7.10.1(@types/node@24.19.2)(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(typescript@5.9.3))(typescript@5.9.3))(mysql2@3.24.4(@types/node@24.19.2))(pg@8.23.1)(prisma@7.10.1(@types/node@24.19.2)(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(typescript@5.9.3))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(vitest@3.2.7(@types/debug@4.1.13)(@types/node@24.19.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1))
     devDependencies:
-      '@shadowspeak/config':
+      '@ishadow/config':
         specifier: workspace:*
         version: link:../config
       '@types/node':
@@ -294,7 +294,7 @@ importers:
       '@aws-sdk/client-s3':
         specifier: ^3.1171.0
         version: 3.1171.0
-      '@shadowspeak/config':
+      '@ishadow/config':
         specifier: workspace:*
         version: link:../config
       '@types/node':
@@ -325,7 +325,7 @@ importers:
         specifier: ^4.1.12
         version: 4.6.7
     devDependencies:
-      '@shadowspeak/config':
+      '@ishadow/config':
         specifier: workspace:*
         version: link:../config
       eslint:
@@ -340,7 +340,7 @@ importers:
 
   packages/ui-tokens:
     devDependencies:
-      '@shadowspeak/config':
+      '@ishadow/config':
         specifier: workspace:*
         version: link:../config
       typescript:

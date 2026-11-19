@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { type CueLine, findActiveCueIndex } from "@shadowspeak/shared";
+import { type CueLine, findActiveCueIndex } from "@ishadow/shared";
 import { createAudioMix, type AudioMix } from "@/recording/audio-mix";
 import { type DuetLayout, OUT_FPS, OUT_H, OUT_W, drawFrame, sourceFrom } from "@/recording/compositor";
 import type { PlayerHandle } from "./usePlayer";

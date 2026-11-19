@@ -1,2 +1,2 @@
-import { react } from "@shadowspeak/config/eslint";
+import { react } from "@ishadow/config/eslint";
 export default react;

@@ -8,6 +8,6 @@ export default defineConfig({
     seed: "tsx src/seed.ts",
   },
   datasource: {
-    url: process.env.DATABASE_URL ?? "postgresql://shadowspeak:shadowspeak@localhost:5432/shadowspeak",
+    url: process.env.DATABASE_URL ?? "postgresql://ishadow:ishadow@localhost:5432/ishadow",
   },
 });

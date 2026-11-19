@@ -1,5 +1,5 @@
-import type { RecordingDto } from "@shadowspeak/shared/api";
-import { formatTime } from "@shadowspeak/shared";
+import type { RecordingDto } from "@ishadow/shared/api";
+import { formatTime } from "@ishadow/shared";
 import { AlertTriangle, Download, Film, Loader2, RotateCcw, Trash2 } from "lucide-react";
 import { useEffect, useState } from "react";
 import { Link } from "react-router";
@@ -25,7 +25,7 @@ export function MyRecordingsPage() {
 
   return (
     <div className="min-h-dvh pb-20">
-      <PageMeta title="My recordings · ShadowSpeak" />
+      <PageMeta title="My recordings · iShadow" />
       <AppHeader>
         <Logo />
       </AppHeader>

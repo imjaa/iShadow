@@ -1,5 +1,5 @@
-import type { Auth } from "@shadowspeak/auth/server";
-import { getPrisma, type PrismaClient } from "@shadowspeak/db";
+import type { Auth } from "@ishadow/auth/server";
+import { getPrisma, type PrismaClient } from "@ishadow/db";
 import type { AppConfig } from "./config";
 import { buildAuth, sessionLoader } from "./modules/auth/auth";
 import { createGuards, type Guards } from "./modules/auth/guards";

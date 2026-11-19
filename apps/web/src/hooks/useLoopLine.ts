@@ -5,7 +5,7 @@ import {
   createLoopState,
   findCurrentCueIndex,
   tickLoop,
-} from "@shadowspeak/shared";
+} from "@ishadow/shared";
 import type { PlayerHandle } from "./usePlayer";
 
 export type PauseSetting = number | "auto";

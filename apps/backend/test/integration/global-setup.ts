@@ -1,9 +1,9 @@
 import { execSync } from "node:child_process";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { createPrismaClient } from "@shadowspeak/db";
+import { createPrismaClient } from "@ishadow/db";
 
-export const TEST_DATABASE_URL = process.env.TEST_DATABASE_URL ?? "postgresql://shadowspeak:shadowspeak@localhost:5433/shadowspeak_test";
+export const TEST_DATABASE_URL = process.env.TEST_DATABASE_URL ?? "postgresql://ishadow:ishadow@localhost:5433/ishadow_test";
 
 /** Applies the migrations to the throwaway test database once per run. */
 export default async function setup() {

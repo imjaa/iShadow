@@ -13,10 +13,10 @@ export interface AuthEmailUser {
 }
 
 export interface CreateAuthOptions {
-  /** The Prisma client from @shadowspeak/db. */
+  /** The Prisma client from @ishadow/db. */
   prisma: Parameters<typeof prismaAdapter>[0];
   secret: string;
-  /** Public URL the auth server is reached at (BETTER_AUTH_URL), e.g. https://shadowspeak.app */
+  /** Public URL the auth server is reached at (BETTER_AUTH_URL), e.g. https://ishadow.app */
   baseURL: string;
   /** Web app origin (WEB_URL). Trusted for CSRF/redirect checks. */
   webUrl: string;
@@ -42,7 +42,7 @@ function background(task: Promise<void>, what: string) {
 
 export function createAuth(o: CreateAuthOptions) {
   return betterAuth({
-    appName: "ShadowSpeak",
+    appName: "iShadow",
     secret: o.secret,
     baseURL: o.baseURL,
     basePath: AUTH_BASE_PATH,

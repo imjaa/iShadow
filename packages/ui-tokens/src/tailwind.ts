@@ -4,8 +4,8 @@ const px = (n: number) => (n === 9999 ? "9999px" : `${n}px`);
 const mapValues = <T extends Record<string, number>>(o: T) =>
   Object.fromEntries(Object.entries(o).map(([k, v]) => [k, px(v)])) as Record<keyof T, string>;
 
-/** Tailwind preset generated from the tokens. Use it as `presets: [shadowspeakPreset]`. */
-export const shadowspeakPreset = {
+/** Tailwind preset generated from the tokens. Use it as `presets: [ishadowPreset]`. */
+export const ishadowPreset = {
   theme: {
     extend: {
       colors: {
@@ -36,4 +36,4 @@ export const shadowspeakPreset = {
   },
 };
 
-export default shadowspeakPreset;
+export default ishadowPreset;

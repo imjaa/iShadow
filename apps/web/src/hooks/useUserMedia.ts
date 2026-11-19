@@ -37,7 +37,7 @@ function classify(err: unknown): { kind: UserMediaErrorKind; message: string } {
  * Camera + mic, with graceful fallbacks: if one device is missing, continue
  * with the other (audio-only or video-only).
  */
-const MIC_KEY = "shadowspeak.micId";
+const MIC_KEY = "ishadow.micId";
 const loadMic = () => {
   try {
     return localStorage.getItem(MIC_KEY) ?? undefined;

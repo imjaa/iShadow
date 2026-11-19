@@ -1,5 +1,5 @@
-import { type Auth, createAuth } from "@shadowspeak/auth/server";
-import type { PrismaClient } from "@shadowspeak/db";
+import { type Auth, createAuth } from "@ishadow/auth/server";
+import type { PrismaClient } from "@ishadow/db";
 import { fromNodeHeaders } from "better-auth/node";
 import type { AppConfig } from "../../config";
 import type { Mailer } from "../mail/mailer";

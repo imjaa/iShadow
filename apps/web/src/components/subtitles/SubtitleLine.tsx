@@ -1,7 +1,7 @@
 import { memo } from "react";
 import { Check, Repeat } from "lucide-react";
-import type { CueLine } from "@shadowspeak/shared";
-import { formatTime } from "@shadowspeak/shared";
+import type { CueLine } from "@ishadow/shared";
+import { formatTime } from "@ishadow/shared";
 import type { PlaybackClock } from "@/lib/playback-clock";
 import { cn } from "@/lib/utils";
 import { KaraokeWords } from "./KaraokeWords";

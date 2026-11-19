@@ -1,5 +1,5 @@
 import { zodResolver } from "@hookform/resolvers/zod";
-import { type AdminSceneDto, DIFFICULTIES, SCENE_MEDIA, SCENE_SLUG_RE } from "@shadowspeak/shared/api";
+import { type AdminSceneDto, DIFFICULTIES, SCENE_MEDIA, SCENE_SLUG_RE } from "@ishadow/shared/api";
 import { AnimatePresence, motion } from "framer-motion";
 import { Eye, EyeOff, Loader2, Pencil, Plus, Trash2, X } from "lucide-react";
 import { useState } from "react";
@@ -37,7 +37,7 @@ export function AdminScenesPage() {
 
   return (
     <div className="min-h-dvh pb-20">
-      <PageMeta title="Manage scenes · ShadowSpeak" />
+      <PageMeta title="Manage scenes · iShadow" />
       <AppHeader>
         <Logo />
         <span className="rounded-full bg-ember-500/15 px-2 py-0.5 text-[11px] font-semibold uppercase tracking-wide text-ember-400">Admin</span>

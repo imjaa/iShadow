@@ -1,4 +1,4 @@
-# ShadowSpeak
+# iShadow
 
 Shadow iconic movie scenes to practice spoken English. Subtitles stay in sync and highlight word by word (karaoke style). You can loop any line, then record a TikTok-style duet with your webcam. Accounts save progress, favorites and duets.
 
@@ -8,7 +8,7 @@ apps/
   backend/    Express modular monolith: auth · users · scenes · progress · favorites · recordings · storage · mail
   mobile/     (empty, TODO: Expo; its auth client is ready in packages/auth)
 packages/
-  shared/     Pure TS domain logic (VTT/SRT parser, cue sync, loop) + Zod API contracts (`@shadowspeak/shared/api`)
+  shared/     Pure TS domain logic (VTT/SRT parser, cue sync, loop) + Zod API contracts (`@ishadow/shared/api`)
   db/         Prisma 7 schema, migrations, seed, Prisma client singleton (only the backend imports it)
   auth/       Better Auth server config factory + typed web/Expo clients (one place for plugins and user fields)
   ui-tokens/  Design tokens → Tailwind preset (web) and RN theme (mobile)
@@ -18,7 +18,7 @@ packages/
 **Rules:**
 - Business logic (parsing, active cue/word at time *t*, loop behaviour) lives in `packages/shared`, never inside an app.
 - The backend is the **only** auth server (Better Auth at `/api/auth/*`). Web and mobile are clients.
-- Clients import DTO types from `@shadowspeak/shared/api`, never Prisma models.
+- Clients import DTO types from `@ishadow/shared/api`, never Prisma models.
 
 ## Setup
 
@@ -59,7 +59,7 @@ Open http://localhost:5173. Routes: `/` landing · `/scenes` · `/scene/:slug` �
 | Mailpit (catches all dev email: verification, password reset) | http://localhost:8025 | none |
 | MinIO console (S3 storage) | http://localhost:9001 | `minioadmin` / `minioadmin` |
 | MinIO S3 API | http://localhost:9000 | same keys |
-| Postgres | `localhost:5432` | `shadowspeak` / `shadowspeak`, db `shadowspeak` |
+| Postgres | `localhost:5432` | `ishadow` / `ishadow`, db `ishadow` |
 | Seeded admin | sign in at `/sign-in` | Set `SEED_ADMIN_EMAIL` to **your Google address**: signing in with Google links to that account, which the seed made an admin |
 
 The official MinIO images are no longer published to public registries, so `docker-compose.yml` uses `pgsty/minio`, a maintained community build of the same server.
@@ -74,7 +74,7 @@ Every app has its own `.env.example`. The backend validates its env with Zod at 
 | backend | `BETTER_AUTH_SECRET` | none | ≥ 32 random characters (`npx auth secret`). Signs cookies and tokens |
 | backend | `BETTER_AUTH_URL` | none | Public URL of the auth server. **The web origin** (the browser reaches auth through the web's `/api` proxy) |
 | backend | `WEB_URL` | none | Web origin: trusted origin (CSRF), CORS, email links |
-| backend | `TRUSTED_ORIGINS` | | Extra trusted origins, comma-separated. `shadowspeak://` (mobile) is always trusted |
+| backend | `TRUSTED_ORIGINS` | | Extra trusted origins, comma-separated. `ishadow://` (mobile) is always trusted |
 | backend | `EMAIL_PASSWORD_AUTH` | `false` | `false` = sign-in and sign-up are **"Continue with Google" only** (current setup). `true` turns the email + password forms (and their API) back on |
 | backend | `GOOGLE_CLIENT_ID` / `GOOGLE_CLIENT_SECRET` | | Google sign-in; both or neither |
 | backend | `RATE_LIMIT_STORAGE` · `RATE_LIMIT_ENABLED` | `database` · off in dev | Auth rate limiter (always on in production) |
@@ -135,7 +135,7 @@ sequenceDiagram
 - **Rate limiting:** Better Auth's limiter (Postgres-backed by default): 5 sign-ins/sign-ups per minute, 3 reset/verification emails per 5 minutes per IP. Always on in production.
 - **Backend guards** (`apps/backend/src/modules/auth/guards.ts`): `requireAuth({ allowGuest })`, `requireVerified`, `requireRole("admin")`. They call `auth.api.getSession` with the request headers and attach `req.auth`.
 - **Web route protection** (`components/auth/RequireAuth.tsx`): redirects to `/sign-in?next=…` and back after login (only same-site paths are accepted for `next`), then to `/onboarding` until the profile is set up. It's a UX layer: the backend enforces the same rules on every request.
-- **Mobile:** `packages/auth/src/expo.ts` exports `createMobileAuthClient({ baseURL, storage: SecureStore })` (`@better-auth/expo` client + `expo-secure-store`, scheme `shadowspeak://`). `apps/mobile` is still empty.
+- **Mobile:** `packages/auth/src/expo.ts` exports `createMobileAuthClient({ baseURL, storage: SecureStore })` (`@better-auth/expo` client + `expo-secure-store`, scheme `ishadow://`). `apps/mobile` is still empty.
 
 ### Setting up Google sign-in
 
@@ -234,12 +234,12 @@ MP4 conversion runs in an in-process queue (`CONVERT_CONCURRENCY` at a time). Jo
 5. Serve both from **one origin**, proxying `/api` to the backend. Caddy:
 
 ```caddy
-shadowspeak.app {
+ishadow.app {
   handle /api/* {
     reverse_proxy localhost:4000
   }
   handle {
-    root * /srv/shadowspeak/web
+    root * /srv/ishadow/web
     try_files {path} /index.html
     file_server
   }
@@ -251,7 +251,7 @@ nginx equivalent: `location /api/ { proxy_pass http://127.0.0.1:4000; proxy_set_
 ## Security checklist
 
 - [x] No secrets in clients: the web bundle only knows `VITE_SITE_URL`; storage and auth secrets stay on the backend.
-- [x] CSRF: Better Auth checks `Origin` against `trustedOrigins` (`WEB_URL`, `shadowspeak://`); cookies are `SameSite=Lax`, httpOnly, `Secure` in production.
+- [x] CSRF: Better Auth checks `Origin` against `trustedOrigins` (`WEB_URL`, `ishadow://`); cookies are `SameSite=Lax`, httpOnly, `Secure` in production.
 - [x] Ownership checks on every user resource: queries are scoped by `userId`, so other users' recordings return 404.
 - [x] Signed URLs expire in ≤ 15 minutes (uploads 15 min, downloads 5 min; clamped in `storage.ts`).
 - [x] Upload limits: allowed mime types, declared size checked against `MAX_UPLOAD_MB`, and size range + content type enforced by the presigned POST signature, re-checked on `complete`.
@@ -267,8 +267,8 @@ The landing page is part of the web app (`/`). Its sections are in `apps/web/src
 - Social-preview tags, canonical URL and JSON-LD are static in `apps/web/index.html`, because crawlers don't run JS. `vite.config.ts` fills in `VITE_SITE_URL` and emits `robots.txt` and `sitemap.xml` on build.
 - The app is a single-page app: in production, the host must serve `index.html` for unknown paths (SPA fallback) so `/scenes`, `/privacy` etc. load on refresh.
 - Artwork lives in `apps/web/public/images/`. Each image ships as `<name>.webp` (1672 px) plus `-960` and `-640` copies, so browsers download only the size they need. `components/landing/Artwork.tsx` renders them, and each placement sets its own focal point with `position`:
-  - `shadowspeak-castle-background`: hero background, video card, phone
-  - `shadowspeak-first-scene-cta-background`: the "Your first scene is waiting" banner
+  - `ishadow-castle-background`: hero background, video card, phone
+  - `ishadow-first-scene-cta-background`: the "Your first scene is waiting" banner
 
   To replace an image, overwrite its three files at the same 16:9 aspect ratio.
 - `public/og.jpg` is the social-share image (1200×630). It's a screenshot of the hero, so regenerate it if the hero changes.

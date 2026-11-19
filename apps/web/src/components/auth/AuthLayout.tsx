@@ -8,9 +8,9 @@ import { PageMeta } from "@/components/PageMeta";
 export function AuthLayout({ title, subtitle, children, footer }: { title: string; subtitle?: ReactNode; children: ReactNode; footer?: ReactNode }) {
   return (
     <div className="relative flex min-h-dvh flex-col overflow-hidden">
-      <PageMeta title={`${title} · ShadowSpeak`} />
+      <PageMeta title={`${title} · iShadow`} />
       <div className="pointer-events-none absolute inset-0" aria-hidden="true">
-        <Artwork name="shadowspeak-castle-background" priority className="absolute inset-0 size-full scale-110 opacity-70 blur-md" position="55% 40%" />
+        <Artwork name="ishadow-castle-background" priority className="absolute inset-0 size-full scale-110 opacity-70 blur-md" position="55% 40%" />
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(5,6,8,.55)_0%,rgba(5,6,8,.85)_60%,#050608_100%)]" />
       </div>
 

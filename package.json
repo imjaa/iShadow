@@ -1,5 +1,5 @@
 {
-  "name": "shadowspeak",
+  "name": "ishadow",
   "private": true,
   "packageManager": "pnpm@10.34.9",
   "engines": {
@@ -14,13 +14,13 @@
     "format": "prettier --write .",
     "db:up": "docker compose up -d --wait postgres minio mailpit",
     "db:down": "docker compose down",
-    "db:migrate": "pnpm --filter @shadowspeak/db migrate",
-    "db:deploy": "pnpm --filter @shadowspeak/db migrate:deploy",
-    "db:generate": "pnpm --filter @shadowspeak/db generate",
-    "db:seed": "pnpm --filter @shadowspeak/db seed",
-    "db:studio": "pnpm --filter @shadowspeak/db studio",
-    "auth:generate": "pnpm --filter @shadowspeak/auth generate && pnpm --filter @shadowspeak/db exec prisma format",
-    "test:integration": "docker compose --profile test up -d --wait postgres-test && pnpm --filter @shadowspeak/backend test:integration"
+    "db:migrate": "pnpm --filter @ishadow/db migrate",
+    "db:deploy": "pnpm --filter @ishadow/db migrate:deploy",
+    "db:generate": "pnpm --filter @ishadow/db generate",
+    "db:seed": "pnpm --filter @ishadow/db seed",
+    "db:studio": "pnpm --filter @ishadow/db studio",
+    "auth:generate": "pnpm --filter @ishadow/auth generate && pnpm --filter @ishadow/db exec prisma format",
+    "test:integration": "docker compose --profile test up -d --wait postgres-test && pnpm --filter @ishadow/backend test:integration"
   },
   "devDependencies": {
     "prettier": "^3.6.2",

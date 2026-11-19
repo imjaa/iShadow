@@ -1,14 +1,14 @@
 import { mkdtemp, rm } from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
-import type { PrismaClient, Recording, RecordingLayout, Scene } from "@shadowspeak/db";
+import type { PrismaClient, Recording, RecordingLayout, Scene } from "@ishadow/db";
 import {
   type CreateRecordingResponse,
   type CreateRecordingSchema,
   type DownloadUrlResponse,
   RECORDING_TYPES,
   type RecordingDto,
-} from "@shadowspeak/shared/api";
+} from "@ishadow/shared/api";
 import type { z } from "zod";
 import { HttpError, notFound } from "../../lib/http-error";
 import type { ScenesService } from "../scenes/scenes.service";
@@ -127,7 +127,7 @@ export class RecordingsService {
     if (r.status !== "READY") throw new HttpError(409, "NOT_READY", "This recording is still processing");
     const key = r.mp4Key ?? r.storageKey;
     const ext = key.split(".").pop();
-    const name = `shadowspeak-${r.scene?.slug ?? "duet"}-${r.createdAt.toISOString().slice(0, 10)}.${ext}`;
+    const name = `ishadow-${r.scene?.slug ?? "duet"}-${r.createdAt.toISOString().slice(0, 10)}.${ext}`;
     return this.deps.storage.createDownloadUrl({ key, filename: name, expiresInSec: 5 * 60 });
   }
 
@@ -164,7 +164,7 @@ export class RecordingsService {
       return;
     }
 
-    const dir = await mkdtemp(path.join(os.tmpdir(), "shadowspeak-rec-"));
+    const dir = await mkdtemp(path.join(os.tmpdir(), "ishadow-rec-"));
     try {
       const input = path.join(dir, "in");
       const output = path.join(dir, "out.mp4");

@@ -1,4 +1,4 @@
-import type { Scene } from "@shadowspeak/shared";
+import type { Scene } from "@ishadow/shared";
 import type {
   AdminSceneDto,
   AvatarUploadResponse,
@@ -18,7 +18,7 @@ import type {
   UpdateMeInput,
   UpdateProgressInput,
   UpdateSceneInput,
-} from "@shadowspeak/shared/api";
+} from "@ishadow/shared/api";
 
 /**
  * API base. Empty = same origin: the web server proxies /api to the backend

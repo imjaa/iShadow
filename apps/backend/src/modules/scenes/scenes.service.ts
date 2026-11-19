@@ -1,6 +1,6 @@
 import { randomBytes } from "node:crypto";
-import type { Difficulty, Prisma, PrismaClient, Scene as SceneRow } from "@shadowspeak/db";
-import type { Scene } from "@shadowspeak/shared";
+import type { Difficulty, Prisma, PrismaClient, Scene as SceneRow } from "@ishadow/db";
+import type { Scene } from "@ishadow/shared";
 import {
   type AdminSceneDto,
   type CreateSceneSchema,
@@ -8,7 +8,7 @@ import {
   SCENE_MEDIA,
   type SceneMediaUploadSchema,
   type UpdateSceneSchema,
-} from "@shadowspeak/shared/api";
+} from "@ishadow/shared/api";
 import type { z } from "zod";
 import { HttpError, notFound } from "../../lib/http-error";
 import { keys, type Storage } from "../storage/storage";

@@ -1,4 +1,4 @@
-import type { PresignedUpload } from "@shadowspeak/shared/api";
+import type { PresignedUpload } from "@ishadow/shared/api";
 
 /**
  * Upload a file straight to storage with a presigned POST (the backend never sees the bytes).

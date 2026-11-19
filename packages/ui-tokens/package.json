@@ -1,5 +1,5 @@
 {
-  "name": "@shadowspeak/ui-tokens",
+  "name": "@ishadow/ui-tokens",
   "version": "0.0.0",
   "private": true,
   "type": "module",
@@ -15,7 +15,7 @@
     "typecheck": "tsc --noEmit"
   },
   "devDependencies": {
-    "@shadowspeak/config": "workspace:*",
+    "@ishadow/config": "workspace:*",
     "typescript": "^5.9.3"
   }
 }

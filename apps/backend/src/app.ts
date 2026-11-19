@@ -1,4 +1,4 @@
-import { Prisma } from "@shadowspeak/db";
+import { Prisma } from "@ishadow/db";
 import { toNodeHandler } from "better-auth/node";
 import cors from "cors";
 import express, { type ErrorRequestHandler } from "express";

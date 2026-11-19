@@ -1,5 +1,5 @@
 import { zodResolver } from "@hookform/resolvers/zod";
-import { ENGLISH_LEVELS, EnglishLevelSchema, UsernameSchema } from "@shadowspeak/shared/api";
+import { ENGLISH_LEVELS, EnglishLevelSchema, UsernameSchema } from "@ishadow/shared/api";
 import { Loader2 } from "lucide-react";
 import { useState } from "react";
 import { useForm } from "react-hook-form";

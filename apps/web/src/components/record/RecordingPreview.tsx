@@ -34,7 +34,7 @@ export function RecordingPreview({
   const [progress, setProgress] = useState<ConvertProgress | null>(null);
   const [error, setError] = useState<string | null>(null);
   const ext = extensionFor(recording.mimeType);
-  const base = `shadowspeak-${slug}-${stamp()}`;
+  const base = `ishadow-${slug}-${stamp()}`;
 
   const downloadMp4 = async () => {
     setConverting(true);

@@ -1,21 +1,21 @@
-# Local infrastructure for ShadowSpeak. Start with `pnpm db:up`.
-#   Postgres  localhost:5432  (shadowspeak / shadowspeak)
+# Local infrastructure for iShadow. Start with `pnpm db:up`.
+#   Postgres  localhost:5432  (ishadow / ishadow)
 #   MinIO     S3 API localhost:9000, console http://localhost:9001  (minioadmin / minioadmin)
 #   Mailpit   SMTP localhost:1025, inbox http://localhost:8025
-name: shadowspeak
+name: ishadow
 
 services:
   postgres:
     image: postgres:16-alpine
     restart: unless-stopped
     environment:
-      POSTGRES_USER: shadowspeak
-      POSTGRES_PASSWORD: shadowspeak
-      POSTGRES_DB: shadowspeak
+      POSTGRES_USER: ishadow
+      POSTGRES_PASSWORD: ishadow
+      POSTGRES_DB: ishadow
     ports: ["5432:5432"]
     volumes: [pgdata:/var/lib/postgresql/data]
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U shadowspeak -d shadowspeak"]
+      test: ["CMD-SHELL", "pg_isready -U ishadow -d ishadow"]
       interval: 3s
       timeout: 3s
       retries: 20
@@ -25,13 +25,13 @@ services:
     image: postgres:16-alpine
     profiles: [test]
     environment:
-      POSTGRES_USER: shadowspeak
-      POSTGRES_PASSWORD: shadowspeak
-      POSTGRES_DB: shadowspeak_test
+      POSTGRES_USER: ishadow
+      POSTGRES_PASSWORD: ishadow
+      POSTGRES_DB: ishadow_test
     ports: ["5433:5432"]
     tmpfs: [/var/lib/postgresql/data]
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U shadowspeak -d shadowspeak_test"]
+      test: ["CMD-SHELL", "pg_isready -U ishadow -d ishadow_test"]
       interval: 2s
       timeout: 3s
       retries: 30

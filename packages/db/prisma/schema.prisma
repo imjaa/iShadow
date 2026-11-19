@@ -1,4 +1,4 @@
-// ShadowSpeak database schema.
+// iShadow database schema.
 //
 // Auth models (User, Session, Account, Verification, RateLimit) come from the Better Auth CLI:
 // run `pnpm auth:generate` after changing plugins or user fields in packages/auth, then

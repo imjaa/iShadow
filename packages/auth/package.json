@@ -1,5 +1,5 @@
 {
-  "name": "@shadowspeak/auth",
+  "name": "@ishadow/auth",
   "version": "0.0.0",
   "private": true,
   "type": "module",
@@ -27,7 +27,7 @@
     "react": { "optional": true }
   },
   "devDependencies": {
-    "@shadowspeak/config": "workspace:*",
+    "@ishadow/config": "workspace:*",
     "@types/node": "^24.7.0",
     "@types/react": "^19.2.2",
     "auth": "1.7.25",

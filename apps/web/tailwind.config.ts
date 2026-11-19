@@ -1,9 +1,9 @@
 import type { Config } from "tailwindcss";
 import animate from "tailwindcss-animate";
-import { shadowspeakPreset } from "@shadowspeak/ui-tokens/tailwind";
+import { ishadowPreset } from "@ishadow/ui-tokens/tailwind";
 
 export default {
-  presets: [shadowspeakPreset],
+  presets: [ishadowPreset],
   content: ["./index.html", "./src/**/*.{ts,tsx}"],
   theme: {
     extend: {

@@ -1,4 +1,4 @@
-import type { Scene } from "@shadowspeak/shared";
+import type { Scene } from "@ishadow/shared";
 import { Clock, Flame, Trophy, Zap } from "lucide-react";
 import type { ReactNode } from "react";
 import { Link } from "react-router";
@@ -17,7 +17,7 @@ export function MyProgressPage() {
 
   return (
     <div className="min-h-dvh pb-20">
-      <PageMeta title="My progress · ShadowSpeak" />
+      <PageMeta title="My progress · iShadow" />
       <AppHeader>
         <Logo />
       </AppHeader>

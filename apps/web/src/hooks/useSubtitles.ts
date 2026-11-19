@@ -1,4 +1,4 @@
-import { type CueLine, ensureWordTimings, parseSubtitles } from "@shadowspeak/shared";
+import { type CueLine, ensureWordTimings, parseSubtitles } from "@ishadow/shared";
 import { useAsync } from "./useAsync";
 
 /** Fetch a .vtt/.srt file and parse it with the shared parser (word timings guaranteed). */

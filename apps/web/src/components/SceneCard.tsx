@@ -1,7 +1,7 @@
 import { motion } from "framer-motion";
 import { Clock, Play } from "lucide-react";
 import { Link } from "react-router";
-import { type Scene, formatTime } from "@shadowspeak/shared";
+import { type Scene, formatTime } from "@ishadow/shared";
 import { DifficultyBadge } from "./ui/badge";
 
 export function SceneCard({ scene, index = 0 }: { scene: Scene; index?: number }) {

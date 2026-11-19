@@ -1,5 +1,5 @@
 {
-  "name": "@shadowspeak/shared",
+  "name": "@ishadow/shared",
   "version": "0.0.0",
   "private": true,
   "type": "module",
@@ -18,7 +18,7 @@
     "lint": "eslint src"
   },
   "devDependencies": {
-    "@shadowspeak/config": "workspace:*",
+    "@ishadow/config": "workspace:*",
     "eslint": "^9.37.0",
     "typescript": "^5.9.3",
     "vitest": "^3.2.4"

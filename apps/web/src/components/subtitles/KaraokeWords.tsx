@@ -1,4 +1,4 @@
-import { type CueLine, getProgress } from "@shadowspeak/shared";
+import { type CueLine, getProgress } from "@ishadow/shared";
 import { type PlaybackClock, useClock } from "@/lib/playback-clock";
 import { cn } from "@/lib/utils";
 

@@ -14,7 +14,7 @@ export function Artwork({
   priority = false,
 }: {
   /** Base file name in public/images, without extension. */
-  name: "shadowspeak-castle-background" | "shadowspeak-first-scene-cta-background";
+  name: "ishadow-castle-background" | "ishadow-first-scene-cta-background";
   className?: string;
   /** CSS object-position, e.g. "62% 45%". */
   position?: string;

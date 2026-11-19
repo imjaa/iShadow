@@ -1,4 +1,4 @@
 {
-  "extends": "@shadowspeak/config/tsconfig.base.json",
+  "extends": "@ishadow/config/tsconfig.base.json",
   "include": ["src"]
 }

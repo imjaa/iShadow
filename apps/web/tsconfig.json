@@ -1,5 +1,5 @@
 {
-  "extends": "@shadowspeak/config/tsconfig.react.json",
+  "extends": "@ishadow/config/tsconfig.react.json",
   "compilerOptions": {
     "baseUrl": ".",
     "paths": { "@/*": ["src/*"] }

@@ -40,7 +40,7 @@ export function ProductMockup() {
       {/* player card */}
       <div className="glass-card overflow-hidden rounded-2xl border-white/[0.09] p-2.5">
         <div className="relative aspect-video overflow-hidden rounded-lg bg-black">
-          <Artwork name="shadowspeak-castle-background" className="absolute inset-0 size-full" position="62% 45%" sizes="(min-width: 1024px) 520px, 90vw" />
+          <Artwork name="ishadow-castle-background" className="absolute inset-0 size-full" position="62% 45%" sizes="(min-width: 1024px) 520px, 90vw" />
           <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_55%,rgba(0,0,0,.6))]" />
           <div className="absolute inset-x-0 bottom-0 flex items-center gap-3 bg-gradient-to-t from-black/80 to-transparent px-3.5 pb-2.5 pt-8 text-steel-50">
             <Play className="size-4" fill="currentColor" strokeWidth={1.75} />
@@ -76,7 +76,7 @@ export function ProductMockup() {
             <div className="absolute left-1/2 top-1.5 z-20 h-3.5 w-14 -translate-x-1/2 rounded-full bg-black" />
             {/* top: scene */}
             <div className="absolute inset-x-0 top-0 h-1/2 overflow-hidden">
-              <Artwork name="shadowspeak-castle-background" className="absolute inset-0 size-full" position="53% 45%" sizes="170px" />
+              <Artwork name="ishadow-castle-background" className="absolute inset-0 size-full" position="53% 45%" sizes="170px" />
             </div>
             {/* bottom: the user */}
             <div className="absolute inset-x-0 bottom-0 h-1/2 overflow-hidden bg-[radial-gradient(ellipse_at_70%_20%,#6b4a2c_0%,#2a1d13_45%,#0d0907_100%)]">

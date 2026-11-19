@@ -1,5 +1,5 @@
 {
-  "extends": "@shadowspeak/config/tsconfig.node.json",
+  "extends": "@ishadow/config/tsconfig.node.json",
   "compilerOptions": { "jsx": "react-jsx" },
   "include": ["src", "test", "vitest.config.ts", "tsup.config.ts"]
 }

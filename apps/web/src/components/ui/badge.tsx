@@ -1,6 +1,6 @@
 import { type VariantProps, cva } from "class-variance-authority";
 import type { HTMLAttributes } from "react";
-import type { Difficulty } from "@shadowspeak/shared";
+import type { Difficulty } from "@ishadow/shared";
 import { SignalHigh, SignalLow, SignalMedium } from "lucide-react";
 import { cn } from "@/lib/utils";
 
