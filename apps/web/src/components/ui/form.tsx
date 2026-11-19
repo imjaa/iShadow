@@ -42,7 +42,7 @@ export const TextField = forwardRef<HTMLInputElement, FieldProps & InputHTMLAttr
             <button
               type="button"
               onClick={() => setReveal((r) => !r)}
-              className="absolute inset-y-0 right-0 grid w-11 place-items-center text-steel-500 hover:text-steel-200"
+              className="absolute inset-y-0 right-0 grid w-11 place-items-center text-steel-400 hover:text-steel-200"
               aria-label={reveal ? "Hide password" : "Show password"}
             >
               {reveal ? <EyeOff className="size-4" /> : <Eye className="size-4" />}
@@ -54,7 +54,7 @@ export const TextField = forwardRef<HTMLInputElement, FieldProps & InputHTMLAttr
             {error}
           </p>
         ) : hint ? (
-          <p id={`${id}-hint`} className="mt-1.5 text-xs text-steel-500">
+          <p id={`${id}-hint`} className="mt-1.5 text-xs text-steel-400">
             {hint}
           </p>
         ) : null}
@@ -85,7 +85,7 @@ export const SelectField = forwardRef<HTMLSelectElement, FieldProps & SelectHTML
         >
           {children}
         </select>
-        {error ? <p className="mt-1.5 text-xs text-blood">{error}</p> : hint ? <p className="mt-1.5 text-xs text-steel-500">{hint}</p> : null}
+        {error ? <p className="mt-1.5 text-xs text-blood">{error}</p> : hint ? <p className="mt-1.5 text-xs text-steel-400">{hint}</p> : null}
       </div>
     );
   },
