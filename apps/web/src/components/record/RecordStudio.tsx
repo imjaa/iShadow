@@ -157,7 +157,7 @@ export function RecordStudio({
       aria-modal="true"
       aria-label="Duet studio"
     >
-      <header className="flex items-center gap-3 border-b border-white/[0.06] px-4 py-3 sm:px-6">
+      <div className="flex items-center gap-3 border-b border-white/[0.06] px-4 py-3 sm:px-6">
         <Camera className="size-4 text-ember-500" aria-hidden />
         <h2 className="font-display text-xl tracking-display text-steel-50">Duet Studio</h2>
         <span className="hidden truncate text-sm text-steel-400 sm:inline">{scene.title}</span>
@@ -169,7 +169,7 @@ export function RecordStudio({
         <Button variant="ghost" size="icon-sm" className="ml-auto" onClick={close} aria-label="Close studio (Esc)" disabled={busy}>
           <X />
         </Button>
-      </header>
+      </div>
 
       <div className="flex min-h-0 flex-1 flex-col items-center gap-4 overflow-y-auto p-4 sm:p-6 lg:flex-row lg:items-stretch lg:justify-center lg:gap-8">
         {/* Preview */}
@@ -206,7 +206,7 @@ export function RecordStudio({
         </div>
 
         {/* Controls */}
-        <aside className={cn("flex w-full shrink-0 flex-col gap-5 lg:py-2", showLiveSlot ? "max-w-xl" : "max-w-sm")}>
+        <aside aria-label="Studio settings" className={cn("flex w-full shrink-0 flex-col gap-5 lg:py-2", showLiveSlot ? "max-w-xl" : "max-w-sm")}>
           {recorder.phase === "done" && recorder.recording ? (
             <>
               <Section title="Your take">

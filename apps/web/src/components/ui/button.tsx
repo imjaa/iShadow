@@ -19,9 +19,9 @@ export const buttonVariants = cva(
         outline: "border border-rune text-steel-200 hover:border-steel-600 hover:bg-white/[0.04] hover:text-steel-50",
         ghost: "text-steel-300 hover:bg-white/[0.06] hover:text-steel-50",
         glass: "glass text-steel-100 hover:border-glass-hover hover:bg-night/80",
-        destructive: "bg-blood text-steel-50 hover:bg-blood/90",
+        destructive: "bg-crimson text-steel-50 hover:brightness-110 active:brightness-95",
         /** Start/stop recording. Unmistakable: crimson with a glow. */
-        record: "bg-blood font-semibold text-steel-50 shadow-record hover:brightness-110 active:brightness-95",
+        record: "bg-crimson font-semibold text-steel-50 shadow-record hover:brightness-110 active:brightness-95",
       },
       size: {
         sm: "h-8 px-3 text-xs",

@@ -13,7 +13,7 @@ const badgeVariants = cva(
         intermediate: "border-ember-500/25 bg-ember-500/10 text-ember-400",
         advanced: "border-blood/30 bg-blood/10 text-blood",
         accent: "border-ember-500/25 bg-ember-500/15 text-ember-400",
-        live: "border-transparent bg-blood text-steel-50",
+        live: "border-transparent bg-crimson text-steel-50",
       },
     },
     defaultVariants: { variant: "default" },

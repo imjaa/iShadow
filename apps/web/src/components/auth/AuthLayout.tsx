@@ -11,7 +11,7 @@ export function AuthLayout({ title, subtitle, children, footer }: { title: strin
       <PageMeta title={`${title} · iShadow`} />
       <div className="pointer-events-none absolute inset-0" aria-hidden="true">
         <Artwork name="ishadow-castle-background" priority className="absolute inset-0 size-full scale-110 opacity-70 blur-md" position="55% 40%" />
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(5,6,8,.55)_0%,rgba(5,6,8,.85)_60%,#050608_100%)]" />
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,theme(colors.void/55%)_0%,theme(colors.void/85%)_60%,theme(colors.void)_100%)]" />
       </div>
 
       <header className="relative mx-auto flex h-20 w-full max-w-page items-center px-5 sm:px-8">
@@ -31,7 +31,7 @@ export function AuthLayout({ title, subtitle, children, footer }: { title: strin
         </motion.div>
       </main>
 
-      {footer && <div className="relative pb-10 text-center text-sm text-steel-400">{footer}</div>}
+      {footer && <footer className="relative pb-10 text-center text-sm text-steel-400">{footer}</footer>}
     </div>
   );
 }

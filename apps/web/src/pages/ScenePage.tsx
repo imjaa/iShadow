@@ -153,7 +153,7 @@ function SceneView({ scene }: { scene: Scene }) {
         </section>
 
         {/* Script */}
-        <aside className="scene-script mx-4 flex h-[48vh] min-h-[272px] flex-col overflow-hidden rounded-xl border border-white/[0.07] bg-night/70 sm:mx-0 lg:min-h-0 lg:min-w-[456px] lg:flex-1">
+        <aside aria-label="Script" className="scene-script mx-4 flex h-[48vh] min-h-[272px] flex-col overflow-hidden rounded-xl border border-white/[0.07] bg-night/70 sm:mx-0 lg:min-h-0 lg:min-w-[456px] lg:flex-1">
           <div className="flex h-14 shrink-0 items-center justify-between border-b border-white/[0.06] pl-5 pr-2">
             <h2 className="font-display text-xl tracking-[0.12em] text-steel-100">Script</h2>
             <ScriptNav clock={player.clock} cues={cues} onPrev={prevLine} onNext={nextLine} />
@@ -231,10 +231,10 @@ function ScriptNav({ clock, cues, onPrev, onNext }: { clock: PlaybackClock; cues
       <span className="mr-1 font-mono text-[13px] tabular-nums text-steel-300" aria-live="polite">
         {cues.length ? current + 1 : 0} <span className="text-steel-600">/</span> {cues.length}
       </span>
-      <button type="button" className={navBtn} onClick={onPrev} disabled={cues.length === 0} aria-label="Previous line (←)" title="Previous line (←)">
+      <button type="button" className={navBtn} onClick={onPrev} disabled={cues.length === 0} aria-label="Previous line" aria-keyshortcuts="ArrowLeft" title="Previous line (←)">
         <ChevronUp className="size-4" />
       </button>
-      <button type="button" className={navBtn} onClick={onNext} disabled={cues.length === 0} aria-label="Next line (→)" title="Next line (→)">
+      <button type="button" className={navBtn} onClick={onNext} disabled={cues.length === 0} aria-label="Next line" aria-keyshortcuts="ArrowRight" title="Next line (→)">
         <ChevronDown className="size-4" />
       </button>
     </div>

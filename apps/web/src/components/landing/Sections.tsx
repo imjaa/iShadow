@@ -16,7 +16,7 @@ export function LandingNav() {
       <nav className="mx-auto flex h-20 max-w-page items-center justify-between px-5 sm:px-8" aria-label="Main">
         <Logo className="text-3xl" />
         <div className="flex items-center gap-6 sm:gap-8">
-          <a href="#how-it-works" className="hidden text-sm font-medium text-steel-300 transition-colors hover:text-steel-50 sm:block">
+          <a href="#how-it-works" className="hidden min-h-10 items-center text-sm font-medium text-steel-300 sm:inline-flex transition-colors hover:text-steel-50">
             How it works
           </a>
           <Link to={SCENES_PATH} className="btn-primary h-10 px-5 text-sm">
@@ -112,10 +112,10 @@ export function Features() {
 export function FinalCta() {
   return (
     <section className="mx-auto max-w-page px-5 py-14 sm:px-8 sm:py-20" aria-labelledby="cta-title">
-      <div className="relative overflow-hidden rounded-2xl border border-ember-500/50 shadow-[0_0_60px_-10px_rgba(255,138,31,.35),inset_0_0_40px_-10px_rgba(255,138,31,.25)]">
+      <div className="relative overflow-hidden rounded-2xl border border-ember-500/50 shadow-[0_0_60px_-10px_theme(colors.ember.500/35%),inset_0_0_40px_-10px_theme(colors.ember.500/25%)]">
         <Artwork name="ishadow-first-scene-cta-background" className="absolute inset-0 size-full" position="50% 58%" sizes="(min-width: 1200px) 1136px, 100vw" />
         {/* darken the center for the headline; the braziers at the edges stay bright */}
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(5,6,8,.78)_0%,rgba(5,6,8,.45)_55%,rgba(5,6,8,.1)_100%)]" />
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,theme(colors.void/78%)_0%,theme(colors.void/45%)_55%,theme(colors.void/10%)_100%)]" />
         <Embers className="absolute inset-0 size-full" count={14} />
         <div className="relative flex flex-col items-center px-6 py-14 text-center sm:py-16">
           <h2 id="cta-title" className="display text-[2.6rem] sm:text-6xl">
@@ -138,11 +138,11 @@ export function SiteFooter() {
         <Logo />
         <p>© {new Date().getFullYear()} iShadow</p>
         <nav className="flex items-center gap-2" aria-label="Legal">
-          <Link to="/privacy" className="hover:text-steel-200">
+          <Link to="/privacy" className="inline-flex min-h-6 items-center hover:text-steel-200">
             Privacy
           </Link>
           <span aria-hidden="true">·</span>
-          <Link to="/terms" className="hover:text-steel-200">
+          <Link to="/terms" className="inline-flex min-h-6 items-center hover:text-steel-200">
             Terms
           </Link>
         </nav>

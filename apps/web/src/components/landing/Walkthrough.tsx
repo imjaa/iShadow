@@ -51,7 +51,7 @@ function ListenVisual() {
             key={k}
             className={cn(
               "transition-[color,text-shadow] duration-fast",
-              k < i ? "text-steel-50" : k === i ? "text-ember-500 [text-shadow:0_0_24px_rgba(255,138,31,.5)]" : "text-steel-50/40",
+              k < i ? "text-steel-50" : k === i ? "text-ember-500 [text-shadow:0_0_24px_theme(colors.ember.500/50%)]" : "text-steel-50/40",
             )}
           >
             {w}{" "}
@@ -104,10 +104,10 @@ function DuetVisual() {
         <div className="h-1/2 bg-gradient-to-br from-steel-700 to-steel-900" />
         <div className="h-1/2 bg-gradient-to-br from-ember-700/60 to-night" />
         <div className="absolute inset-x-0 top-1/2 h-px bg-white/10" />
-        <span className="absolute left-2 top-2 inline-flex items-center gap-1 rounded-full bg-blood px-2 py-0.5 font-mono text-xs font-semibold text-steel-50">
+        <span className="absolute left-2 top-2 inline-flex items-center gap-1 rounded-full bg-crimson px-2 py-0.5 font-mono text-xs font-semibold text-steel-50">
           <span className="anim-rec size-1.5 rounded-full bg-steel-50" /> REC
         </span>
-        <p className="absolute inset-x-3 top-[42%] text-center text-xs font-semibold text-steel-50 [text-shadow:0_1px_4px_#000]">
+        <p className="absolute inset-x-3 top-[42%] text-center text-xs font-semibold text-steel-50 [text-shadow:0_1px_4px_theme(colors.void)]">
           Every word <span className="text-ember-400">lights</span> up
         </p>
       </div>

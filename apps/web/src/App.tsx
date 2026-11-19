@@ -1,5 +1,9 @@
 import { AnimatePresence, motion } from "framer-motion";
-import { Route, Routes, useLocation } from "react-router";
+import { Film } from "lucide-react";
+import { Link, Route, Routes, useLocation } from "react-router";
+import { PageMeta } from "./components/PageMeta";
+import { AppHeader } from "./components/shell/AppHeader";
+import { buttonVariants } from "./components/ui/button";
 import { LandingPage } from "./pages/LandingPage";
 import { PrivacyPage, TermsPage } from "./pages/LegalPage";
 import { ScenePage } from "./pages/ScenePage";
@@ -17,7 +21,24 @@ import { MyProgressPage } from "./pages/me/MyProgressPage";
 import { MyRecordingsPage } from "./pages/me/MyRecordingsPage";
 
 function NotFound() {
-  return <div className="grid min-h-dvh place-items-center text-steel-400">Page not found</div>;
+  return (
+    <div className="flex min-h-dvh flex-col">
+      <PageMeta title="Page not found · iShadow" />
+      <AppHeader />
+      <main className="grid flex-1 place-items-center px-4 py-20 text-center">
+        <div className="flex max-w-sm flex-col items-center gap-4">
+          <span className="grid size-14 place-items-center rounded-full bg-white/[0.04] text-steel-300" aria-hidden>
+            <Film className="size-6" />
+          </span>
+          <h1 className="font-display text-5xl tracking-display text-steel-50">Scene missing</h1>
+          <p className="text-steel-300">This page isn't in the script. It may have moved, or the link is wrong.</p>
+          <Link to={SCENES_PATH} className={buttonVariants()}>
+            Browse scenes
+          </Link>
+        </div>
+      </main>
+    </div>
+  );
 }
 
 export function App() {

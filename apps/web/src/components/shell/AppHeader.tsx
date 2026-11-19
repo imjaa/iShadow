@@ -74,7 +74,7 @@ export function AppHeader({
                     </li>
                     <li className={cn("min-w-0", last && "truncate")}>
                       {c.to && !last ? (
-                        <Link to={c.to} className="text-steel-400 transition-colors duration-fast hover:text-steel-50">
+                        <Link to={c.to} className="inline-flex min-h-8 items-center rounded-sm px-1 text-steel-400 transition-colors duration-fast hover:text-steel-50">
                           {c.label}
                         </Link>
                       ) : (

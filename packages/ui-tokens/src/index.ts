@@ -36,7 +36,8 @@ export const colors = {
   },
 
   // Semantic
-  blood: "#E5484D", // recording / destructive
+  blood: "#E5484D", // recording / destructive: text, dots, glows (5.2:1 on void)
+  crimson: "#C82E35", // filled REC / destructive surfaces under white text (4.9:1)
   frost: "#7CC4FA", // info / focus ring
   moss: "#4CC38A", // success
 } as const;
