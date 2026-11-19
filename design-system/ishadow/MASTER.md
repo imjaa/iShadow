@@ -39,12 +39,13 @@ All colors come from tokens. **No raw hex or rgba in components.** The only exce
 | `ember-500` | `#FF8A1F` | **The** accent: primary CTA, active word, active route, progress. 8.6:1 on void; text on ember is `void` (8.6:1) |
 | `ember-400` | `#FFA84A` | Hover on primary, karaoke gradient start |
 | `ember-300` / `600` / `700` | | Highlights / pressed / deep glow |
-| `blood` | `#E5484D` | Live REC, destructive, errors (5.2:1 on void; use `blood` text only ≥14px semibold, or on `void`/`night`) |
+| `blood` | `#E5484D` | Crimson **text, dots, rings and glows**: REC dot, errors, advanced badge (5.2:1 on void) |
+| `crimson` | `#C82E35` | **Filled** REC / record / destructive surfaces under white text (4.9:1). White on `blood` is only 3.6:1, so never put white text on `blood` |
 | `frost` | `#7CC4FA` | Focus ring, info, "your turn" cue, loop markers (10.8:1) |
 | `moss` | `#4CC38A` | Success, beginner, mic level "good" |
 
 ### Semantic roles (shadcn aliases in the preset)
-`background=void`, `foreground=steel-100`, `muted=iron / steel-400`, `border=rune`, `ring=frost`, `primary=ember-500 / void`, `destructive=blood / steel-50`.
+`background=void`, `foreground=steel-100`, `muted=iron / steel-400`, `border=rune`, `ring=frost`, `primary=ember-500 / void`, `destructive=crimson / steel-50` (the shadcn alias `destructive` still maps to `blood` for text use).
 
 ### Karaoke states (subtitle panel)
 | State | Style | Contrast target |
@@ -221,24 +222,70 @@ Use Lucide only, with `strokeWidth` 2 (2.5 at 14px and below). Decorative icons 
 
 ---
 
-## 9. Phase 1 audit: findings to fix in Phases 2–4
+## 9. Phase 1 audit: findings (all resolved in Phases 2–4)
 
-| # | Finding | Where | Fix (phase) |
+| # | Finding | Where | Status |
 |---|---|---|---|
-| A1 | `text-steel-500` used as text in 38 places (3.6:1, fails AA) | many | Bump to `steel-400` (P2/P4) |
-| A2 | Future karaoke words at `steel-50/35` (~3:1) | `KaraokeWords.tsx` | `/55` (P3B) |
-| A3 | `text-[10px]`/`text-[11px]` ×24 | badges, meta | `text-xs` (P2) |
-| A4 | 6 arbitrary radii | segmented, landing, misc | Map to role scale (P2) |
-| A5 | 33 raw colour literals in 13 files | landing, karaoke, player, Google button | Tokens; the Google logo colours are exempt as brand marks (P2/P3) |
-| A6 | Two separate headers | `UserMenu.tsx`, `ScenePage.tsx` | Single `AppHeader` (P2) |
-| A7 | No `MotionConfig reducedMotion` | app root | Add (P2) |
-| A8 | Three icon buttons with only `title` | `AdminScenesPage.tsx` | `aria-label` (P2) |
-| A9 | Button has no `loading` or `record` variant; press is `0.97` | `button.tsx` | Add; `0.98` (P2) |
-| A10 | Two button systems (`.btn*` CSS for landing, cva Button for the app) | `index.css` | Keep `.btn` as the landing pill style, documented as such (P2) |
-| A11 | Segmented has no arrow-key navigation | `segmented.tsx` | Add (P2) |
+| A1 | `text-steel-500` used as text in 38 places (3.6:1, fails AA) | many | Done: Bump to `steel-400` (P2/P4) |
+| A2 | Future karaoke words at `steel-50/35` (~3:1) | `KaraokeWords.tsx` | Done: `/55` (P3B) |
+| A3 | `text-[10px]`/`text-[11px]` ×24 | badges, meta | Done: `text-xs` (P2) |
+| A4 | 6 arbitrary radii | segmented, landing, misc | Done: Map to role scale (P2) |
+| A5 | 33 raw colour literals in 13 files | landing, karaoke, player, Google button | Done: Tokens; the Google logo colours are exempt as brand marks (P2/P3) |
+| A6 | Two separate headers | `UserMenu.tsx`, `ScenePage.tsx` | Done: Single `AppHeader` (P2) |
+| A7 | No `MotionConfig reducedMotion` | app root | Done: Add (P2) |
+| A8 | Three icon buttons with only `title` | `AdminScenesPage.tsx` | Done: `aria-label` (P2) |
+| A9 | Button has no `loading` or `record` variant; press is `0.97` | `button.tsx` | Done: Add; `0.98` (P2) |
+| A10 | Two button systems (`.btn*` CSS for landing, cva Button for the app) | `index.css` | Done: Keep `.btn` as the landing pill style, documented as such (P2) |
+| A11 | Segmented has no arrow-key navigation | `segmented.tsx` | Done: Add (P2) |
 
 Spec corrections versus the brief:
 - There is no `apps/landing`; it was merged into `apps/web` at `/`, so Phase 3D targets `components/landing/*`.
 - The scene catalog is `pages/ScenesPage.tsx` (there is no `HomePage.tsx`).
 - The app name is **iShadow**.
 - The `frost` token is `#7CC4FA`, not `#38bdf8`. It is kept because it already passes 10.8:1 and is wired through the preset.
+
+---
+
+## 10. Phase 4 verification (2026-11-19)
+
+**Automated accessibility check:** axe-core 4.10, WCAG 2.0/2.1/2.2 A and AA plus best practices.
+- **Pages:** `/`, `/scenes`, scene page, `/sign-in`, `/sign-up`, `/privacy`, 404, and the duet studio.
+- **Result:** 0 violations on every page.
+- **Fixed along the way:**
+  - White on `blood` (3.6:1). Added the `crimson` token.
+  - Auth footer outside any landmark.
+  - 404 with no `<main>` or `<h1>`.
+  - The studio's second banner landmark.
+  - Unlabelled `<aside>` regions.
+
+**Karaoke contrast** on the script panel (`night/70` over `void`):
+
+| Element | Contrast | Target |
+|---|---|---|
+| Active word | 8.4:1 | ≥ 7 |
+| Past words | 18:1 | |
+| Upcoming words | 5.8:1 | ≥ 4.5 |
+| Other lines | 8.7:1 | |
+| Past lines and timestamps | 5.5:1 | |
+
+**Reduced motion:**
+- `MotionConfig reducedMotion="user"` covers Framer Motion.
+- Infinite Framer loops (the Your Turn ring, layout previews) are switched off explicitly.
+- CSS keyframes, `animate-pulse` and `animate-ping` are disabled. Spinners keep turning.
+- The walkthrough doesn't auto-advance.
+- Verified with emulated `prefers-reduced-motion: reduce`: no infinite animations running.
+
+**Responsive:** at 375, 768, 1024 and 1440px, every main page and the studio have no horizontal scroll. Standalone links have tap targets of at least 24px (WCAG 2.5.8); links inside sentences are exempt.
+
+**Rendering:**
+- The recorder's per-frame `setElapsed(Math.floor(...))` only re-renders once a second, because React skips updates when the value hasn't changed.
+- The mic meter writes to the DOM through refs, with `aria-valuenow` throttled to 4×/s.
+
+**Raw colours:** none left in components. Exempt:
+- Google logo brand colours
+- Decorative landing artwork (`ProductMockup`, `Embers`)
+- The canvas engine (`recording/*`)
+
+Glows use `theme(colors.x/NN%)`.
+
+**Dev tooling:** editing `packages/ui-tokens` used to leave the Vite and Tailwind dev server serving stale classes. `vite.config.ts → restartOnTokenChange` now clears the cached token modules, bumps the Tailwind config and restarts Vite.
