@@ -2,9 +2,8 @@ import type { Scene } from "@ishadow/shared";
 import { Clock, Flame, Trophy, Zap } from "lucide-react";
 import type { ReactNode } from "react";
 import { Link } from "react-router";
-import { AppHeader } from "@/components/auth/UserMenu";
+import { AppHeader } from "@/components/shell/AppHeader";
 import { ErrorState } from "@/components/ErrorState";
-import { Logo } from "@/components/Logo";
 import { PageMeta } from "@/components/PageMeta";
 import { useAsync } from "@/hooks/useAsync";
 import { api } from "@/lib/api";
@@ -18,9 +17,7 @@ export function MyProgressPage() {
   return (
     <div className="min-h-dvh pb-20">
       <PageMeta title="My progress · iShadow" />
-      <AppHeader>
-        <Logo />
-      </AppHeader>
+      <AppHeader />
       <main className="mx-auto max-w-6xl px-4 pt-10 sm:px-6">
         <h1 className="font-display text-5xl tracking-display text-steel-50">My progress</h1>
         {data.status === "loading" && <div className="mt-8 h-40 animate-pulse rounded-2xl bg-night" />}
@@ -40,7 +37,7 @@ export function MyProgressPage() {
             </section>
 
             <section className="mt-6">
-              <h2 className="mb-3 text-[11px] font-semibold uppercase tracking-wide text-steel-500">Scenes you've practiced</h2>
+              <h2 className="mb-3 text-xs font-semibold uppercase tracking-wide text-steel-400">Scenes you've practiced</h2>
               {data.data.progress.length === 0 ? (
                 <p className="text-steel-400">
                   Nothing yet.{" "}
@@ -60,7 +57,7 @@ export function MyProgressPage() {
                           <img src={scene.posterUrl} alt="" className="aspect-video w-28 shrink-0 rounded-md object-cover" loading="lazy" />
                           <div className="min-w-0 flex-1">
                             <p className="truncate font-medium text-steel-100">{scene.title}</p>
-                            <p className="text-xs text-steel-500">
+                            <p className="text-xs text-steel-400">
                               {p.completedLines.length} lines practiced · {p.timesCompleted}× completed
                               {p.lastPracticedAt ? ` · last ${new Date(p.lastPracticedAt).toLocaleDateString()}` : ""}
                             </p>
@@ -88,7 +85,7 @@ function Stat({ icon, label, value }: { icon: ReactNode; label: string; value: s
     <div className="glass-card flex items-center gap-4 rounded-2xl p-5">
       <span className="grid size-11 place-items-center rounded-full bg-ember-500/15 text-ember-400 [&_svg]:size-5">{icon}</span>
       <div>
-        <p className="text-xs text-steel-500">{label}</p>
+        <p className="text-xs text-steel-400">{label}</p>
         <p className="text-xl font-semibold text-steel-50">{value}</p>
       </div>
     </div>
@@ -105,7 +102,7 @@ function Days({ days }: { days: { date: string; minutes: number }[] }) {
             className={d.minutes ? "w-full rounded-sm bg-ember-500/80 group-hover:bg-ember-400" : "h-1 w-full rounded-sm bg-white/[0.06]"}
             style={d.minutes ? { height: `${Math.max(6, (d.minutes / max) * 100)}%` } : undefined}
           />
-          <span className="glass pointer-events-none absolute -top-8 left-1/2 z-10 hidden -translate-x-1/2 whitespace-nowrap rounded px-1.5 py-0.5 text-[10px] text-steel-200 group-hover:block">
+          <span className="glass pointer-events-none absolute -top-8 left-1/2 z-10 hidden -translate-x-1/2 whitespace-nowrap rounded px-1.5 py-0.5 text-xs text-steel-200 group-hover:block">
             {d.date.slice(5)} · {d.minutes} min
           </span>
         </div>

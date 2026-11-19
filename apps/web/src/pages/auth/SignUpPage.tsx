@@ -123,7 +123,7 @@ function SignUpForm({ next }: { next: string }) {
           </Button>
         </form>
       </AuthMethods>
-      <p className="mt-5 text-center text-xs text-steel-500">
+      <p className="mt-5 text-center text-xs text-steel-400">
         By continuing you agree to our{" "}
         <Link to="/terms" className="underline hover:text-steel-300">
           Terms

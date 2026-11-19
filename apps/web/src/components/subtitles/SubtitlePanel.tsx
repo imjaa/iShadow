@@ -73,7 +73,7 @@ export function SubtitlePanel({
             </div>
           </div>
         )}
-        {!loading && !error && cues.length === 0 && <p className="px-4 text-sm text-steel-500">This scene has no subtitle lines.</p>}
+        {!loading && !error && cues.length === 0 && <p className="px-4 text-sm text-steel-400">This scene has no subtitle lines.</p>}
         {cues.map((cue, i) => {
           const state: LineState = i < currentIndex ? "past" : i === currentIndex ? "current" : "upcoming";
           const loopLabel =

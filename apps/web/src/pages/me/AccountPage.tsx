@@ -6,9 +6,9 @@ import { useForm } from "react-hook-form";
 import { useNavigate } from "react-router";
 import { z } from "zod";
 import { useEmailPasswordEnabled } from "@/components/auth/AuthMethods";
-import { AppHeader, Avatar } from "@/components/auth/UserMenu";
+import { Avatar } from "@/components/auth/UserMenu";
+import { AppHeader } from "@/components/shell/AppHeader";
 import { ErrorState } from "@/components/ErrorState";
-import { Logo } from "@/components/Logo";
 import { PageMeta } from "@/components/PageMeta";
 import { Button } from "@/components/ui/button";
 import { FormAlert, SelectField, TextField } from "@/components/ui/form";
@@ -24,9 +24,7 @@ export function AccountPage() {
   return (
     <div className="min-h-dvh pb-20">
       <PageMeta title="Account · iShadow" />
-      <AppHeader>
-        <Logo />
-      </AppHeader>
+      <AppHeader crumbs={[{ label: "Account" }]} />
       <main className="mx-auto max-w-3xl space-y-6 px-4 pt-10 sm:px-6">
         <h1 className="font-display text-5xl tracking-display text-steel-50">Account</h1>
         {me.status === "loading" && <div className="h-64 animate-pulse rounded-2xl bg-night" />}
@@ -130,7 +128,7 @@ function ProfileSection({ me, onSaved }: { me: MeDto; onSaved: () => void }) {
           <Button variant="secondary" onClick={() => fileRef.current?.click()} disabled={uploading !== null}>
             <Camera /> Change photo
           </Button>
-          <p className="mt-1.5 text-xs text-steel-500">JPG, PNG or WebP, up to 2 MB.</p>
+          <p className="mt-1.5 text-xs text-steel-400">JPG, PNG or WebP, up to 2 MB.</p>
           <input ref={fileRef} type="file" accept={AVATAR_TYPES.join(",")} className="hidden" onChange={(e) => void pickAvatar(e.target.files?.[0])} />
         </div>
       </div>
@@ -287,9 +285,9 @@ function SessionsSection() {
                 <Icon className="size-5 shrink-0 text-steel-400" />
                 <div className="min-w-0 flex-1">
                   <p className="truncate text-sm text-steel-100">
-                    {d.label} {isCurrent && <span className="ml-1 rounded-full bg-ember-500/15 px-1.5 py-px text-[11px] text-ember-400">This device</span>}
+                    {d.label} {isCurrent && <span className="ml-1 rounded-full bg-ember-500/15 px-1.5 py-px text-xs text-ember-400">This device</span>}
                   </p>
-                  <p className="text-xs text-steel-500">
+                  <p className="text-xs text-steel-400">
                     Signed in {new Date(s.createdAt).toLocaleDateString()} {showIp(s.ipAddress) ? `· ${s.ipAddress}` : ""}
                   </p>
                 </div>

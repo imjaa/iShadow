@@ -58,7 +58,7 @@ export function MicMeter({ stream, className }: { stream: MediaStream | null; cl
           style={{ transform: "scaleX(0)" }}
         />
       </div>
-      <p className={cn("mt-1.5 text-[11px]", silent ? "text-ember-400" : "text-steel-500")}>
+      <p className={cn("mt-1.5 text-xs", silent ? "text-ember-400" : "text-steel-400")}>
         {silent ? "No sound from this microphone. Speak, or pick another one above." : "Speak to check your mic level."}
       </p>
     </div>

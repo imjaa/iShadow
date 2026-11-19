@@ -152,7 +152,7 @@ export function FinalCta() {
 export function SiteFooter() {
   return (
     <footer className="mt-6 border-t border-white/[0.06]">
-      <div className="mx-auto flex max-w-page flex-col items-center gap-4 px-5 py-8 text-sm text-steel-500 sm:flex-row sm:justify-between sm:px-8">
+      <div className="mx-auto flex max-w-page flex-col items-center gap-4 px-5 py-8 text-sm text-steel-400 sm:flex-row sm:justify-between sm:px-8">
         <Logo />
         <p>© {new Date().getFullYear()} iShadow</p>
         <nav className="flex items-center gap-2" aria-label="Legal">

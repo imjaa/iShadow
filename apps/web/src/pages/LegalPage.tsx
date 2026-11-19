@@ -26,7 +26,7 @@ export function PrivacyPage() {
         iShadow runs in your browser. Your camera and microphone are only used while you record, and recordings stay on your device unless you
         choose to convert them to MP4. In that case the file is sent to our server, converted, returned to you and deleted.
       </p>
-      <p className="text-steel-500">This is a placeholder policy for the MVP. Replace it with your final privacy policy before launch.</p>
+      <p className="text-steel-400">This is a placeholder policy for the MVP. Replace it with your final privacy policy before launch.</p>
     </Legal>
   );
 }
@@ -35,7 +35,7 @@ export function TermsPage() {
   return (
     <Legal title="Terms">
       <p>iShadow is provided as-is for personal language practice. Scenes remain the property of their respective rights holders.</p>
-      <p className="text-steel-500">These are placeholder terms for the MVP. Replace them with your final terms of service before launch.</p>
+      <p className="text-steel-400">These are placeholder terms for the MVP. Replace them with your final terms of service before launch.</p>
     </Legal>
   );
 }

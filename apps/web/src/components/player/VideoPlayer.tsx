@@ -91,7 +91,7 @@ export function VideoPlayer({
         <div className="absolute inset-0 overflow-hidden">
           <img src={scene.posterUrl} alt="" className="size-full animate-ken-burns object-cover opacity-70" />
           <div className="absolute inset-0 bg-gradient-to-t from-void/80 via-transparent to-void/30" />
-          <div className="glass absolute left-3 top-3 rounded-full px-3 py-1 text-[11px] font-medium text-steel-300">
+          <div className="glass absolute left-3 top-3 rounded-full px-3 py-1 text-xs font-medium text-steel-300">
             {isYouTube
               ? player.youtubeError === 101 || player.youtubeError === 150
                 ? "This video's owner doesn't allow it to play outside YouTube: demo mode"

@@ -30,14 +30,14 @@ export function SceneCard({ scene, index = 0 }: { scene: Scene; index?: number }
             </span>
           </div>
           <div className="absolute left-3 top-3 flex gap-2">
-            <DifficultyBadge difficulty={scene.difficulty} />
+            <DifficultyBadge difficulty={scene.difficulty} className="bg-void/75 backdrop-blur-md" />
           </div>
-          <span className="glass absolute bottom-3 right-3 inline-flex items-center gap-1 rounded-full px-2 py-0.5 font-mono text-[11px] text-steel-200">
+          <span className="glass absolute bottom-3 right-3 inline-flex items-center gap-1 rounded-full px-2 py-0.5 font-mono text-xs text-steel-200">
             <Clock className="size-3" /> {formatTime(scene.durationSec)}
           </span>
         </div>
         <div className="flex flex-1 flex-col p-4 pt-3">
-          <p className="truncate text-[11px] font-semibold uppercase tracking-wide text-ember-500">{scene.show}</p>
+          <p className="truncate text-xs font-semibold uppercase tracking-wide text-ember-500">{scene.show}</p>
           {/* Always reserve exactly two title lines so every card is the same height. */}
           <h3
             className="line-clamp-2 h-[2.2em] font-display text-3xl leading-[1.1] tracking-display text-steel-50"
@@ -49,7 +49,7 @@ export function SceneCard({ scene, index = 0 }: { scene: Scene; index?: number }
           {scene.tags.length > 0 && (
             <div className="mt-3 flex h-[22px] flex-wrap gap-1.5 overflow-hidden">
               {scene.tags.slice(0, 4).map((t) => (
-                <span key={t} className="rounded-full bg-white/[0.04] px-2 py-0.5 text-[11px] text-steel-500">
+                <span key={t} className="rounded-full bg-white/[0.04] px-2 py-0.5 text-xs text-steel-400">
                   #{t}
                 </span>
               ))}

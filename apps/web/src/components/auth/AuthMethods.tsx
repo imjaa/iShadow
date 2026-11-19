@@ -13,7 +13,7 @@ export function AuthMethods({ next, googleLabel, children }: { next: string; goo
   if (!config) {
     return (
       <div className="grid h-11 place-items-center">
-        <Loader2 className="size-5 animate-spin text-steel-500" />
+        <Loader2 className="size-5 animate-spin text-steel-400" />
       </div>
     );
   }

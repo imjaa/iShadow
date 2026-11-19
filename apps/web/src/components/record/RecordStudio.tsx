@@ -159,7 +159,7 @@ export function RecordStudio({
       <header className="flex items-center gap-3 border-b border-white/[0.06] px-4 py-3 sm:px-6">
         <Camera className="size-4 text-ember-500" />
         <h2 className="font-display text-xl tracking-display text-steel-50">Duet Studio</h2>
-        <span className="hidden truncate text-sm text-steel-500 sm:inline">{scene.title}</span>
+        <span className="hidden truncate text-sm text-steel-400 sm:inline">{scene.title}</span>
         {recorder.phase === "recording" && (
           <Badge variant="live" className="ml-2 gap-1.5">
             <span className="size-1.5 animate-pulse rounded-full bg-steel-50" /> REC {formatTime(recorder.elapsed)}
@@ -218,7 +218,7 @@ export function RecordStudio({
                 <Section title="Live scene">
                   {/* The page's YouTube player is pinned over this box */}
                   <div ref={setSlotEl} className="aspect-video w-full rounded-lg bg-black ring-1 ring-white/[0.08]" />
-                  <p className="mt-2 text-[11px] text-steel-500">
+                  <p className="mt-2 text-xs text-steel-400">
                     {captureMode
                       ? capture
                         ? capture.audio
@@ -242,7 +242,7 @@ export function RecordStudio({
                     { value: "line", label: startCue ? `Line ${initialCueIndex + 1}` : "Current line" },
                   ]}
                 />
-                {startFrom === "line" && startCue && <p className="mt-2 line-clamp-2 text-xs italic text-steel-500">“{startCue.text}”</p>}
+                {startFrom === "line" && startCue && <p className="mt-2 line-clamp-2 text-xs italic text-steel-400">“{startCue.text}”</p>}
               </Section>
               <Section title="Camera & microphone">
                 <div className="flex flex-wrap items-center gap-2">
@@ -324,9 +324,9 @@ export function RecordStudio({
               >
                 {busy ? <Square className="fill-current" /> : <Circle className="fill-current" />}
                 {recorder.phase === "countdown" ? "Cancel" : recorder.phase === "recording" ? "Stop" : "Record"}
-                <kbd className="ml-1 rounded border border-white/20 px-1 font-mono text-[10px]">R</kbd>
+                <kbd className="ml-1 rounded border border-white/20 px-1 font-mono text-xs">R</kbd>
               </Button>
-              <p className="-mt-3 text-center text-[11px] text-steel-600">Recording stops by itself when the scene ends.</p>
+              <p className="-mt-3 text-center text-xs text-steel-600">Recording stops by itself when the scene ends.</p>
             </>
           )}
         </aside>
@@ -338,7 +338,7 @@ export function RecordStudio({
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <section>
-      <h3 className="mb-2 text-[11px] font-semibold uppercase tracking-wide text-steel-500">{title}</h3>
+      <h3 className="mb-2 text-xs font-semibold uppercase tracking-wide text-steel-400">{title}</h3>
       {children}
     </section>
   );

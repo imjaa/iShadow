@@ -66,7 +66,7 @@ export function RecordingPreview({
           </Button>
         )}
       </div>
-      <p className="text-xs text-steel-500">
+      <p className="text-xs text-steel-400">
         {Math.round(recording.durationSec)}s · {(recording.blob.size / 1024 / 1024).toFixed(1)} MB · {recording.mimeType}
       </p>
       {error && <p className="text-xs text-blood">{error}</p>}

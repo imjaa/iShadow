@@ -1,5 +1,5 @@
 import { AnimatePresence } from "framer-motion";
-import { CheckCircle2, ChevronDown, ChevronLeft, ChevronUp, CircleDot, Heart, Keyboard } from "lucide-react";
+import { CheckCircle2, ChevronDown, ChevronUp, CircleDot, Heart } from "lucide-react";
 import { useCallback, useState } from "react";
 import { useClock, type PlaybackClock } from "@/lib/playback-clock";
 import { Link, useLocation, useParams } from "react-router";
@@ -14,8 +14,8 @@ import { cn } from "@/lib/utils";
 import { parseYouTubeId } from "@/lib/youtube";
 import { ErrorState } from "@/components/ErrorState";
 import { LoopControls } from "@/components/LoopControls";
-import { Logo } from "@/components/Logo";
-import { UserMenu } from "@/components/auth/UserMenu";
+import { AppHeader } from "@/components/shell/AppHeader";
+import type { Shortcut } from "@/components/shell/ShortcutsPopover";
 import { PageMeta } from "@/components/PageMeta";
 import { SCENES_PATH } from "@/lib/routes";
 import { type DockRect, VideoPlayer } from "@/components/player/VideoPlayer";
@@ -101,25 +101,18 @@ function SceneView({ scene }: { scene: Scene }) {
 
   return (
     <div className="flex min-h-dvh flex-col lg:h-dvh">
-      <header className="shrink-0 border-b border-white/[0.06]">
-        <div className="mx-auto flex h-16 max-w-[1680px] items-center gap-2 px-4 sm:gap-4 sm:px-6">
-          <Link
-            to={SCENES_PATH}
-            className="grid size-10 place-items-center rounded-lg text-steel-300 transition-colors hover:bg-white/[0.06] hover:text-steel-50"
-            aria-label="Back to scenes"
-          >
-            <ChevronLeft className="size-5" />
-          </Link>
-          <Logo />
-          <div className="ml-auto flex items-center gap-2">
-            <ShortcutHint />
-            <Button variant="destructive" onClick={openStudio} title="Record a duet (R)" className="h-10 rounded-lg px-4 shadow-[0_8px_30px_-8px_rgba(229,72,77,.6)]">
-              <CircleDot /> Record
-            </Button>
-            <UserMenu />
-          </div>
-        </div>
-      </header>
+      <AppHeader
+        wide
+        hideNav
+        back={{ to: SCENES_PATH, label: "Back to scenes" }}
+        crumbs={[{ label: "Scenes", to: SCENES_PATH }, { label: scene.title }]}
+        shortcuts={SCENE_SHORTCUTS}
+        actions={
+          <Button variant="record" onClick={openStudio} title="Record a duet (R)" className="px-4">
+            <CircleDot aria-hidden /> Record
+          </Button>
+        }
+      />
 
       <main className="mx-auto flex min-h-0 w-full max-w-[1680px] flex-1 flex-col gap-5 pb-5 pt-0 sm:px-6 sm:pt-6 lg:flex-row lg:gap-7 lg:pb-6">
         {/* Video + controls */}
@@ -149,7 +142,7 @@ function SceneView({ scene }: { scene: Scene }) {
               <p className="-mt-2 flex items-center gap-1.5 text-sm text-steel-400">
                 <CheckCircle2 className="size-4 text-emerald-400" />
                 {Math.min(practice.progress.completedLines.length, cues.length)} of {cues.length} lines practiced
-                {practice.progress.timesCompleted > 0 && <span className="text-steel-500">· completed {practice.progress.timesCompleted}×</span>}
+                {practice.progress.timesCompleted > 0 && <span className="text-steel-400">· completed {practice.progress.timesCompleted}×</span>}
               </p>
             )}
 
@@ -248,25 +241,9 @@ function ScriptNav({ clock, cues, onPrev, onNext }: { clock: PlaybackClock; cues
   );
 }
 
-function ShortcutHint() {
-  return (
-    <div className="group relative hidden md:block">
-      <span className="grid size-10 place-items-center rounded-lg text-steel-500 transition-colors hover:bg-white/[0.06] hover:text-steel-200" tabIndex={0} aria-label="Keyboard shortcuts">
-        <Keyboard className="size-4" />
-      </span>
-      <div className="glass invisible absolute right-0 top-12 z-30 w-56 rounded-lg p-3 text-xs opacity-0 transition-all group-focus-within:visible group-focus-within:opacity-100 group-hover:visible group-hover:opacity-100">
-        {[
-          ["Space", "Play / pause"],
-          ["← →", "Previous / next line"],
-          ["L", "Loop current line"],
-          ["R", "Record duet"],
-        ].map(([k, v]) => (
-          <div key={k} className="flex items-center justify-between py-1 text-steel-300">
-            {v}
-            <kbd className="rounded border border-white/10 bg-white/[0.04] px-1.5 font-mono text-[10px] text-steel-200">{k}</kbd>
-          </div>
-        ))}
-      </div>
-    </div>
-  );
-}
+const SCENE_SHORTCUTS: Shortcut[] = [
+  { keys: ["Space"], label: "Play / pause" },
+  { keys: ["←", "→"], label: "Previous / next line" },
+  { keys: ["L"], label: "Loop current line" },
+  { keys: ["R"], label: "Record duet" },
+];

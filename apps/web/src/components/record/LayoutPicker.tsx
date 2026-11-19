@@ -8,7 +8,7 @@ const LAYOUTS: { value: DuetLayout; label: string; hint: string }[] = [
 
 function Glyph({ layout }: { layout: DuetLayout }) {
   return (
-    <span className="relative block h-12 w-7 overflow-hidden rounded-[5px] border border-white/15 bg-night">
+    <span className="relative block h-12 w-7 overflow-hidden rounded-sm border border-white/15 bg-night">
       {layout === "split" ? (
         <>
           <span className="absolute inset-x-0 top-0 h-1/2 bg-steel-600" />
@@ -17,7 +17,7 @@ function Glyph({ layout }: { layout: DuetLayout }) {
       ) : (
         <>
           <span className="absolute inset-0 bg-steel-600" />
-          <span className="absolute right-0.5 top-1 h-4 w-2.5 rounded-[3px] bg-ember-500/80" />
+          <span className="absolute right-0.5 top-1 h-4 w-2.5 rounded-sm bg-ember-500/80" />
         </>
       )}
     </span>
@@ -43,7 +43,7 @@ export function LayoutPicker({ value, onChange, disabled }: { value: DuetLayout;
           <Glyph layout={l.value} />
           <span>
             <span className="block text-sm font-medium text-steel-100">{l.label}</span>
-            <span className="block text-[11px] leading-tight text-steel-500">{l.hint}</span>
+            <span className="block text-xs leading-tight text-steel-400">{l.hint}</span>
           </span>
         </button>
       ))}

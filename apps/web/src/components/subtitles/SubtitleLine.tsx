@@ -49,7 +49,7 @@ export const SubtitleLine = memo(function SubtitleLine({
         className={cn(
           "block font-medium leading-snug transition-all duration-300 ease-out",
           current && "text-[22px] text-steel-50 sm:text-2xl lg:text-[28px] lg:leading-[1.25]",
-          state === "past" && "text-base text-steel-500 sm:text-lg",
+          state === "past" && "text-base text-steel-400 sm:text-lg",
           state === "upcoming" && "text-base text-steel-400/80 sm:text-lg",
           !current && "group-hover:text-steel-200",
         )}
@@ -58,7 +58,7 @@ export const SubtitleLine = memo(function SubtitleLine({
       </span>
       <span
         className={cn(
-          "mt-1 flex items-center gap-2 font-mono text-[10px] tabular-nums tracking-wide text-steel-600 transition-opacity",
+          "mt-1 flex items-center gap-2 font-mono text-xs tabular-nums tracking-wide text-steel-600 transition-opacity",
           current || loopLabel ? "opacity-100" : "opacity-0 group-hover:opacity-100",
         )}
       >

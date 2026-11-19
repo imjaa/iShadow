@@ -7,7 +7,7 @@ import { signInPath } from "@/lib/auth";
 export function FullPageSpinner() {
   return (
     <div className="grid min-h-dvh place-items-center" role="status" aria-label="Loading">
-      <Loader2 className="size-7 animate-spin text-steel-500" />
+      <Loader2 className="size-7 animate-spin text-steel-400" />
     </div>
   );
 }

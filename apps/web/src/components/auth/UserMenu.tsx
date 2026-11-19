@@ -86,7 +86,7 @@ export function UserMenu() {
           >
             <div className="border-b border-white/[0.06] px-2.5 pb-2.5 pt-1.5">
               <p className="truncate text-sm font-semibold text-steel-50">{name}</p>
-              <p className="truncate text-xs text-steel-500">{user.email}</p>
+              <p className="truncate text-xs text-steel-400">{user.email}</p>
             </div>
             <div className="py-1">
               <Link to="/scenes" className={item} role="menuitem">
@@ -122,19 +122,5 @@ export function UserMenu() {
         )}
       </AnimatePresence>
     </div>
-  );
-}
-
-/** Simple top bar for account pages. */
-export function AppHeader({ children }: { children?: React.ReactNode }) {
-  return (
-    <header className="border-b border-white/[0.06]">
-      <div className="mx-auto flex h-16 max-w-6xl items-center gap-4 px-4 sm:px-6">
-        {children}
-        <div className="ml-auto">
-          <UserMenu />
-        </div>
-      </div>
-    </header>
   );
 }

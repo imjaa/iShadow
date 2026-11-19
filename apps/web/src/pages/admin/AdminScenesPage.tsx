@@ -5,9 +5,8 @@ import { Eye, EyeOff, Loader2, Pencil, Plus, Trash2, X } from "lucide-react";
 import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
-import { AppHeader } from "@/components/auth/UserMenu";
+import { AppHeader } from "@/components/shell/AppHeader";
 import { ErrorState } from "@/components/ErrorState";
-import { Logo } from "@/components/Logo";
 import { PageMeta } from "@/components/PageMeta";
 import { Button } from "@/components/ui/button";
 import { FormAlert, SelectField, TextField } from "@/components/ui/form";
@@ -38,10 +37,7 @@ export function AdminScenesPage() {
   return (
     <div className="min-h-dvh pb-20">
       <PageMeta title="Manage scenes · iShadow" />
-      <AppHeader>
-        <Logo />
-        <span className="rounded-full bg-ember-500/15 px-2 py-0.5 text-[11px] font-semibold uppercase tracking-wide text-ember-400">Admin</span>
-      </AppHeader>
+      <AppHeader crumbs={[{ label: "Manage scenes" }]} />
       <main className="mx-auto max-w-6xl px-4 pt-10 sm:px-6">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
@@ -63,7 +59,7 @@ export function AdminScenesPage() {
           {scenes.status === "success" && (
             <div className="overflow-x-auto rounded-xl ring-1 ring-white/[0.06]">
               <table className="w-full min-w-[640px] text-left text-sm">
-                <thead className="bg-night text-[11px] uppercase tracking-wide text-steel-500">
+                <thead className="bg-night text-xs uppercase tracking-wide text-steel-400">
                   <tr>
                     <th className="px-4 py-3 font-semibold">Scene</th>
                     <th className="px-4 py-3 font-semibold">Difficulty</th>
@@ -77,14 +73,14 @@ export function AdminScenesPage() {
                     <tr key={s.id} className="bg-void/40">
                       <td className="px-4 py-3">
                         <p className="font-medium text-steel-100">{s.title}</p>
-                        <p className="text-xs text-steel-500">
+                        <p className="text-xs text-steel-400">
                           {s.show} · {s.character} · <span className="font-mono">{s.slug}</span>
                         </p>
                       </td>
                       <td className="px-4 py-3 capitalize text-steel-300">{s.difficulty}</td>
                       <td className="px-4 py-3 text-steel-400">{s.videoUrl ? "YouTube / URL" : "Uploaded file"}</td>
                       <td className="px-4 py-3">
-                        <span className={cn("rounded-full px-2 py-0.5 text-[11px] font-semibold", s.isPublished ? "bg-emerald-500/15 text-emerald-400" : "bg-white/10 text-steel-300")}>
+                        <span className={cn("rounded-full px-2 py-0.5 text-xs font-semibold", s.isPublished ? "bg-emerald-500/15 text-emerald-400" : "bg-white/10 text-steel-300")}>
                           {s.isPublished ? "Published" : "Draft"}
                         </span>
                       </td>
@@ -94,12 +90,13 @@ export function AdminScenesPage() {
                             size="icon-sm"
                             variant="ghost"
                             title={s.isPublished ? "Unpublish" : "Publish"}
+                            aria-label={`${s.isPublished ? "Unpublish" : "Publish"} ${s.title}`}
                             disabled={busy !== null}
                             onClick={() => void act(s.id, () => api.admin.updateScene(s.id, { isPublished: !s.isPublished }))}
                           >
                             {busy === s.id ? <Loader2 className="animate-spin" /> : s.isPublished ? <EyeOff /> : <Eye />}
                           </Button>
-                          <Button size="icon-sm" variant="ghost" title="Edit" onClick={() => setEditing(s)}>
+                          <Button size="icon-sm" variant="ghost" title="Edit" aria-label={`Edit ${s.title}`} onClick={() => setEditing(s)}>
                             <Pencil />
                           </Button>
                           <Button
@@ -107,6 +104,7 @@ export function AdminScenesPage() {
                             variant="ghost"
                             className="hover:text-blood"
                             title="Delete"
+                            aria-label={`Delete ${s.title}`}
                             disabled={busy !== null}
                             onClick={() => {
                               if (window.prompt(`Type the slug "${s.slug}" to delete this scene and its media`) === s.slug) void act(s.id, () => api.admin.deleteScene(s.id));

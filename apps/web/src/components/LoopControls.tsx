@@ -24,7 +24,7 @@ export function LoopControls({ loop, disabled }: { loop: LoopHandle; disabled?: 
       >
         <Repeat className="size-4" />
         Loop line
-        <kbd className={cn("rounded border px-1 font-mono text-[10px] leading-4", loop.enabled ? "border-void/30" : "border-white/10 text-steel-500")}>
+        <kbd className={cn("rounded border px-1 font-mono text-xs leading-4", loop.enabled ? "border-void/30" : "border-white/10 text-steel-400")}>
           L
         </kbd>
       </button>

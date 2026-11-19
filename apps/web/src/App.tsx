@@ -17,7 +17,7 @@ import { MyProgressPage } from "./pages/me/MyProgressPage";
 import { MyRecordingsPage } from "./pages/me/MyRecordingsPage";
 
 function NotFound() {
-  return <div className="grid min-h-dvh place-items-center text-steel-500">Page not found</div>;
+  return <div className="grid min-h-dvh place-items-center text-steel-400">Page not found</div>;
 }
 
 export function App() {
