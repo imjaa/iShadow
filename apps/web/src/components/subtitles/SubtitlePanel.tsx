@@ -6,7 +6,8 @@ import type { LoopStatus } from "@/hooks/useLoopLine";
 import { cn } from "@/lib/utils";
 import { type LineState, SubtitleLine } from "./SubtitleLine";
 
-const USER_SCROLL_GRACE_MS = 3000;
+const USER_SCROLL_GRACE_MS = 4000;
+const prefersReducedMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 export function SubtitlePanel({
   cues,
@@ -34,7 +35,7 @@ export function SubtitlePanel({
   const scrollRef = useRef<HTMLDivElement>(null);
   const lastUserScroll = useRef(0);
 
-  // Keep the current line ~35% from the top, unless the user is scrolling.
+  // Keep the current line centred, unless the user scrolled in the last few seconds.
   useEffect(() => {
     const container = scrollRef.current;
     if (!container || currentIndex < 0) return;
@@ -42,8 +43,8 @@ export function SubtitlePanel({
     const raf = requestAnimationFrame(() => {
       const el = container.querySelector<HTMLElement>(`[data-index="${currentIndex}"]`);
       if (!el) return;
-      const top = el.offsetTop - container.clientHeight * 0.35 + el.offsetHeight / 2;
-      container.scrollTo({ top: Math.max(0, top), behavior: "smooth" });
+      const top = el.offsetTop - container.clientHeight / 2 + el.offsetHeight / 2;
+      container.scrollTo({ top: Math.max(0, top), behavior: prefersReducedMotion() ? "auto" : "smooth" });
     });
     return () => cancelAnimationFrame(raf);
   }, [currentIndex]);
@@ -58,15 +59,18 @@ export function SubtitlePanel({
         ref={scrollRef}
         onWheel={markUserScroll}
         onTouchMove={markUserScroll}
-        className="scrollbar-thin mask-fade-y relative min-h-0 flex-1 overflow-y-auto overscroll-contain px-1 py-[30%]"
+        onKeyDown={(e) => ["PageUp", "PageDown", "ArrowUp", "ArrowDown", "Home", "End"].includes(e.key) && markUserScroll()}
+        aria-label="Script. Select a line to play from it"
+        role="region"
+        className="scrollbar-thin mask-fade-y relative min-h-0 flex-1 overflow-y-auto overscroll-contain px-1 py-[30%] lg:py-[40%]"
       >
         {loading &&
           Array.from({ length: 6 }, (_, i) => (
-            <div key={i} className="mx-4 my-4 h-5 animate-pulse rounded bg-white/[0.05]" style={{ width: `${55 + ((i * 37) % 40)}%` }} />
+            <div key={i} aria-hidden className="skeleton mx-4 my-4 h-5 rounded-sm" style={{ width: `${55 + ((i * 37) % 40)}%` }} />
           ))}
         {error && (
           <div className="mx-4 flex items-start gap-3 rounded-lg border border-blood/30 bg-blood/10 p-4 text-sm text-steel-200">
-            <AlertTriangle className="mt-0.5 size-4 shrink-0 text-blood" />
+            <AlertTriangle className="mt-0.5 size-4 shrink-0 text-blood" aria-hidden />
             <div>
               <p className="font-medium">Subtitles failed to load</p>
               <p className="text-steel-400">{error.message}</p>

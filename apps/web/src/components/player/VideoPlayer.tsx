@@ -143,7 +143,7 @@ export function VideoPlayer({
 
     {/* controls live under the picture, not over it */}
     <div className="border-t border-white/[0.06]">
-      <PlayerControls player={player} cues={cues} />
+      <PlayerControls player={player} cues={cues} loop={loop} />
     </div>
     </div>
   );

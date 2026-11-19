@@ -1,4 +1,5 @@
 import { type CueLine, getProgress } from "@ishadow/shared";
+import { colors } from "@ishadow/ui-tokens";
 import { type PlaybackClock, useClock } from "@/lib/playback-clock";
 import { cn } from "@/lib/utils";
 
@@ -23,13 +24,13 @@ export function KaraokeWords({ cue, clock }: { cue: CueLine; clock: PlaybackCloc
               className={cn(
                 "relative inline-block transition-[transform,color,text-shadow] duration-150",
                 past && "text-steel-50",
-                !past && !active && "text-steel-50/35",
+                !past && !active && "text-steel-50/55",
                 active && "-translate-y-[1px] [text-shadow:0_0_24px_rgba(255,138,31,.45)]",
               )}
               style={
                 active
                   ? {
-                      backgroundImage: `linear-gradient(90deg, #FFA84A 0%, #FF8A1F ${p * 100}%, rgba(242,245,248,.45) ${p * 100}%)`,
+                      backgroundImage: `linear-gradient(90deg, ${colors.ember[400]} 0%, ${colors.ember[500]} ${p * 100}%, rgb(242 245 248 / .55) ${p * 100}%)`,
                       WebkitBackgroundClip: "text",
                       backgroundClip: "text",
                       color: "transparent",
