@@ -1,4 +1,4 @@
-import { colors, radii, spacing, typography } from "./index";
+import { colors, glass, motion, radii, shadows, spacing, typography, zIndex } from "./index";
 
 const px = (n: number) => (n === 9999 ? "9999px" : `${n}px`);
 const mapValues = <T extends Record<string, number>>(o: T) =>
@@ -31,6 +31,13 @@ export const ishadowPreset = {
       ),
       letterSpacing: Object.fromEntries(
         Object.entries(typography.letterSpacing).map(([k, v]) => [k, `${v}em`]),
+      ),
+      borderColor: { glass: glass.border, "glass-hover": glass.borderHover },
+      boxShadow: { ...shadows },
+      zIndex: Object.fromEntries(Object.entries(zIndex).map(([k, v]) => [k, String(v)])),
+      transitionDuration: Object.fromEntries(Object.entries(motion.duration).map(([k, v]) => [k, `${v}ms`])),
+      transitionTimingFunction: Object.fromEntries(
+        Object.entries(motion.easing).map(([k, v]) => [k, `cubic-bezier(${v.join(",")})`]),
       ),
     },
   },

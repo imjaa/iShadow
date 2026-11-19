@@ -101,12 +101,44 @@ export const typography = {
 } as const;
 
 export const motion = {
-  /** Durations in ms. */
+  /** Durations in ms. Exits run ~30% faster than enters. */
   duration: { fast: 120, base: 220, slow: 420 },
-  /** Cubic-bezier control points. */
+  /** Cubic-bezier control points: `out` for entering, `inOut` for moving. */
   easing: { out: [0.16, 1, 0.3, 1], inOut: [0.65, 0, 0.35, 1] },
+  /** Spring for layout indicators (segmented pill, nav underline). */
+  spring: { stiffness: 500, damping: 38 },
 } as const;
 
-export const tokens = { colors, spacing, radii, typography, motion } as const;
+/** Translucent hairlines for glass surfaces (white at low alpha). */
+export const glass = {
+  border: "rgba(255,255,255,0.06)",
+  borderHover: "rgba(255,255,255,0.10)",
+  fill: "rgba(11,13,16,0.55)", // night @ 55%
+} as const;
+
+/**
+ * Elevation. CSS box-shadow strings for web; `native` gives RN equivalents.
+ * Glow shadows are reserved for the one primary action in a view.
+ */
+export const shadows = {
+  glass: "inset 0 1px 0 0 rgba(255,255,255,.06), 0 10px 30px -10px rgba(0,0,0,.8)",
+  "glass-lg": "inset 0 1px 0 0 rgba(255,255,255,.05), 0 20px 50px -20px rgba(0,0,0,.9)",
+  raised: "0 18px 40px -12px rgba(0,0,0,.9)",
+  ember: "0 0 0 1px rgba(255,138,31,.35), 0 8px 40px -8px rgba(255,138,31,.45)",
+  "ember-lg": "0 0 0 1px rgba(255,138,31,.35), 0 10px 40px -10px rgba(255,138,31,.6)",
+  record: "0 0 0 1px rgba(229,72,77,.4), 0 8px 32px -8px rgba(229,72,77,.6)",
+} as const;
+
+/** Stacking order. */
+export const zIndex = {
+  base: 0,
+  dropdown: 40,
+  header: 30,
+  overlay: 50,
+  dock: 70,
+  toast: 80,
+} as const;
+
+export const tokens = { colors, spacing, radii, typography, motion, glass, shadows, zIndex } as const;
 export type Tokens = typeof tokens;
 export default tokens;
