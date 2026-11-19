@@ -105,7 +105,6 @@ function SceneView({ scene }: { scene: Scene }) {
   return (
     <div className="flex min-h-dvh flex-col lg:h-dvh">
       <PageToolbar
-        wide
         back={{ to: SCENES_PATH, label: "Back to scenes" }}
         crumbs={[{ label: "Scenes", to: SCENES_PATH }, { label: scene.title }]}
         shortcuts={SCENE_SHORTCUTS}
@@ -116,7 +115,7 @@ function SceneView({ scene }: { scene: Scene }) {
         }
       />
 
-      <main className="mx-auto flex min-h-0 w-full max-w-[1680px] flex-1 flex-col gap-5 pb-5 pt-0 sm:px-6 sm:pt-6 lg:flex-row lg:gap-7 lg:pb-6">
+      <main className="flex min-h-0 w-full flex-1 flex-col gap-5 pb-5 pt-4 sm:px-6 sm:pt-5 lg:flex-row lg:gap-7 lg:pb-6">
         {/* Video + controls */}
         <section className="scene-main-col flex shrink-0 flex-col gap-5">
           {/*

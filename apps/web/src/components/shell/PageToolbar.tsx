@@ -10,7 +10,7 @@ export interface Crumb {
 }
 
 /**
- * Slim in-page toolbar (the app's navigation lives in the sidebar): optional back
+ * Floating in-page toolbar (the app's navigation lives in the sidebar): optional back
  * button, breadcrumb, keyboard cheatsheet and page actions. Used by the scene studio.
  */
 export function PageToolbar({
@@ -18,7 +18,6 @@ export function PageToolbar({
   back,
   actions,
   shortcuts,
-  wide,
 }: {
   /** Breadcrumb, e.g. Scenes / <scene title>. */
   crumbs?: Crumb[];
@@ -28,12 +27,12 @@ export function PageToolbar({
   actions?: ReactNode;
   /** Enables the keyboard cheatsheet (also opened with `?`). */
   shortcuts?: Shortcut[];
-  /** Full-width layout (the studio) instead of the page container. */
-  wide?: boolean;
 }) {
   return (
-    <header className="glass sticky top-0 z-header shrink-0 border-x-0 border-t-0 shadow-none">
-      <div className={cn("mx-auto flex h-16 items-center gap-2 px-4 sm:gap-4 sm:px-6", wide ? "max-w-[1680px]" : "max-w-6xl")}>
+    // Floating bar: inset by the page padding (so it spans exactly the content
+    // width) with space above it, rounded, sticky while the page scrolls.
+    <header className="sticky top-0 z-header shrink-0 px-4 pt-4 sm:px-6">
+      <div className="glass flex h-14 items-center gap-2 rounded-2xl px-3 sm:gap-4 sm:px-4">
         {back && (
           <Link
             to={back.to}

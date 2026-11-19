@@ -116,14 +116,14 @@
    video = base − 0.2 × (space the panel had at base). */
 @media (min-width: 1024px) {
   .scene-main-col {
-    --base: min(calc((100dvh - 23.5rem) * 16 / 9), calc(100% - 380px - 1.75rem));
+    --base: min(calc((100dvh - 24rem) * 16 / 9), calc(100% - 380px - 1.75rem));
     flex: none;
     width: calc(var(--base) - 0.2 * (100% - 1.75rem - var(--base)));
   }
-  /* Script panel: 80% of the full column height (main = 100dvh − header − padding). */
+  /* Script panel: 80% of the full column height (main = 100dvh − floating toolbar − padding). */
   .scene-script {
     align-self: flex-start;
-    height: calc((100dvh - 7rem) * 0.8);
+    height: calc((100dvh - 7.5rem) * 0.8);
   }
 }
 

@@ -70,7 +70,7 @@ export function AppShell() {
   };
 
   return (
-    <div className={cn("mx-auto flex min-h-dvh w-full", onScene ? "max-w-none" : "max-w-[1360px]")}>
+    <div className={cn("mx-auto flex min-h-dvh w-full", onScene ? "max-w-[1760px]" : "max-w-[1360px]")}>
       <Sidebar collapsed={collapsed} onToggle={toggle} />
       <div className="min-w-0 flex-1 pb-[calc(4.25rem+env(safe-area-inset-bottom))] md:pb-0">
         {!onScene && <GuestBanner />}
