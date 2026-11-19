@@ -10,22 +10,22 @@ const STEPS = [
   {
     id: "listen",
     n: 1,
-    title: "Listen & Read",
-    body: "Watch a scene with word-by-word subtitles that light up exactly as each word is spoken.",
+    title: "Listen & Absorb",
+    body: "Hear native intonation and watch words light up in sync with the actor’s natural cadence.",
     Icon: Mic,
   },
   {
     id: "loop",
     n: 2,
-    title: "Loop & Repeat",
-    body: "Loop the hard line, slow it down, and say it back in the pause until it sounds right.",
+    title: "Loop & Echo",
+    body: "Isolate challenging lines. Slow the tempo down and speak during the “Your turn” pause until it feels effortless.",
     Icon: Repeat,
   },
   {
     id: "duet",
     n: 3,
-    title: "Duet & Export",
-    body: "Record yourself next to the scene with subtitles burned in. Download an MP4 for TikTok or Reels.",
+    title: "Duet & Share",
+    body: "Record your performance next to the scene with subtitles burned in. Download the MP4 to track your progress or share it online.",
     Icon: Columns2,
   },
 ] as const;

@@ -45,15 +45,15 @@ export function Hero() {
         <div className="min-w-0">
           <p className="eyebrow anim-fade-up">Speak English like the screen</p>
           <h1 className="display anim-fade-up mt-3 text-[clamp(2.75rem,10.5vw,4.5rem)] lg:text-[clamp(4.25rem,6.6vw,5.5rem)]" style={delay(0.08)}>
-            <span className="block whitespace-nowrap">Shadow the scene.</span>
-            <span className="block whitespace-nowrap text-ember-500">Own the accent.</span>
+            <span className="block text-balance">Stop studying English.</span>
+            <span className="block whitespace-nowrap text-ember-500">Start acting it.</span>
           </h1>
           <p className="anim-fade-up mt-6 max-w-[30rem] text-lg leading-relaxed text-steel-300 sm:text-xl" style={delay(0.16)}>
-            Pick a famous scene, speak along with word-by-word subtitles, and record your own duet in seconds.
+            Pick an iconic scene, match the actor’s cadence with real-time karaoke subtitles, and record your duet in seconds.
           </p>
           <div className="anim-fade-up mt-9 flex flex-wrap gap-4" style={delay(0.24)}>
             <Link to={SCENES_PATH} className="btn-primary h-14 px-8 text-[17px]">
-              Get started, it's free
+              Practice a scene free
             </Link>
             <Link to={DEMO_PATH} className="btn-outline h-14 px-7 text-[17px]">
               <Play className="size-4" fill="currentColor" strokeWidth={1.75} /> Watch demo
@@ -72,6 +72,13 @@ export function Hero() {
 export function HowItWorks() {
   return (
     <section id="how-it-works" className="mx-auto max-w-page scroll-mt-8 px-5 py-10 sm:px-8 sm:py-14" aria-labelledby="how-title">
+      {/* The method behind it, in one line */}
+      <div className="mx-auto mb-8 max-w-3xl text-center">
+        <p className="eyebrow">The secret of polyglots &amp; actors: speech shadowing</p>
+        <p className="mt-2 text-steel-300">
+          Shadowing trains your ear and your voice at the same time, building a natural speech rhythm without translating in your head.
+        </p>
+      </div>
       <div className="mb-10 flex items-center gap-6">
         <span className="h-px flex-1 bg-gradient-to-r from-transparent to-rune" />
         <h2 id="how-title" className="display text-5xl sm:text-6xl">
@@ -85,10 +92,10 @@ export function HowItWorks() {
 }
 
 const FEATURES = [
-  { title: "Word-by-word karaoke", body: "Every word lights up exactly as it's spoken.", Icon: Music },
-  { title: "Loop any line", body: "Repeat a line with a pause so you can say it back.", Icon: Repeat },
-  { title: "0.5× to 1× speed", body: "Slow scenes down without losing the voice.", Icon: Gauge },
-  { title: "Duet recording", body: "Split-screen or picture-in-picture, subtitles burned in.", Icon: Columns2 },
+  { title: "Word-by-word speech tracking", body: "See the rhythm of connected speech and micro-pauses in real time.", Icon: Music },
+  { title: "Targeted muscle-memory loops", body: "Drill tough lines on repeat, with an automatic pause to echo the actor back.", Icon: Repeat },
+  { title: "Pitch-perfect slowdown (0.5×–1×)", body: "Slow rapid dialogue down without the chipmunk effect, so you can master it.", Icon: Gauge },
+  { title: "Video proof of your progress", body: "Compare your mouth shape, timing and expression with the actor’s, then export for TikTok or Reels.", Icon: Columns2 },
 ];
 
 export function Features() {
@@ -119,12 +126,15 @@ export function FinalCta() {
         <Embers className="absolute inset-0 size-full" count={14} />
         <div className="relative flex flex-col items-center px-6 py-14 text-center sm:py-16">
           <h2 id="cta-title" className="display text-[2.6rem] sm:text-6xl">
-            Your first scene is waiting.
+            Take the stage. No account required.
           </h2>
-          <p className="mt-3 text-lg text-steel-200 sm:text-xl">No signup needed. Just press play.</p>
+          <p className="mt-3 max-w-2xl text-lg text-steel-200 sm:text-xl">
+            Pick a scene from Vikings, Game of Thrones or Snowfall and speak your first line in under 30 seconds.
+          </p>
           <Link to={SCENES_PATH} className="btn-primary mt-8 h-14 px-14 text-[17px]">
-            Get started
+            Choose a scene
           </Link>
+          <p className="mt-3 text-sm text-steel-300">100% free · Runs in your browser</p>
         </div>
       </div>
     </section>
