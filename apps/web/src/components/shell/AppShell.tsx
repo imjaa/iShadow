@@ -105,13 +105,7 @@ function Sidebar({ collapsed, onToggle }: { collapsed: boolean; onToggle: () => 
       {/* Brand + collapse */}
       <div className={cn("mb-6 flex items-center", collapsed ? "flex-col gap-3" : "justify-between px-2")}>
         {collapsed ? (
-          <Link
-            to="/"
-            aria-label="iShadow home"
-            className="grid size-10 place-items-center rounded-lg bg-ember-500/15 font-display text-2xl leading-none text-ember-500"
-          >
-            i
-          </Link>
+          <Logo markOnly className="grid size-10 place-items-center text-[26px]" />
         ) : (
           <Logo className="text-[26px]" />
         )}
