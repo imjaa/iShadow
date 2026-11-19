@@ -3,13 +3,13 @@ import { type AdminSceneDto, DIFFICULTIES, SCENE_MEDIA, SCENE_SLUG_RE } from "@i
 import { AnimatePresence, motion } from "framer-motion";
 import { Eye, EyeOff, Loader2, Pencil, Plus, Trash2, X } from "lucide-react";
 import { useState } from "react";
-import { useForm } from "react-hook-form";
+import { Controller, useForm } from "react-hook-form";
 import { z } from "zod";
 import { AppHeader } from "@/components/shell/AppHeader";
 import { ErrorState } from "@/components/ErrorState";
 import { PageMeta } from "@/components/PageMeta";
 import { Button } from "@/components/ui/button";
-import { FormAlert, SelectField, TextField } from "@/components/ui/form";
+import { FormAlert, SelectMenu, TextField } from "@/components/ui/form";
 import { useAsync } from "@/hooks/useAsync";
 import { api, errorMessage } from "@/lib/api";
 import { uploadToStorage } from "@/lib/upload";
@@ -160,6 +160,7 @@ function SceneEditor({ scene, onClose, onSaved }: { scene: AdminSceneDto | null;
   const [error, setError] = useState<string | null>(null);
   const {
     register,
+    control,
     handleSubmit,
     formState: { errors, isSubmitting },
   } = useForm<EditorValues, unknown, z.output<typeof EditorSchema>>({
@@ -257,13 +258,20 @@ function SceneEditor({ scene, onClose, onSaved }: { scene: AdminSceneDto | null;
           )}
           <TextField className="sm:col-span-2" label="Title" error={errors.title?.message} {...register("title")} />
           <TextField label="Slug" disabled={!!scene} hint={scene ? "Can't change after creation" : "e.g. who-wants-to-be-king"} error={errors.slug?.message} {...register("slug")} />
-          <SelectField label="Difficulty" {...register("difficulty")}>
-            {DIFFICULTIES.map((d) => (
-              <option key={d} value={d}>
-                {d[0]!.toUpperCase() + d.slice(1)}
-              </option>
-            ))}
-          </SelectField>
+          <Controller
+            name="difficulty"
+            control={control}
+            render={({ field }) => (
+              <SelectMenu
+                label="Difficulty"
+                value={field.value}
+                onChange={field.onChange}
+                onBlur={field.onBlur}
+                name={field.name}
+                options={DIFFICULTIES.map((d) => ({ value: d, label: d[0]!.toUpperCase() + d.slice(1) }))}
+              />
+            )}
+          />
           <TextField label="Character" error={errors.character?.message} {...register("character")} />
           <TextField label="Show / film" error={errors.show?.message} {...register("show")} />
           <TextField label="Duration (seconds)" inputMode="decimal" error={errors.durationSec?.message} {...register("durationSec")} />

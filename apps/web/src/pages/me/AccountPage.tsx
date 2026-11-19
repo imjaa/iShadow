@@ -2,7 +2,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { AVATAR_MAX_BYTES, AVATAR_TYPES, ENGLISH_LEVELS, EnglishLevelSchema, type MeDto, PasswordSchema, UsernameSchema } from "@ishadow/shared/api";
 import { BadgeCheck, Camera, Laptop, Loader2, LogOut, Smartphone, Trash2 } from "lucide-react";
 import { type ReactNode, useRef, useState } from "react";
-import { useForm } from "react-hook-form";
+import { Controller, useForm } from "react-hook-form";
 import { useNavigate } from "react-router";
 import { z } from "zod";
 import { useEmailPasswordEnabled } from "@/components/auth/AuthMethods";
@@ -11,7 +11,7 @@ import { AppHeader } from "@/components/shell/AppHeader";
 import { ErrorState } from "@/components/ErrorState";
 import { PageMeta } from "@/components/PageMeta";
 import { Button } from "@/components/ui/button";
-import { FormAlert, SelectField, TextField } from "@/components/ui/form";
+import { FormAlert, SelectMenu, TextField } from "@/components/ui/form";
 import { useAsync } from "@/hooks/useAsync";
 import { ApiError, api, errorMessage } from "@/lib/api";
 import { authClient, authErrorMessage, refreshSession } from "@/lib/auth";
@@ -67,6 +67,7 @@ function ProfileSection({ me, onSaved }: { me: MeDto; onSaved: () => void }) {
   const fileRef = useRef<HTMLInputElement>(null);
   const {
     register,
+    control,
     handleSubmit,
     setError,
     formState: { errors, isSubmitting, isDirty },
@@ -135,21 +136,36 @@ function ProfileSection({ me, onSaved }: { me: MeDto; onSaved: () => void }) {
       <form onSubmit={onSubmit} className="grid gap-4 sm:grid-cols-2" noValidate>
         <TextField label="Display name" error={errors.displayName?.message} {...register("displayName")} />
         <TextField label="Username" autoComplete="username" error={errors.username?.message} {...register("username")} />
-        <SelectField label="Native language" error={errors.nativeLanguage?.message} {...register("nativeLanguage")}>
-          <option value="" disabled>
-            Choose…
-          </option>
-          {LANGUAGES.map((l) => (
-            <option key={l}>{l}</option>
-          ))}
-        </SelectField>
-        <SelectField label="English level" error={errors.englishLevel?.message} {...register("englishLevel")}>
-          {ENGLISH_LEVELS.map((l) => (
-            <option key={l} value={l}>
-              {LEVEL_LABELS[l]}
-            </option>
-          ))}
-        </SelectField>
+        <Controller
+          name="nativeLanguage"
+          control={control}
+          render={({ field }) => (
+            <SelectMenu
+              label="Native language"
+              error={errors.nativeLanguage?.message}
+              value={field.value}
+              onChange={field.onChange}
+              onBlur={field.onBlur}
+              name={field.name}
+              options={LANGUAGES.map((l) => ({ value: l, label: l }))}
+            />
+          )}
+        />
+        <Controller
+          name="englishLevel"
+          control={control}
+          render={({ field }) => (
+            <SelectMenu
+              label="English level"
+              error={errors.englishLevel?.message}
+              value={field.value}
+              onChange={field.onChange}
+              onBlur={field.onBlur}
+              name={field.name}
+              options={ENGLISH_LEVELS.map((l) => ({ value: l, label: LEVEL_LABELS[l] }))}
+            />
+          )}
+        />
         <div className="flex items-center gap-3 sm:col-span-2">
           <Button type="submit" disabled={isSubmitting || !isDirty}>
             {isSubmitting && <Loader2 className="animate-spin" />} Save profile
