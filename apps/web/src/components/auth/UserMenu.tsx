@@ -82,7 +82,7 @@ export function UserMenu() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -6, scale: 0.97 }}
             transition={{ duration: 0.14 }}
-            className="absolute right-0 top-12 z-50 w-64 rounded-xl border border-white/[0.08] bg-iron/95 p-1.5 shadow-[0_18px_40px_-12px_rgba(0,0,0,.9)] backdrop-blur-xl"
+            className="absolute right-0 top-12 z-50 w-64 rounded-xl border border-white/[0.08] bg-iron/95 p-1.5 shadow-raised backdrop-blur-xl"
           >
             <div className="border-b border-white/[0.06] px-2.5 pb-2.5 pt-1.5">
               <p className="truncate text-sm font-semibold text-steel-50">{name}</p>

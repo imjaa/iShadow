@@ -44,7 +44,7 @@ export function SceneCard({ scene, index = 0 }: { scene: Scene; index?: number }
           </span>
 
           {/* Character line on the scrim */}
-          <p className="absolute inset-x-4 bottom-2 truncate text-sm font-medium text-steel-100 [text-shadow:0_1px_8px_rgba(0,0,0,.8)]">
+          <p className="absolute inset-x-4 bottom-2 truncate text-sm font-medium text-steel-100 [text-shadow:0_1px_8px_theme(colors.void/80%)]">
             {scene.character}
           </p>
         </div>

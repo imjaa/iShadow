@@ -1,4 +1,4 @@
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import { type KeyboardEvent, useRef } from "react";
 import { colors } from "@ishadow/ui-tokens";
 import type { DuetLayout } from "@/recording/compositor";
@@ -12,9 +12,11 @@ const LAYOUTS: { value: DuetLayout; label: string; hint: string }[] = [
 /** Miniature 9:16 frame: grey = scene, ember = you. Selected previews breathe gently. */
 function Preview({ layout, active }: { layout: DuetLayout; active: boolean }) {
   const you = active ? colors.ember[500] : colors.steel[500];
+  const reduce = useReducedMotion();
+  const breathe = active && !reduce;
   return (
     <svg viewBox="0 0 36 64" className="h-16 w-9 shrink-0" aria-hidden>
-      <rect x="0.5" y="0.5" width="35" height="63" rx="5" fill={colors.night} stroke="rgba(255,255,255,.15)" />
+      <rect x="0.5" y="0.5" width="35" height="63" rx="5" fill={colors.night} stroke={colors.steel[600]} />
       {layout === "split" ? (
         <>
           <rect x="3" y="3" width="30" height="28" rx="2.5" fill={colors.steel[700]} />
@@ -28,8 +30,8 @@ function Preview({ layout, active }: { layout: DuetLayout; active: boolean }) {
             rx="2.5"
             fill={you}
             initial={false}
-            animate={{ opacity: active ? [0.7, 1, 0.7] : 0.5 }}
-            transition={active ? { duration: 2.4, repeat: Infinity, ease: "easeInOut" } : { duration: 0.2 }}
+            animate={{ opacity: breathe ? [0.7, 1, 0.7] : active ? 1 : 0.5 }}
+            transition={breathe ? { duration: 2.4, repeat: Infinity, ease: "easeInOut" } : { duration: 0.2 }}
           />
         </>
       ) : (
@@ -44,8 +46,8 @@ function Preview({ layout, active }: { layout: DuetLayout; active: boolean }) {
             stroke={colors.night}
             strokeWidth="1"
             initial={false}
-            animate={{ r: active ? [6, 6.8, 6] : 6, opacity: active ? 1 : 0.5 }}
-            transition={active ? { duration: 2.4, repeat: Infinity, ease: "easeInOut" } : { duration: 0.2 }}
+            animate={{ r: breathe ? [6, 6.8, 6] : 6, opacity: active ? 1 : 0.5 }}
+            transition={breathe ? { duration: 2.4, repeat: Infinity, ease: "easeInOut" } : { duration: 0.2 }}
           />
         </>
       )}

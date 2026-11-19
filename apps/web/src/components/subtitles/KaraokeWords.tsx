@@ -25,12 +25,13 @@ export function KaraokeWords({ cue, clock }: { cue: CueLine; clock: PlaybackCloc
                 "relative inline-block transition-[transform,color,text-shadow] duration-150",
                 past && "text-steel-50",
                 !past && !active && "text-steel-50/55",
-                active && "-translate-y-[1px] [text-shadow:0_0_24px_rgba(255,138,31,.45)]",
+                active && "-translate-y-[1px] [text-shadow:0_0_24px_theme(colors.ember.500/45%)]",
               )}
               style={
                 active
                   ? {
-                      backgroundImage: `linear-gradient(90deg, ${colors.ember[400]} 0%, ${colors.ember[500]} ${p * 100}%, rgb(242 245 248 / .55) ${p * 100}%)`,
+                      // 8C = 55% alpha, same as the upcoming-word colour.
+                      backgroundImage: `linear-gradient(90deg, ${colors.ember[400]} 0%, ${colors.ember[500]} ${p * 100}%, ${colors.steel[50]}8C ${p * 100}%)`,
                       WebkitBackgroundClip: "text",
                       backgroundClip: "text",
                       color: "transparent",

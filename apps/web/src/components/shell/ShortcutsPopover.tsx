@@ -15,7 +15,7 @@ export function Kbd({ children, className }: { children: React.ReactNode; classN
   return (
     <kbd
       className={cn(
-        "inline-grid h-6 min-w-6 place-items-center rounded-sm border border-white/10 bg-white/[0.04] px-1.5 font-mono text-xs text-steel-200 shadow-[inset_0_-1px_0_rgba(255,255,255,.06)]",
+        "inline-grid h-6 min-w-6 place-items-center rounded-sm border border-white/10 bg-white/[0.04] px-1.5 font-mono text-xs text-steel-200 shadow-[inset_0_-1px_0_theme(colors.white/6%)]",
         className,
       )}
     >

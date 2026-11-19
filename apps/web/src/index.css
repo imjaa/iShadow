@@ -137,5 +137,7 @@
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .grain::after, .skeleton::after, .anim-ember, .anim-rec, .anim-scrub, .anim-wave, .anim-fade-up { animation: none !important; }
+  .grain::after, .skeleton::after, .anim-ember, .anim-rec, .anim-scrub, .anim-wave, .anim-fade-up,
+  .animate-pulse, .animate-ping { animation: none !important; }
+  /* Spinners keep turning: they carry meaning ("working"). */
 }

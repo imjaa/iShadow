@@ -119,7 +119,7 @@ export function Scrubber({
       <span
         aria-hidden
         className={cn(
-          "pointer-events-none absolute top-1/2 size-3.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-steel-50 shadow-[0_0_0_4px_rgba(255,138,31,.25)] transition-transform duration-fast",
+          "pointer-events-none absolute top-1/2 size-3.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-steel-50 shadow-[0_0_0_4px_theme(colors.ember.500/25%)] transition-transform duration-fast",
           dragging ? "scale-110" : "scale-0 group-hover:scale-100 group-focus-visible:scale-100",
         )}
         style={{ left: `${progress * 100}%` }}

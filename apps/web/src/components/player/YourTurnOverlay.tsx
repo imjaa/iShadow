@@ -1,4 +1,4 @@
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { Mic } from "lucide-react";
 import type { LoopHandle } from "@/hooks/useLoopLine";
 
@@ -9,6 +9,7 @@ import type { LoopHandle } from "@/hooks/useLoopLine";
  */
 export function YourTurnOverlay({ loop }: { loop: LoopHandle }) {
   const s = loop.status;
+  const reduce = useReducedMotion();
   const show = s?.phase === "gap" && s.gapSec > 0;
   return (
     <>
@@ -31,12 +32,14 @@ export function YourTurnOverlay({ loop }: { loop: LoopHandle }) {
               className="glass flex flex-col items-center gap-3 rounded-xl px-8 py-6"
             >
               <span className="relative grid size-16 place-items-center">
-                <motion.span
-                  aria-hidden
-                  className="absolute inset-0 rounded-full ring-2 ring-frost/60"
-                  animate={{ scale: [1, 1.35], opacity: [0.7, 0] }}
-                  transition={{ duration: 1.4, repeat: Infinity, ease: "easeOut" }}
-                />
+                {!reduce && (
+                  <motion.span
+                    aria-hidden
+                    className="absolute inset-0 rounded-full ring-2 ring-frost/60"
+                    animate={{ scale: [1, 1.35], opacity: [0.7, 0] }}
+                    transition={{ duration: 1.4, repeat: Infinity, ease: "easeOut" }}
+                  />
+                )}
                 <span className="grid size-16 place-items-center rounded-full bg-frost/15 ring-1 ring-frost/50">
                   <Mic className="size-7 text-frost" aria-hidden />
                 </span>

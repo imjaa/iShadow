@@ -41,7 +41,7 @@ export function VideoPlayer({
   const docked = !!dock;
 
   return (
-    <div className={cn("overflow-hidden rounded-xl border border-white/[0.07] bg-night shadow-[0_24px_60px_-30px_rgba(0,0,0,.9)]", className)}>
+    <div className={cn("overflow-hidden rounded-xl border border-white/[0.07] bg-night shadow-[0_24px_60px_-30px_theme(colors.void/90%)]", className)}>
     {/* placeholder keeps the page layout steady while the frame is docked */}
     <div className="relative aspect-video w-full bg-black">
     <div
@@ -104,7 +104,7 @@ export function VideoPlayer({
       )}
 
       {/* vignette */}
-      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_55%,rgba(0,0,0,.55))]" />
+      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_55%,theme(colors.void/55%))]" />
 
       <AnimatePresence>
         {(player.mode === "loading" || player.isBuffering) && (
@@ -128,7 +128,7 @@ export function VideoPlayer({
             transition={{ duration: 0.18 }}
             className="pointer-events-none absolute inset-0 grid place-items-center"
           >
-            <div className="grid size-20 place-items-center rounded-full border border-white/10 bg-void/85 shadow-[0_10px_40px_rgba(0,0,0,.6)] backdrop-blur-xl sm:size-28">
+            <div className="grid size-20 place-items-center rounded-full border border-white/10 bg-void/85 shadow-[0_10px_40px_theme(colors.void/60%)] backdrop-blur-xl sm:size-28">
               <Play className="ml-1.5 size-8 fill-steel-50 text-steel-50 sm:size-11" />
             </div>
           </motion.div>

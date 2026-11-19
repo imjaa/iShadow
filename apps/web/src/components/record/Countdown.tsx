@@ -29,7 +29,7 @@ export function Countdown({ value, active, total = 3 }: { value: number; active:
                 fill="none"
                 strokeWidth="6"
                 strokeLinecap="round"
-                className="stroke-blood drop-shadow-[0_0_10px_rgba(229,72,77,.7)]"
+                className="stroke-blood drop-shadow-[0_0_10px_theme(colors.blood/70%)]"
                 strokeDasharray={CIRC}
                 initial={{ strokeDashoffset: CIRC * (1 - value / total) }}
                 animate={{ strokeDashoffset: CIRC * (1 - (value - 1) / total) }}
@@ -43,7 +43,7 @@ export function Countdown({ value, active, total = 3 }: { value: number; active:
                 animate={{ scale: 1, opacity: 1 }}
                 exit={{ scale: 0.6, opacity: 0, transition: { duration: 0.14 } }}
                 transition={{ type: "spring", stiffness: 260, damping: 20 }}
-                className="font-display text-9xl leading-none text-steel-50 [text-shadow:0_0_50px_rgba(229,72,77,.55)]"
+                className="font-display text-9xl leading-none text-steel-50 [text-shadow:0_0_50px_theme(colors.blood/55%)]"
               >
                 {value}
               </motion.span>
