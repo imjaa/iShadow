@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useId, useState } from "react";
 import { Maximize, Play, Volume2 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Artwork } from "./Artwork";
@@ -71,39 +71,51 @@ export function ProductMockup() {
 
       {/* phone: duet */}
       <div className="absolute bottom-0 right-0 w-[31%] max-w-[170px] rotate-[7deg]">
-        <div className="rounded-[26px] border border-steel-600/60 bg-gradient-to-b from-steel-700 to-steel-900 p-[5px] shadow-[0_30px_60px_-15px_rgba(0,0,0,.9)]">
-          <div className="relative aspect-[9/19] overflow-hidden rounded-[21px] bg-black">
-            <div className="absolute left-1/2 top-1.5 z-20 h-3.5 w-14 -translate-x-1/2 rounded-full bg-black" />
-            {/* top: scene */}
-            <div className="absolute inset-x-0 top-0 h-1/2 overflow-hidden">
-              <Artwork name="ishadow-castle-background" className="absolute inset-0 size-full" position="53% 45%" sizes="170px" />
-            </div>
-            {/* bottom: the user */}
-            <div className="absolute inset-x-0 bottom-0 h-1/2 overflow-hidden bg-[radial-gradient(ellipse_at_70%_20%,#6b4a2c_0%,#2a1d13_45%,#0d0907_100%)]">
-              <svg viewBox="0 0 100 100" className="absolute inset-x-0 bottom-0 h-[88%] w-full" preserveAspectRatio="xMidYMax meet">
-                <defs>
-                  <linearGradient id="rim" x1="1" y1="0" x2="0" y2="0">
-                    <stop offset="0" stopColor="#ffa84a" stopOpacity=".9" />
-                    <stop offset=".35" stopColor="#ffa84a" stopOpacity="0" />
-                  </linearGradient>
-                </defs>
-                <g fill="#120d09" stroke="url(#rim)" strokeWidth="1.6">
-                  <ellipse cx="50" cy="40" rx="17" ry="20" />
-                  <path d="M14 100 C16 76 30 66 50 66 C70 66 84 76 86 100Z" />
-                </g>
-              </svg>
-              <div className="absolute bottom-2.5 left-1/2 flex h-4 -translate-x-1/2 items-end gap-[3px]">
-                {[0.1, 0.35, 0.2, 0.5, 0.15, 0.4, 0.25].map((d, i) => (
-                  <span key={i} className="anim-wave w-[3px] rounded-full bg-ember-400" style={{ height: "100%", animationDelay: `-${d}s` }} />
-                ))}
-              </div>
-            </div>
-            <div className="absolute inset-x-0 top-1/2 z-10 h-px bg-gradient-to-r from-transparent via-ember-500/80 to-transparent" />
-            <div className="absolute right-2 top-6 z-20 flex items-center gap-1 rounded-full bg-black/55 px-1.5 py-0.5 font-display text-[11px] tracking-wider text-steel-50">
-              <span className="anim-rec size-1.5 rounded-full bg-blood" />
-              REC
-            </div>
+        <DuetPhone />
+      </div>
+    </div>
+  );
+}
+
+/**
+ * The duet phone: scene on top, the learner (glowing silhouette + voice waveform)
+ * below, REC badge. Shared by the hero mockup and the How it works walkthrough.
+ * Fills its container's width; size and tilt it from the outside.
+ */
+export function DuetPhone() {
+  const rimId = useId(); // unique per copy: two phones can be on the page at once
+  return (
+    <div className="rounded-[26px] border border-steel-600/60 bg-gradient-to-b from-steel-700 to-steel-900 p-[5px] shadow-[0_30px_60px_-15px_rgba(0,0,0,.9)]">
+      <div className="relative aspect-[9/19] overflow-hidden rounded-[21px] bg-black">
+        <div className="absolute left-1/2 top-1.5 z-20 h-3.5 w-14 -translate-x-1/2 rounded-full bg-black" />
+        {/* top: scene */}
+        <div className="absolute inset-x-0 top-0 h-1/2 overflow-hidden">
+          <Artwork name="ishadow-castle-background" className="absolute inset-0 size-full" position="53% 45%" sizes="170px" />
+        </div>
+        {/* bottom: the user */}
+        <div className="absolute inset-x-0 bottom-0 h-1/2 overflow-hidden bg-[radial-gradient(ellipse_at_70%_20%,#6b4a2c_0%,#2a1d13_45%,#0d0907_100%)]">
+          <svg viewBox="0 0 100 100" className="absolute inset-x-0 bottom-0 h-[88%] w-full" preserveAspectRatio="xMidYMax meet">
+            <defs>
+              <linearGradient id={rimId} x1="1" y1="0" x2="0" y2="0">
+                <stop offset="0" stopColor="#ffa84a" stopOpacity=".9" />
+                <stop offset=".35" stopColor="#ffa84a" stopOpacity="0" />
+              </linearGradient>
+            </defs>
+            <g fill="#120d09" stroke={`url(#${rimId})`} strokeWidth="1.6">
+              <ellipse cx="50" cy="40" rx="17" ry="20" />
+              <path d="M14 100 C16 76 30 66 50 66 C70 66 84 76 86 100Z" />
+            </g>
+          </svg>
+          <div className="absolute bottom-2.5 left-1/2 flex h-4 -translate-x-1/2 items-end gap-[3px]">
+            {[0.1, 0.35, 0.2, 0.5, 0.15, 0.4, 0.25].map((d, i) => (
+              <span key={i} className="anim-wave w-[3px] rounded-full bg-ember-400" style={{ height: "100%", animationDelay: `-${d}s` }} />
+            ))}
           </div>
+        </div>
+        <div className="absolute inset-x-0 top-1/2 z-10 h-px bg-gradient-to-r from-transparent via-ember-500/80 to-transparent" />
+        <div className="absolute right-2 top-6 z-20 flex items-center gap-1 rounded-full bg-black/55 px-1.5 py-0.5 font-display text-[11px] tracking-wider text-steel-50">
+          <span className="anim-rec size-1.5 rounded-full bg-blood" />
+          REC
         </div>
       </div>
     </div>

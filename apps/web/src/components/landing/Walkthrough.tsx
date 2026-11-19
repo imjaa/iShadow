@@ -3,6 +3,7 @@ import { Columns2, Mic, Repeat } from "lucide-react";
 import { type KeyboardEvent, useEffect, useRef, useState } from "react";
 import { cn } from "@/lib/utils";
 import { Artwork } from "./Artwork";
+import { DuetPhone } from "./ProductMockup";
 
 /** Sample line for the illustrations (original copy, not from any scene). */
 const WORDS = ["Every", "word", "lights", "up", "as", "you", "speak."];
@@ -97,20 +98,13 @@ function LoopVisual() {
   );
 }
 
-/** 9:16 split duet with a REC badge and burned-in subtitle. */
+/** The hero's duet phone next to the export formats. */
 function DuetVisual() {
   return (
     <div className="flex h-full items-center justify-center gap-6 px-6">
-      <div className="relative aspect-[9/16] h-[85%] max-h-80 overflow-hidden rounded-xl border border-white/10 bg-night shadow-glass-lg">
-        <div className="h-1/2 bg-gradient-to-br from-steel-700 to-steel-900" />
-        <div className="h-1/2 bg-gradient-to-br from-ember-700/60 to-night" />
-        <div className="absolute inset-x-0 top-1/2 h-px bg-white/10" />
-        <span className="absolute left-2 top-2 inline-flex items-center gap-1 rounded-full bg-crimson px-2 py-0.5 font-mono text-xs font-semibold text-steel-50">
-          <span className="anim-rec size-1.5 rounded-full bg-steel-50" /> REC
-        </span>
-        <p className="absolute inset-x-3 top-[42%] text-center text-xs font-semibold text-steel-50 [text-shadow:0_1px_4px_theme(colors.void)]">
-          Every word <span className="text-ember-400">lights</span> up
-        </p>
+      {/* Same duet phone as the hero mockup */}
+      <div className="w-36 shrink-0 rotate-[4deg] sm:w-44">
+        <DuetPhone />
       </div>
       <div className="hidden flex-col gap-2 sm:flex">
         {["MP4 · 4.2 MB", "WEBM · 6.8 MB"].map((f, k) => (
