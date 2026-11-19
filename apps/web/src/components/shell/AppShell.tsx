@@ -70,9 +70,10 @@ export function AppShell() {
   };
 
   return (
-    <div className="flex min-h-dvh">
+    <div className={cn("mx-auto flex min-h-dvh w-full", onScene ? "max-w-none" : "max-w-[1360px]")}>
       <Sidebar collapsed={collapsed} onToggle={toggle} />
       <div className="min-w-0 flex-1 pb-[calc(4.25rem+env(safe-area-inset-bottom))] md:pb-0">
+        {!onScene && <GuestBanner />}
         <AnimatePresence mode="wait" onExitComplete={() => window.scrollTo({ top: 0, behavior: "instant" })}>
           <motion.div key={location.pathname} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.2 }}>
             {outlet}
@@ -97,8 +98,8 @@ function Sidebar({ collapsed, onToggle }: { collapsed: boolean; onToggle: () => 
     <aside
       aria-label="App"
       className={cn(
-        "sticky top-0 z-header hidden h-dvh shrink-0 flex-col border-r border-glass bg-night/40 px-3 py-5 transition-[width] duration-base ease-out md:flex",
-        collapsed ? "w-[76px]" : "w-64",
+        "sticky top-0 z-header hidden h-dvh shrink-0 flex-col px-3 py-6 transition-[width] duration-base ease-out md:flex",
+        collapsed ? "w-[76px]" : "w-60",
       )}
     >
       {/* Brand + collapse */}
@@ -183,6 +184,33 @@ function Sidebar({ collapsed, onToggle }: { collapsed: boolean; onToggle: () => 
 
 /* ───────────────────────────── profile card ───────────────────────────── */
 
+const guestItem =
+  "flex w-full items-center gap-2.5 rounded-md px-2.5 py-2 text-sm text-steel-200 transition-colors hover:bg-white/[0.06] hover:text-steel-50";
+
+/** Slim "start free" strip at the top of app pages for signed-out visitors and guests. */
+function GuestBanner() {
+  const { isPending, isSignedIn } = useAuth();
+  const location = useLocation();
+  if (isPending || isSignedIn) return null;
+  const next = `${location.pathname}${location.search}`;
+  return (
+    <div className="mx-auto max-w-6xl px-4 pt-5 sm:px-6">
+      <div className="glass flex items-center gap-3 rounded-xl px-3 py-2.5 sm:px-4">
+        <span className="grid size-8 shrink-0 place-items-center rounded-full bg-ember-500/15 text-ember-400" aria-hidden>
+          <Play className="size-3.5" fill="currentColor" strokeWidth={1.75} />
+        </span>
+        <p className="min-w-0 flex-1 truncate text-sm font-medium text-steel-100">Shadow movie scenes. Start free.</p>
+        <Link to={signInPath(next)} className="hidden h-9 items-center rounded-md px-3 text-sm text-steel-300 transition-colors hover:text-steel-50 sm:inline-flex">
+          Sign in
+        </Link>
+        <Link to={`/sign-up?next=${encodeURIComponent(next)}`} className="btn-primary h-9 px-4 text-sm">
+          Join free
+        </Link>
+      </div>
+    </div>
+  );
+}
+
 function ProfileCard({ collapsed }: { collapsed: boolean }) {
   const { user, isPending, isSignedIn } = useAuth();
   const location = useLocation();
@@ -208,20 +236,59 @@ function ProfileCard({ collapsed }: { collapsed: boolean }) {
     return <div className={cn("skeleton rounded-xl", collapsed ? "mx-auto size-11" : "h-[60px]")} aria-hidden />;
   }
 
-  // Signed out or guest: a sign-in card in the profile's place.
+  // Signed out or guest: a "Guest · Public preview" card in the profile's place;
+  // its menu offers Sign in / Join free.
   if (!isSignedIn || !user) {
-    const to = signInPath(`${location.pathname}${location.search}`);
-    return collapsed ? (
-      <Link to={to} aria-label="Sign in" title="Sign in" className="mx-auto grid size-11 place-items-center rounded-xl border border-glass bg-white/[0.04] text-steel-200 hover:text-steel-50">
-        <LogIn className="size-5" aria-hidden />
-      </Link>
-    ) : (
-      <div className="rounded-xl border border-glass bg-white/[0.03] p-3">
-        <p className="text-sm font-medium text-steel-100">Save your progress</p>
-        <p className="mt-0.5 text-xs text-steel-400">Sign in to keep streaks, favorites and duets.</p>
-        <Link to={to} className="btn-primary mt-3 h-9 w-full text-sm">
-          <LogIn className="size-4" aria-hidden /> Sign in
-        </Link>
+    const next = `${location.pathname}${location.search}`;
+    return (
+      <div ref={ref} className="relative">
+        <button
+          type="button"
+          onClick={() => setOpen((o) => !o)}
+          aria-haspopup="menu"
+          aria-expanded={open}
+          aria-label="Guest: sign in options"
+          className={cn(
+            "flex w-full items-center gap-3 rounded-xl text-left transition-colors duration-fast hover:bg-white/[0.04]",
+            collapsed ? "justify-center p-1" : "p-2",
+            open && "bg-white/[0.06]",
+          )}
+        >
+          <span className="grid size-10 shrink-0 place-items-center rounded-full bg-gradient-to-br from-steel-600 to-steel-800 text-steel-200">
+            <User className="size-5" aria-hidden />
+          </span>
+          {!collapsed && (
+            <>
+              <span className="min-w-0 flex-1">
+                <span className="block truncate text-[15px] font-semibold text-steel-50">Guest</span>
+                <span className="mt-0.5 block text-xs text-steel-400">Public preview</span>
+              </span>
+              <MoreHorizontal className="size-4 shrink-0 text-steel-400" aria-hidden />
+            </>
+          )}
+        </button>
+        <AnimatePresence>
+          {open && (
+            <motion.div
+              role="menu"
+              initial={{ opacity: 0, y: 6, scale: 0.97 }}
+              animate={{ opacity: 1, y: 0, scale: 1, transition: { duration: 0.18, ease: [0.16, 1, 0.3, 1] } }}
+              exit={{ opacity: 0, y: 4, transition: { duration: 0.12 } }}
+              className={cn(
+                "absolute bottom-full z-dropdown mb-2 w-60 origin-bottom-left rounded-xl border border-white/[0.08] bg-iron/95 p-1.5 shadow-raised backdrop-blur-xl",
+                collapsed ? "left-0" : "inset-x-0 w-auto",
+              )}
+            >
+              <p className="px-2.5 pb-2 pt-1.5 text-xs text-steel-400">Sign in to keep streaks, favorites and duets.</p>
+              <Link to={signInPath(next)} role="menuitem" className={guestItem}>
+                <LogIn className="size-4" aria-hidden /> Sign in
+              </Link>
+              <Link to={`/sign-up?next=${encodeURIComponent(next)}`} role="menuitem" className={guestItem}>
+                <User className="size-4" aria-hidden /> Join free
+              </Link>
+            </motion.div>
+          )}
+        </AnimatePresence>
       </div>
     );
   }
