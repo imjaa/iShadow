@@ -180,13 +180,19 @@ export function FinalCta() {
 export function FabricBackdrop({ children }: { children: React.ReactNode }) {
   return (
     <div className="relative isolate flex flex-1 flex-col">
+      {/* Two nested masks multiply: the outer fades the fabric to nothing well before the
+          top and bottom edges (no visible seam against the neighbouring sections), the
+          inner softens the left and right sides. */}
       <div
         aria-hidden
-        className="pointer-events-none absolute inset-0 -z-10 overflow-hidden [mask-image:radial-gradient(ellipse_90%_75%_at_50%_50%,black_45%,transparent_100%)]"
+        className="pointer-events-none absolute inset-0 -z-10 overflow-hidden [mask-image:linear-gradient(to_bottom,transparent_0%,black_28%,black_72%,transparent_100%)]"
       >
-        <div className="fabric-folds absolute inset-0" />
-        <div className="fabric-weave absolute inset-0" />
-        <div className="absolute inset-x-0 top-0 h-2/3 bg-[radial-gradient(ellipse_at_top,theme(colors.ember.500/9%)_0%,transparent_65%)]" />
+        <div className="absolute inset-0 [mask-image:radial-gradient(ellipse_75%_100%_at_50%_50%,black_40%,transparent_100%)]">
+          <div className="fabric-folds absolute inset-0" />
+          <div className="fabric-weave absolute inset-0" />
+          {/* Warm stage wash, centred a little above the cards rather than at the edge. */}
+          <div className="absolute inset-x-0 top-[12%] h-2/3 bg-[radial-gradient(ellipse_at_top,theme(colors.ember.500/9%)_0%,transparent_65%)]" />
+        </div>
       </div>
       {children}
     </div>
