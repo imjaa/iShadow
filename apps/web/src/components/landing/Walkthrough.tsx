@@ -2,6 +2,7 @@ import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { Columns2, Mic, Repeat } from "lucide-react";
 import { type KeyboardEvent, useEffect, useRef, useState } from "react";
 import { cn } from "@/lib/utils";
+import { Artwork } from "./Artwork";
 
 /** Sample line for the illustrations (original copy, not from any scene). */
 const WORDS = ["Every", "word", "lights", "up", "as", "you", "speak."];
@@ -218,6 +219,13 @@ export function Walkthrough() {
         aria-labelledby={`step-tab-${active}`}
         className="glass-card relative min-h-[22rem] overflow-hidden sm:min-h-[26rem]"
       >
+        {/* Castle backdrop, darkened toward the text (left/bottom) so copy stays readable. */}
+        <div aria-hidden className="pointer-events-none absolute inset-0">
+          <Artwork name="ishadow-castle-background" className="absolute inset-0 size-full" position="60% 30%" sizes="(min-width: 1024px) 760px, 100vw" />
+          {/* Phones: even veil (the card is too narrow for a side fade). Wider: fade toward the text on the left. */}
+          <div className="absolute inset-0 bg-void/55 lg:bg-transparent lg:bg-gradient-to-r lg:from-void/95 lg:via-void/75 lg:to-void/35" />
+          <div className="absolute inset-0 bg-gradient-to-t from-void/80 via-transparent to-void/40" />
+        </div>
         <div aria-hidden className="pointer-events-none absolute -right-24 -top-24 size-72 rounded-full bg-ember-500/10 blur-[90px]" />
         <AnimatePresence mode="wait">
           <motion.div
