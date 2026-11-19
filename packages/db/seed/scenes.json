@@ -70,5 +70,23 @@
       "street-slang",
       "american-accent"
     ]
+  },
+  {
+    "id": "scn_bane_001",
+    "slug": "the-fire-rises",
+    "title": "The Fire Rises",
+    "character": "Bane",
+    "show": "The Dark Knight Rises",
+    "difficulty": "advanced",
+    "durationSec": 97,
+    "video": "https://www.youtube.com/watch?v=5VCRsZdYtJQ",
+    "poster": "https://i.ytimg.com/vi/5VCRsZdYtJQ/maxresdefault.jpg",
+    "subtitles": "subtitles.vtt",
+    "tags": [
+      "dialogue",
+      "confrontation",
+      "british-accent",
+      "famous-quotes"
+    ]
   }
 ]
