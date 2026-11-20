@@ -29,18 +29,9 @@ export function PageToolbar({
   shortcuts?: Shortcut[];
 }) {
   return (
-    // Floating bar: inset by the page padding (so it spans exactly the content
-    // width) with space above it, rounded, sticky while the page scrolls.
+    // In-page toolbar: back button, breadcrumb, keyboard shortcuts and page actions.
     <header className="sticky top-0 z-header shrink-0 px-4 pt-4 sm:px-6">
-      {/* Frosted glass: translucent fill, strong blur with a little saturation boost,
-          a light top-edge highlight and a soft drop shadow. */}
-      <div className="relative flex h-14 items-center gap-2 overflow-hidden rounded-xl border border-white/[0.14] border-t-white/[0.32] bg-white/[0.04] bg-gradient-to-b from-white/[0.10] via-white/[0.025] to-transparent px-3 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.28),inset_0_0_24px_0_rgba(255,255,255,0.02),0_12px_36px_-8px_rgba(0,0,0,0.6)] backdrop-blur-2xl backdrop-saturate-180 sm:gap-4 sm:px-4">
-        {/* Specular gleam across the top edge */}
-        <div
-          className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/50 to-transparent"
-          aria-hidden
-        />
-
+      <div className="flex h-14 items-center gap-2 sm:gap-4">
         {back && (
           <Link
             to={back.to}
