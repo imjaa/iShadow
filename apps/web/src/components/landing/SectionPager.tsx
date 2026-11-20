@@ -48,7 +48,7 @@ export function useSmoothAnchors(containerRef: RefObject<HTMLElement | null>) {
 }
 
 /**
- * A full-screen section whose content is tied to scroll position: it eases up and
+ * A content-height page section whose content is tied to scroll position: it eases up and
  * brightens as it enters, and dims slightly as it leaves. Kept gentle so every
  * section stays readable while you scroll through it.
  * `enter={false}` for the first section (already in view), `exit={false}` for the last.
@@ -77,7 +77,7 @@ export function ScrollSection({
   const scale = useTransform(p, [0, 0.25, 0.75, 1], [enter ? 0.985 : 1, 1, 1, exit ? 0.985 : 1]);
 
   return (
-    <div ref={ref} data-section className={cn("relative flex min-h-dvh flex-col", className)}>
+    <div ref={ref} data-section className={cn("relative flex flex-col", className)}>
       <motion.div
         className="flex flex-1 flex-col will-change-transform"
         style={reduce ? undefined : { opacity, y, scale, transformOrigin: "50% 50%" }}

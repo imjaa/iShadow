@@ -44,7 +44,7 @@ export function Hero() {
         <div className="absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-void/80 to-transparent" />
       </div>
 
-      <div className="relative mx-auto grid w-full max-w-page grid-cols-1 items-center gap-14 px-5 pb-14 sm:px-8 lg:grid-cols-[1.05fr_1fr] lg:gap-8 lg:pb-16">
+      <div className="relative mx-auto grid w-full max-w-page grid-cols-1 items-center gap-14 px-5 pb-16 sm:px-8 lg:grid-cols-[1.05fr_1fr] lg:gap-8 lg:pb-20">
         <div className="min-w-0">
           <p className="eyebrow anim-fade-up">Speak English like the screen</p>
           <h1 className="display anim-fade-up mt-3 text-[clamp(2.75rem,10.5vw,4.5rem)] lg:text-[clamp(4.25rem,6.6vw,5.5rem)]" style={delay(0.08)}>
@@ -108,7 +108,7 @@ function SectionHeading({ id, eyebrow, lead, title }: { id: string; eyebrow: str
 
 export function HowItWorks() {
   return (
-    <section id="how-it-works" className="mx-auto max-w-page scroll-mt-8 px-5 py-10 sm:px-8 sm:py-14" aria-labelledby="how-title">
+    <section id="how-it-works" className="mx-auto max-w-page scroll-mt-8 px-5 py-16 sm:px-8 sm:py-20" aria-labelledby="how-title">
       <SectionHeading
         id="how-title"
         eyebrow="The secret of polyglots & actors: speech shadowing"
@@ -129,7 +129,7 @@ const FEATURES = [
 
 export function Features() {
   return (
-    <section className="mx-auto max-w-page px-5 py-8 sm:px-8 sm:py-12" aria-labelledby="features-title">
+    <section className="mx-auto max-w-page px-5 pb-8 pt-16 sm:px-8 sm:pb-10 sm:pt-20" aria-labelledby="features-title">
       <SectionHeading
         id="features-title"
         eyebrow="Built for real spoken English"
@@ -160,7 +160,7 @@ const CATALOG_SHOWS = ["Vikings", "Game of Thrones", "Snowfall"];
 export function FinalCta() {
   const startPath = useStartPath(); // signed in → scenes, otherwise sign in first
   return (
-    <section className="relative isolate w-full overflow-hidden pb-28 pt-14 sm:pb-32 sm:pt-20" aria-labelledby="cta-title">
+    <section className="relative isolate w-full overflow-hidden pb-20 pt-12 sm:pb-24 sm:pt-16" aria-labelledby="cta-title">
       {/* Stage horizon: a glowing curved floor line casting warm light upward. Full-bleed,
           fading out at the bottom so it melts into the footer instead of stopping in a line. */}
       <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 [mask-image:linear-gradient(to_bottom,black_72%,transparent_100%)]">
@@ -204,7 +204,7 @@ export function FabricBackdrop({ children }: { children: React.ReactNode }) {
           inner softens the left and right sides. */}
       <div
         aria-hidden
-        className="pointer-events-none absolute inset-0 -z-10 overflow-hidden [mask-image:linear-gradient(to_bottom,transparent_0%,black_28%,black_72%,transparent_100%)]"
+        className="pointer-events-none absolute inset-0 -z-10 overflow-hidden [mask-image:linear-gradient(to_bottom,transparent_0%,black_18%,black_82%,transparent_100%)]"
       >
         <div className="absolute inset-0 [mask-image:radial-gradient(ellipse_75%_100%_at_50%_50%,black_40%,transparent_100%)]">
           <div className="fabric-folds absolute inset-0" />

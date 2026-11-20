@@ -4,7 +4,9 @@ import { ScrollSection, useSmoothAnchors } from "@/components/landing/SectionPag
 import { PageMeta } from "@/components/PageMeta";
 
 /**
- * Three full-screen sections: 1. Hero  2. How it works  3. Features + final CTA + footer.
+ * Three sections: 1. Hero  2. How it works  3. Features + final CTA + footer.
+ * Every section takes its content height with one shared vertical rhythm,
+ * so there are no empty screen-height gaps between them.
  * Scrolling is free and native (no paging or snapping). Each section's content eases
  * in gently with scroll position; the nav's in-page link glides to its section.
  */
@@ -28,17 +30,13 @@ export function LandingPage() {
         </ScrollSection>
         <ScrollSection containerRef={scroller}>
           <FabricBackdrop>
-            <div className="flex flex-1 flex-col justify-center">
-              <HowItWorks />
-            </div>
+            <HowItWorks />
           </FabricBackdrop>
         </ScrollSection>
         <ScrollSection containerRef={scroller} exit={false}>
           <Soundstage>
-            <div className="flex flex-1 flex-col justify-center">
-              <Features />
-              <FinalCta />
-            </div>
+            <Features />
+            <FinalCta />
             <SiteFooter />
           </Soundstage>
         </ScrollSection>
