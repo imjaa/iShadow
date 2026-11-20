@@ -78,7 +78,7 @@ export function ShortcutsPopover({ shortcuts }: { shortcuts: Shortcut[] }) {
             initial={{ opacity: 0, y: -6, scale: 0.96 }}
             animate={{ opacity: 1, y: 0, scale: 1, transition: { duration: 0.22, ease: [0.16, 1, 0.3, 1] } }}
             exit={{ opacity: 0, y: -4, scale: 0.97, transition: { duration: 0.14 } }}
-            className="absolute right-0 top-12 z-dropdown w-72 origin-top-right rounded-lg border border-white/[0.08] bg-iron/95 p-2 shadow-raised backdrop-blur-xl"
+            className="absolute right-0 top-12 z-dropdown w-72 origin-top-right rounded-xl border border-white/[0.12] border-t-white/[0.22] bg-night/85 p-2 shadow-raised backdrop-blur-xl"
           >
             <p className="px-2 pb-2 pt-1 font-display text-lg tracking-display text-steel-50">Shortcuts</p>
             <ul className="space-y-0.5">

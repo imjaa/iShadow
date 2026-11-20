@@ -103,7 +103,23 @@ function SceneView({ scene }: { scene: Scene }) {
   );
 
   return (
-    <div className="flex min-h-dvh flex-col lg:h-dvh">
+    <div className="relative isolate flex min-h-dvh flex-col lg:h-dvh">
+      {/* Ambient lighting halo + scene bloom behind the glass navbar */}
+      <div
+        className="pointer-events-none absolute inset-x-0 -top-20 -z-10 h-80 overflow-hidden select-none"
+        aria-hidden="true"
+      >
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(255,255,255,0.08)_0%,rgba(255,138,31,0.05)_45%,transparent_75%)]" />
+        {scene.posterUrl && (
+          <img
+            src={scene.posterUrl}
+            alt=""
+            className="size-full object-cover object-top opacity-20 blur-3xl scale-125"
+          />
+        )}
+        <div className="absolute inset-0 bg-gradient-to-b from-transparent via-void/50 to-void" />
+      </div>
+
       <PageToolbar
         back={{ to: SCENES_PATH, label: "Back to scenes" }}
         crumbs={[{ label: "Scenes", to: SCENES_PATH }, { label: scene.title }]}
