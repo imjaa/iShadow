@@ -182,5 +182,24 @@
       "american-accent",
       "famous-quotes"
     ]
+  },
+  {
+    "id": "scn_franklin_002",
+    "slug": "franklin-snaps",
+    "title": "Franklin Snaps (\"Queen Louie\")",
+    "character": "Franklin Saint, Louie & Jerome",
+    "show": "Snowfall",
+    "difficulty": "advanced",
+    "durationSec": 201,
+    "video": "https://www.youtube.com/watch?v=aM2Kd7DNAmo",
+    "poster": "https://i.ytimg.com/vi/aM2Kd7DNAmo/maxresdefault.jpg",
+    "subtitles": "subtitles.vtt",
+    "tags": [
+      "dialogue",
+      "confrontation",
+      "trio",
+      "american-accent",
+      "dramatic-pauses"
+    ]
   }
 ]
