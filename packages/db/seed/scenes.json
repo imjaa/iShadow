@@ -144,5 +144,24 @@
       "famous-quotes",
       "duet"
     ]
+  },
+  {
+    "id": "scn_mccall_001",
+    "slug": "two-kinds-of-pain",
+    "title": "Two Kinds of Pain",
+    "character": "Robert McCall",
+    "show": "The Equalizer 2",
+    "difficulty": "intermediate",
+    "durationSec": 222,
+    "video": "https://www.youtube.com/watch?v=d3fsrLS9iyY",
+    "poster": "https://i.ytimg.com/vi/d3fsrLS9iyY/maxresdefault.jpg",
+    "subtitles": "subtitles.vtt",
+    "tags": [
+      "monologue",
+      "confrontation",
+      "american-accent",
+      "dramatic-pauses",
+      "famous-quotes"
+    ]
   }
 ]
