@@ -21,6 +21,8 @@ import { PageMeta } from "@/components/PageMeta";
 import { SCENES_PATH } from "@/lib/routes";
 import { type DockRect, VideoPlayer } from "@/components/player/VideoPlayer";
 import { RecordStudio } from "@/components/record/RecordStudio";
+import { RecordingComingSoonDialog } from "@/components/coming-soon/RecordingComingSoon";
+import { FEATURES } from "@/lib/features";
 import { SubtitlePanel } from "@/components/subtitles/SubtitlePanel";
 import { DifficultyBadge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -62,6 +64,8 @@ function SceneView({ scene }: { scene: Scene }) {
   const loop = useLoopLine(player, cues);
   const practice = usePractice(scene.id, player, cues, loop.status);
   const [studio, setStudio] = useState<{ cueIndex: number } | null>(null);
+  /** "Coming soon" modal shown instead of the studio while recording is switched off. */
+  const [soon, setSoon] = useState(false);
   /** Set while the duet studio pins the player over its "Live scene" slot (YouTube tab capture). */
   const [dock, setDock] = useState<DockRect | null>(null);
 
@@ -86,10 +90,16 @@ function SceneView({ scene }: { scene: Scene }) {
   }, [cues, player]);
 
   const openStudio = useCallback(() => {
-    loop.disable();
     player.pause();
+    if (!FEATURES.recording) {
+      setSoon(true); // leave the line loop as it was
+      return;
+    }
+    loop.disable();
     setStudio({ cueIndex: Math.max(0, findCurrentCueIndex(cues, player.clock.getTime())) });
   }, [loop, player, cues]);
+
+  const closeSoon = useCallback(() => setSoon(false), []);
 
   useKeyboardShortcuts(
     {
@@ -99,7 +109,7 @@ function SceneView({ scene }: { scene: Scene }) {
       KeyL: loop.toggle,
       KeyR: openStudio,
     },
-    !studio,
+    !studio && !soon,
   );
 
   return (
@@ -175,6 +185,8 @@ function SceneView({ scene }: { scene: Scene }) {
           />
         </aside>
       </main>
+
+      <RecordingComingSoonDialog open={soon} onClose={closeSoon} />
 
       <AnimatePresence>
         {studio && (

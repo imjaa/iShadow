@@ -9,8 +9,37 @@ import { Button, buttonVariants } from "@/components/ui/button";
 import { useAsync } from "@/hooks/useAsync";
 import { api, errorMessage } from "@/lib/api";
 import { cn } from "@/lib/utils";
+import { FEATURES } from "@/lib/features";
+import { RecordingComingSoon } from "@/components/coming-soon/RecordingComingSoon";
 
 export function MyRecordingsPage() {
+  return FEATURES.recording ? <RecordingsLibrary /> : <RecordingsComingSoon />;
+}
+
+/** Shown while duet recording is switched off (see lib/features.ts). */
+function RecordingsComingSoon() {
+  return (
+    <div className="min-h-dvh">
+      <PageMeta title="My recordings · iShadow" />
+      <main className="mx-auto max-w-6xl px-4 pb-20 pt-8 sm:px-6 sm:pt-10">
+        <p className="eyebrow">Your duets</p>
+        <h1 className="mt-1 font-display text-4xl leading-none tracking-display text-steel-50 sm:text-5xl">
+          My <span className="text-ember-500">recordings</span>
+        </h1>
+        <p className="mt-2 max-w-lg text-steel-300">Your saved duets will live here, ready to download and share.</p>
+        <div className="mt-8 sm:mt-10">
+          <RecordingComingSoon>
+            <Link to="/scenes" className={cn(buttonVariants({ size: "lg" }))}>
+              Practice a scene
+            </Link>
+          </RecordingComingSoon>
+        </div>
+      </main>
+    </div>
+  );
+}
+
+function RecordingsLibrary() {
   const list = useAsync((signal) => api.recordings(signal), []);
   const processing = list.status === "success" && list.data.some((r) => r.status === "processing" || r.status === "uploading");
 
