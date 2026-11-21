@@ -163,5 +163,24 @@
       "dramatic-pauses",
       "famous-quotes"
     ]
+  },
+  {
+    "id": "scn_troy_001",
+    "slug": "i-aint-got-to-like-you",
+    "title": "I Ain't Got to Like You",
+    "character": "Troy Maxson & Cory",
+    "show": "Fences",
+    "difficulty": "advanced",
+    "durationSec": 140,
+    "video": "https://www.youtube.com/watch?v=tVxYCeRXzGo",
+    "poster": "https://i.ytimg.com/vi/tVxYCeRXzGo/maxresdefault.jpg",
+    "subtitles": "subtitles.vtt",
+    "tags": [
+      "dialogue",
+      "confrontation",
+      "monologue",
+      "american-accent",
+      "famous-quotes"
+    ]
   }
 ]
