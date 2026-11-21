@@ -201,5 +201,24 @@
       "american-accent",
       "dramatic-pauses"
     ]
+  },
+  {
+    "id": "scn_franklin_003",
+    "slug": "franklin-vs-franklin",
+    "title": "Franklin vs Franklin (\"Bodies, Bodies, Bodies\")",
+    "character": "Franklin Saint & Alter Ego",
+    "show": "Snowfall",
+    "difficulty": "advanced",
+    "durationSec": 180,
+    "video": "https://www.youtube.com/watch?v=NYiSURoYnMI",
+    "poster": "https://i.ytimg.com/vi/NYiSURoYnMI/maxresdefault.jpg",
+    "subtitles": "subtitles.vtt",
+    "tags": [
+      "dialogue",
+      "confrontation",
+      "psychological",
+      "american-accent",
+      "dramatic-pauses"
+    ]
   }
 ]
