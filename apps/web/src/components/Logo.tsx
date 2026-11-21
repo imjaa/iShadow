@@ -29,7 +29,7 @@ export function LogoMark({ className }: { className?: string }) {
 }
 
 /**
- * Logo link to the landing page: the mark plus the wordmark.
+ * Logo link (landing page by default; the app sidebar points it at /scenes): the mark plus the wordmark.
  * - default: "iSHADOW" in the display face (Bebas Neue is caps-only)
  * - `wordmark="mixed"`: "iShadow" in Inter, for UI chrome like the sidebar
  * - `markOnly`: the mark alone (collapsed sidebar)
@@ -39,14 +39,17 @@ export function Logo({
   className,
   markOnly = false,
   wordmark = "display",
+  to = "/",
 }: {
   className?: string;
   markOnly?: boolean;
   wordmark?: "display" | "mixed";
+  /** Where the logo leads. */
+  to?: string;
 }) {
   return (
     <Link
-      to="/"
+      to={to}
       aria-label="iShadow home"
       className={cn("inline-flex items-center gap-2 font-display text-2xl leading-none tracking-display text-steel-50", className)}
     >

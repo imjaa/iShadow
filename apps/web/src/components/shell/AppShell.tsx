@@ -105,9 +105,9 @@ function Sidebar({ collapsed, onToggle }: { collapsed: boolean; onToggle: () => 
       {/* Brand + collapse */}
       <div className={cn("mb-6 flex items-center", collapsed ? "flex-col gap-3" : "justify-between px-2")}>
         {collapsed ? (
-          <Logo markOnly className="grid size-10 place-items-center text-[26px]" />
+          <Logo to="/scenes" markOnly className="grid size-10 place-items-center text-[26px]" />
         ) : (
-          <Logo wordmark="mixed" className="text-[22px]" />
+          <Logo to="/scenes" wordmark="mixed" className="text-[22px]" />
         )}
         <button
           type="button"
