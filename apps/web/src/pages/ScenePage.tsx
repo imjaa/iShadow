@@ -1,5 +1,5 @@
 import { AnimatePresence } from "framer-motion";
-import { CheckCircle2, ChevronDown, ChevronUp, CircleDot, Heart } from "lucide-react";
+import { CheckCircle2, ChevronDown, ChevronUp, Heart } from "lucide-react";
 import { useCallback, useEffect, useState } from "react";
 import { useClock, type PlaybackClock } from "@/lib/playback-clock";
 import { Link, useLocation, useParams } from "react-router";
@@ -23,6 +23,7 @@ import { type DockRect, VideoPlayer } from "@/components/player/VideoPlayer";
 import { RecordStudio } from "@/components/record/RecordStudio";
 import { RecordingComingSoonDialog } from "@/components/coming-soon/RecordingComingSoon";
 import { FEATURES } from "@/lib/features";
+import { MovieCameraIcon } from "@/components/icons/MovieCameraIcon";
 import { useSceneEnd } from "@/hooks/useSceneEnd";
 import { SubtitlePanel } from "@/components/subtitles/SubtitlePanel";
 import { DifficultyBadge } from "@/components/ui/badge";
@@ -124,7 +125,7 @@ function SceneView({ scene }: { scene: Scene }) {
         shortcuts={SCENE_SHORTCUTS}
         actions={
           <Button onClick={openStudio} title="Record a duet (R)" className="px-4">
-            <CircleDot aria-hidden /> Record
+            <MovieCameraIcon /> Record
           </Button>
         }
       />
