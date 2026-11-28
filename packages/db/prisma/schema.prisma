@@ -46,6 +46,7 @@ model User {
   recordings       Recording[]
   favorites        Favorite[]
   dailyStreaks     DailyStreak[]
+  sceneSuggestions SceneSuggestion[]
 
   @@unique([email])
   @@map("user")
@@ -271,4 +272,19 @@ model DailyStreak {
   @@unique([userId, date])
   @@index([userId, createdAt])
   @@map("daily_streak")
+}
+
+/// A movie/TV scene a viewer asked us to add ("Got a scene in mind?" card).
+model SceneSuggestion {
+  id        String   @id @default(cuid())
+  text      String
+  /// Null when sent while signed out; kept if the account is deleted.
+  userId    String?
+  createdAt DateTime @default(now())
+
+  user User? @relation(fields: [userId], references: [id], onDelete: SetNull)
+
+  @@index([createdAt])
+  @@index([userId])
+  @@map("scene_suggestion")
 }

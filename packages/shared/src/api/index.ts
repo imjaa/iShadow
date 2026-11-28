@@ -193,6 +193,14 @@ export interface StatsDto {
   activeDays?: { date: string; minutes: number }[];
 }
 
+// ───────────────────────────── suggestions ─────────────────────────────
+
+/** "Got a scene in mind?": a free-text movie/TV scene request. */
+export const CreateSuggestionSchema = z
+  .object({ text: z.string().trim().min(3, "Tell us a bit more").max(200, "Keep it under 200 characters") })
+  .strict();
+export type CreateSuggestionInput = z.infer<typeof CreateSuggestionSchema>;
+
 // ───────────────────────────── favorites ─────────────────────────────
 
 export interface FavoriteDto {

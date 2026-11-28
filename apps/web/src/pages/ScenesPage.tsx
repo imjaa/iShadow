@@ -8,6 +8,7 @@ import { PageMeta } from "@/components/PageMeta";
 import { SceneCard, SceneCardSkeleton } from "@/components/SceneCard";
 import { SceneFacets, SceneSearch } from "@/components/catalog/SceneFilters";
 import { FeaturedScene, FeaturedSceneSkeleton } from "@/components/catalog/FeaturedScene";
+import { SuggestSceneCard } from "@/components/catalog/SuggestSceneCard";
 import { useAuth } from "@/hooks/useAuth";
 import { useLastScene } from "@/hooks/useLastScene";
 import { Button } from "@/components/ui/button";
@@ -81,6 +82,9 @@ export function ScenesPage() {
         {/* Featured / continue banner (hidden while filtering, to focus on results) */}
         {scenes.status === "loading" && <FeaturedSceneSkeleton />}
         {featured && showFeatured && <FeaturedScene scene={featured} resume={!!lastScene} />}
+
+        {/* "Got a scene in mind?" (closable; the sidebar then offers "Suggest a scene") */}
+        <SuggestSceneCard />
 
         {/* Filters + results */}
         <section aria-labelledby="all-scenes" className="space-y-5">

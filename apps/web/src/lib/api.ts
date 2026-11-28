@@ -99,6 +99,9 @@ export const api = {
   addFavorite: (sceneId: string) => request<FavoriteDto>(`/favorites/${enc(sceneId)}`, { method: "PUT" }),
   removeFavorite: (sceneId: string) => request<void>(`/favorites/${enc(sceneId)}`, { method: "DELETE" }),
 
+  // suggestions
+  suggestScene: (text: string) => request<{ id: string }>("/suggestions", { method: "POST", json: { text } }),
+
   // recordings
   capabilities: () => request<Capabilities>("/recordings/capabilities"),
   createRecording: (input: CreateRecordingInput) => request<CreateRecordingResponse>("/recordings", { method: "POST", json: input }),

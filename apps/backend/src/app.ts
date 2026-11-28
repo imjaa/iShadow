@@ -6,6 +6,7 @@ import multer from "multer";
 import type { AppContext } from "./context";
 import { HttpError } from "./lib/http-error";
 import { favoritesRouter } from "./modules/favorites/favorites.routes";
+import { suggestionsRouter } from "./modules/suggestions/suggestions.routes";
 import { progressRouter } from "./modules/progress/progress.routes";
 import { convertRouter } from "./modules/recordings/convert.routes";
 import { recordingsRouter } from "./modules/recordings/recordings.routes";
@@ -52,6 +53,7 @@ export function createApp(ctx: AppContext) {
   app.use("/api", progressRouter(ctx.progress, guards)); // /progress/*, /me/stats
   app.use("/api/me", usersRouter({ prisma: ctx.prisma, storage: ctx.storage, guards, production: config.production }));
   app.use("/api/favorites", favoritesRouter({ prisma: ctx.prisma, scenes: ctx.scenes, guards }));
+  app.use("/api/suggestions", suggestionsRouter({ prisma: ctx.prisma, guards }));
   // Guest-friendly local conversion (download without an account) comes before /:id routes.
   app.use("/api/recordings", convertRouter({ ffmpegPath: config.FFMPEG_PATH, maxUploadMb: config.MAX_UPLOAD_MB }));
   app.use("/api/recordings", recordingsRouter(ctx.recordings, guards));

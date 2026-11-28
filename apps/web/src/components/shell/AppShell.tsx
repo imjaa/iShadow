@@ -1,5 +1,5 @@
 import { AnimatePresence, motion } from "framer-motion";
-import { BarChart3, ChevronLeft, Clapperboard, Flame, LogIn, LogOut, MoreHorizontal, Play, Settings, Shield, User, Video, type LucideIcon } from "lucide-react";
+import { BarChart3, ChevronLeft, Clapperboard, Flame, Lightbulb, LogIn, LogOut, MoreHorizontal, Play, Settings, Shield, User, Video, type LucideIcon } from "lucide-react";
 import { type ReactNode, useEffect, useRef, useState } from "react";
 import { Link, useLocation, useMatch, useNavigate, useOutlet } from "react-router";
 import { motion as tokens } from "@ishadow/ui-tokens";
@@ -8,6 +8,8 @@ import { Logo } from "@/components/Logo";
 import { useAsync } from "@/hooks/useAsync";
 import { useAuth } from "@/hooks/useAuth";
 import { useLastScene } from "@/hooks/useLastScene";
+import { useSuggestCard } from "@/hooks/useSuggestCard";
+import { FOCUS_SUGGEST } from "@/components/catalog/SuggestSceneCard";
 import { api } from "@/lib/api";
 import { authClient, signInPath } from "@/lib/auth";
 import { SCENES_PATH } from "@/lib/routes";
@@ -169,7 +171,8 @@ function Sidebar({ collapsed, onToggle }: { collapsed: boolean; onToggle: () => 
         </p>
       )}
 
-      <div className="mt-auto pt-6">
+      <div className="mt-auto space-y-3 pt-6">
+        <SuggestButton collapsed={collapsed} />
         <ProfileCard collapsed={collapsed} />
       </div>
     </aside>
@@ -202,6 +205,25 @@ function GuestBanner() {
         </Link>
       </div>
     </div>
+  );
+}
+
+/** Shown once the "Got a scene in mind?" card is closed: brings it back on the Scenes page. */
+function SuggestButton({ collapsed }: { collapsed: boolean }) {
+  const { dismissed, restore } = useSuggestCard();
+  if (!dismissed) return null;
+  return (
+    <Link
+      to="/scenes"
+      state={{ [FOCUS_SUGGEST]: true }}
+      onClick={restore}
+      title={collapsed ? "Suggest a scene" : undefined}
+      aria-label={collapsed ? "Suggest a scene" : undefined}
+      className={cn("btn-primary h-11 text-sm", collapsed ? "mx-auto w-11 px-0" : "w-full px-4")}
+    >
+      <Lightbulb className="size-4 shrink-0" strokeWidth={2} aria-hidden />
+      {!collapsed && <span className="truncate">Suggest a scene</span>}
+    </Link>
   );
 }
 
