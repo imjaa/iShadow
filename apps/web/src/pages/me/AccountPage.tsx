@@ -13,7 +13,7 @@ import { Button } from "@/components/ui/button";
 import { FormAlert, SelectMenu, TextField } from "@/components/ui/form";
 import { useAsync } from "@/hooks/useAsync";
 import { ApiError, api, errorMessage } from "@/lib/api";
-import { authClient, authErrorMessage, refreshSession } from "@/lib/auth";
+import { authClient, authErrorMessage, refreshSession, signOutToLanding } from "@/lib/auth";
 import { uploadToStorage } from "@/lib/upload";
 import { LANGUAGES, LEVEL_LABELS } from "../auth/OnboardingPage";
 import { ResendButton } from "../auth/VerifyEmailPage";
@@ -280,8 +280,7 @@ function SessionsSection() {
   const signOutEverywhere = async () => {
     setBusy("all");
     await authClient.revokeSessions(); // includes this one
-    await authClient.signOut().catch(() => undefined);
-    navigate("/sign-in", { replace: true });
+    await signOutToLanding(navigate);
   };
 
   return (
@@ -333,8 +332,7 @@ function DangerSection() {
     setError(null);
     try {
       await api.deleteAccount();
-      await authClient.signOut().catch(() => undefined);
-      navigate("/", { replace: true });
+      await signOutToLanding(navigate);
     } catch (err) {
       setError(errorMessage(err));
       setBusy(false);

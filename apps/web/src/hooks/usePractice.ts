@@ -2,7 +2,7 @@ import { type CueLine, findCurrentCueIndex } from "@ishadow/shared";
 import type { SceneProgressDto } from "@ishadow/shared/api";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { api } from "@/lib/api";
-import { authClient } from "@/lib/auth";
+import { authClient, isSigningOut } from "@/lib/auth";
 import type { LoopStatus } from "./useLoopLine";
 import type { PlayerHandle } from "./usePlayer";
 
@@ -107,7 +107,10 @@ export function usePractice(sceneId: string, player: PlayerHandle, cues: CueLine
     acc.current = { startedAt: new Date(), seconds: 0, lines: new Set(), loops: 0, completed: false };
     try {
       const current = await authClient.getSession();
-      if (!current.data) await authClient.signIn.anonymous(); // guest mode
+      if (!current.data) {
+        if (isSigningOut()) throw new Error("signing out"); // don't start a guest session mid sign-out
+        await authClient.signIn.anonymous(); // guest mode
+      }
       const res = await api.recordPractice(payload);
       setProgress(completed ? await api.updateProgress(sceneId, { completed: true }) : res.progress);
     } catch {

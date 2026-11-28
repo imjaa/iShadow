@@ -14,6 +14,46 @@ export function safeNext(next: string | null | undefined, fallback = "/scenes"):
   return next;
 }
 
+/** Set while signing out, so background work doesn't start a new guest session meanwhile. */
+let signingOut = false;
+export const isSigningOut = () => signingOut;
+
+/** Per-account conveniences kept in this browser; cleared on sign-out (UI prefs like the sidebar stay). */
+const ACCOUNT_KEYS = ["ishadow:last-scene", "ishadow:suggest-dismissed"];
+
+/**
+ * Sign out fully: leave the app for the landing page, end the session on the server,
+ * drop the cached session and this browser's per-account data.
+ * `navigate` comes from react-router's useNavigate().
+ */
+export async function signOutToLanding(navigate: (to: string, opts?: { replace?: boolean }) => void) {
+  signingOut = true;
+  // Leave first: app pages unmount (practice saves to the account while it still exists),
+  // and nothing gated redirects to sign-in once the session is gone.
+  navigate("/", { replace: true });
+  try {
+    await authClient.signOut();
+  } catch {
+    /* already signed out or offline: still clear everything locally */
+  }
+  for (const key of ACCOUNT_KEYS) {
+    try {
+      localStorage.removeItem(key);
+      window.dispatchEvent(new Event(key)); // hooks listening for these keys refresh
+    } catch {
+      /* storage blocked */
+    }
+  }
+  try {
+    for (const key of Object.keys(sessionStorage)) if (key.startsWith("ishadow:")) sessionStorage.removeItem(key);
+  } catch {
+    /* storage blocked */
+  }
+  authClient.$store.notify("$sessionSignal"); // useSession() subscribers see "signed out" now
+  // Practice saves still in flight finish within a moment; after that guest mode may start again.
+  setTimeout(() => (signingOut = false), 3000);
+}
+
 /** "/sign-in?next=/scene/abc" */
 export function signInPath(next?: string) {
   return next ? `/sign-in?next=${encodeURIComponent(next)}` : "/sign-in";

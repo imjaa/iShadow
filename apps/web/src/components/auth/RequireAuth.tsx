@@ -2,7 +2,7 @@ import { Loader2 } from "lucide-react";
 import { type ReactNode, useRef } from "react";
 import { Navigate, useLocation, useParams } from "react-router";
 import { useAuth } from "@/hooks/useAuth";
-import { signInPath } from "@/lib/auth";
+import { isSigningOut, signInPath } from "@/lib/auth";
 import { DEMO_SLUG } from "@/lib/routes";
 
 export function FullPageSpinner() {
@@ -24,6 +24,9 @@ export function RequireAuth({ children, skipOnboarding = false }: { children: Re
   const here = `${location.pathname}${location.search}`;
 
   if (isPending) return <FullPageSpinner />;
+  // Signing out: this is the old page fading out on the way to the landing page ("/"), so
+  // don't bounce to sign-in. Any page opened afterwards still redirects as usual.
+  if (!isSignedIn && isSigningOut() && window.location.pathname === "/") return null;
   if (!isSignedIn) return <Navigate to={signInPath(here)} replace />;
   if (needsOnboarding && !skipOnboarding) return <Navigate to={`/onboarding?next=${encodeURIComponent(here)}`} replace />;
   return <>{children}</>;

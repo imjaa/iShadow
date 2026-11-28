@@ -28,7 +28,7 @@ import { useLastScene } from "@/hooks/useLastScene";
 import { useSuggestCard } from "@/hooks/useSuggestCard";
 import { FOCUS_SUGGEST } from "@/components/catalog/SuggestSceneCard";
 import { api } from "@/lib/api";
-import { authClient, signInPath } from "@/lib/auth";
+import { signInPath, signOutToLanding } from "@/lib/auth";
 import { SCENES_PATH } from "@/lib/routes";
 import { cn } from "@/lib/utils";
 
@@ -510,9 +510,9 @@ function ProfileCard({ collapsed }: { collapsed: boolean }) {
               type="button"
               role="menuitem"
               className={cn(item, "border-t border-white/[0.06] pt-2.5")}
-              onClick={async () => {
-                await authClient.signOut();
-                navigate(SCENES_PATH);
+              onClick={() => {
+                setOpen(false);
+                void signOutToLanding(navigate);
               }}
             >
               <LogOut className="size-4" aria-hidden /> Sign out
