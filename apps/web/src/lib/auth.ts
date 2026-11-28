@@ -22,20 +22,38 @@ export const isSigningOut = () => signingOut;
 const ACCOUNT_KEYS = ["ishadow:last-scene", "ishadow:suggest-dismissed"];
 
 /**
- * Sign out fully: leave the app for the landing page, end the session on the server,
- * drop the cached session and this browser's per-account data.
- * `navigate` comes from react-router's useNavigate().
+ * Sign out fully: end the session on the server, drop the cached session
+ * and this browser's per-account data, and perform a clean hard reset to the landing page.
+ * `navigate` is preserved as an optional fallback for non-browser environments.
  */
-export async function signOutToLanding(navigate: (to: string, opts?: { replace?: boolean }) => void) {
+export async function signOutToLanding(navigate?: (to: string, opts?: { replace?: boolean }) => void) {
   signingOut = true;
-  // Leave first: app pages unmount (practice saves to the account while it still exists),
-  // and nothing gated redirects to sign-in once the session is gone.
-  navigate("/", { replace: true });
+
   try {
-    await authClient.signOut();
+    await Promise.race([
+      authClient.signOut(),
+      new Promise((_, reject) => setTimeout(() => reject(new Error("Sign-out timeout")), 3000)),
+    ]);
   } catch {
-    /* already signed out or offline: still clear everything locally */
+    /* already signed out, timed out, or offline: still clear everything locally */
   }
+
+  // Clear in-memory session atom immediately so useSession() and useAuth() subscribers see signed out
+  try {
+    const sessionAtom = authClient.$store?.atoms?.session;
+    if (sessionAtom) {
+      sessionAtom.set({
+        data: null,
+        error: null,
+        isPending: false,
+        isRefetching: false,
+        refetch: sessionAtom.get?.()?.refetch ?? (() => Promise.resolve()),
+      });
+    }
+  } catch {
+    /* storage blocked */
+  }
+
   for (const key of ACCOUNT_KEYS) {
     try {
       localStorage.removeItem(key);
@@ -45,13 +63,25 @@ export async function signOutToLanding(navigate: (to: string, opts?: { replace?:
     }
   }
   try {
-    for (const key of Object.keys(sessionStorage)) if (key.startsWith("ishadow:")) sessionStorage.removeItem(key);
+    for (const key of Object.keys(sessionStorage)) {
+      if (key.startsWith("ishadow:")) sessionStorage.removeItem(key);
+    }
   } catch {
     /* storage blocked */
   }
-  authClient.$store.notify("$sessionSignal"); // useSession() subscribers see "signed out" now
-  // Practice saves still in flight finish within a moment; after that guest mode may start again.
-  setTimeout(() => (signingOut = false), 3000);
+
+  try {
+    authClient.$store?.notify?.("$sessionSignal");
+  } catch {
+    /* ignore */
+  }
+
+  // Hard reload to landing page: completely wipes all in-memory React state, module caches, and in-flight requests
+  if (typeof window !== "undefined") {
+    window.location.replace("/");
+  } else if (navigate) {
+    navigate("/", { replace: true });
+  }
 }
 
 /** "/sign-in?next=/scene/abc" */

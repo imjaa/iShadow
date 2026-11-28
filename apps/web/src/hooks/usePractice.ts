@@ -90,6 +90,7 @@ export function usePractice(sceneId: string, player: PlayerHandle, cues: CueLine
 
   const flushing = useRef(false);
   const flush = useCallback(async () => {
+    if (isSigningOut()) return;
     const a = acc.current;
     if (flushing.current || a.seconds < MIN_SECONDS) return;
     flushing.current = true;
@@ -106,19 +107,24 @@ export function usePractice(sceneId: string, player: PlayerHandle, cues: CueLine
     const completed = a.completed;
     acc.current = { startedAt: new Date(), seconds: 0, lines: new Set(), loops: 0, completed: false };
     try {
+      if (isSigningOut()) return;
       const current = await authClient.getSession();
+      if (isSigningOut()) return;
       if (!current.data) {
         if (isSigningOut()) throw new Error("signing out"); // don't start a guest session mid sign-out
         await authClient.signIn.anonymous(); // guest mode
       }
+      if (isSigningOut()) return;
       const res = await api.recordPractice(payload);
       setProgress(completed ? await api.updateProgress(sceneId, { completed: true }) : res.progress);
     } catch {
-      // Keep the practice for the next attempt.
-      acc.current.seconds += payload.durationSec;
-      payload.practicedLines.forEach((l) => acc.current.lines.add(l));
-      acc.current.loops += payload.loopsCount;
-      acc.current.completed ||= completed;
+      if (!isSigningOut()) {
+        // Keep the practice for the next attempt.
+        acc.current.seconds += payload.durationSec;
+        payload.practicedLines.forEach((l) => acc.current.lines.add(l));
+        acc.current.loops += payload.loopsCount;
+        acc.current.completed ||= completed;
+      }
     } finally {
       flushing.current = false;
     }
@@ -131,7 +137,7 @@ export function usePractice(sceneId: string, player: PlayerHandle, cues: CueLine
     return () => {
       clearInterval(t);
       document.removeEventListener("visibilitychange", onHide);
-      void flush(); // leaving the scene
+      if (!isSigningOut()) void flush(); // leaving the scene
     };
   }, [flush]);
 
