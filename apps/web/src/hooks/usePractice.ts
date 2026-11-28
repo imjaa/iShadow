@@ -54,16 +54,14 @@ export function usePractice(sceneId: string, player: PlayerHandle, cues: CueLine
         const i = findCurrentCueIndex(c, time);
         if (lastCue >= 0 && i === lastCue + 1) acc.current.lines.add(lastCue); // moved on naturally → line heard
         const last = c[c.length - 1];
-        // Played through the end of the final line (a small forward step, not a seek onto or
-        // past it) → the whole scene counts as completed once.
-        const endAt = last ? last.end - 0.05 : Infinity;
-        const crossed = lastTime >= 0 && lastTime < endAt && time >= endAt && time - lastTime <= MAX_TICK_STEP_SEC;
-        // Edge-triggered (only on the crossing), so no extra guard is needed: a line already
-        // counted earlier, e.g. by looping it, must not block the completion.
-        if (last && crossed) {
+        // Played through the end of the final line → the whole scene counts as completed once.
+        const endAt = last ? last.end - 0.2 : Infinity;
+        if (last && time >= endAt && !acc.current.completed) {
           acc.current.lines.add(c.length - 1);
           acc.current.completed = true;
           setCompletions((n) => n + 1);
+        } else if (time < endAt - 2) {
+          acc.current.completed = false;
         }
         lastCue = i;
       }
@@ -71,6 +69,11 @@ export function usePractice(sceneId: string, player: PlayerHandle, cues: CueLine
       lastTick = now;
     }, 500);
     return () => clearInterval(t);
+  }, []);
+
+  const triggerCompletion = useCallback(() => {
+    acc.current.completed = true;
+    setCompletions((n) => n + 1);
   }, []);
 
   // A completed loop repetition counts the line as practiced.
@@ -129,7 +132,7 @@ export function usePractice(sceneId: string, player: PlayerHandle, cues: CueLine
     };
   }, [flush]);
 
-  return { progress, practiced: new Set(progress?.completedLines ?? []), flush, completions };
+  return { progress, practiced: new Set(progress?.completedLines ?? []), flush, completions, triggerCompletion };
 }
 
 /** Favorite toggle. Guests are sent to sign up (favorites need an account). */

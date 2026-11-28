@@ -105,7 +105,7 @@ function SceneView({ scene }: { scene: Scene }) {
   const closeSoon = useCallback(() => setSoon(false), []);
 
   // Skip outros: stop 3 s after the last line and rewind (the duet studio drives playback itself).
-  useSceneEnd(player, cues, !studio);
+  useSceneEnd(player, cues, practice.triggerCompletion, !studio);
 
   useKeyboardShortcuts(
     {

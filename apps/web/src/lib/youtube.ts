@@ -116,7 +116,7 @@ export class YouTubeMedia implements MediaLike {
 
   get paused() {
     const s = this.p.getPlayerState();
-    return s !== YT_STATE.PLAYING && s !== YT_STATE.BUFFERING;
+    return s !== YT_STATE.PLAYING;
   }
 
   get duration() {

@@ -38,21 +38,17 @@ type Phase = "hidden" | "ask" | "rough" | "loved" | "thanks";
 export function PostSceneFeedback({ sceneId, completions, isPlaying }: { sceneId: string; completions: number; isPlaying: boolean }) {
   const reduce = useReducedMotion();
   const [phase, setPhase] = useState<Phase>("hidden");
+  const lastCompletionSeen = useRef(0);
+  const openedAt = useRef(0);
 
-  // Trigger: a new completion, then wait until playback stops (the scene end rewinds 3 s after
-  // the last line) so it slides in once the video has settled. At most once per visit to the
-  // scene: the flag lives in memory, so a reload or coming back to the scene asks again.
-  const shown = useRef(false);
-  const [pending, setPending] = useState(false);
+  // Trigger: a new completion!
   useEffect(() => {
-    if (completions > 0 && !shown.current) setPending(true);
+    if (completions > lastCompletionSeen.current) {
+      lastCompletionSeen.current = completions;
+      setPhase("ask");
+      openedAt.current = performance.now();
+    }
   }, [completions]);
-  useEffect(() => {
-    if (!pending || isPlaying || shown.current) return;
-    shown.current = true; // used up only when it actually appears
-    setPending(false);
-    setPhase("ask");
-  }, [pending, isPlaying]);
 
   // Auto-dismiss after 15 s without interaction (the timer restarts on every step change).
   useEffect(() => {
@@ -62,9 +58,18 @@ export function PostSceneFeedback({ sceneId, completions, isPlaying }: { sceneId
   }, [phase]);
 
   // Play / replay pressed while the widget is up: get out of the way.
+  // Wait at least 1.5s after opening so that rewind seek(0) or YouTube buffering blips don't immediately hide it.
   const wasPlaying = useRef(isPlaying);
   useEffect(() => {
-    if (isPlaying && !wasPlaying.current && phase !== "hidden" && phase !== "thanks") setPhase("hidden");
+    if (
+      isPlaying &&
+      !wasPlaying.current &&
+      phase !== "hidden" &&
+      phase !== "thanks" &&
+      performance.now() - openedAt.current > 1500
+    ) {
+      setPhase("hidden");
+    }
     wasPlaying.current = isPlaying;
   }, [isPlaying, phase]);
 

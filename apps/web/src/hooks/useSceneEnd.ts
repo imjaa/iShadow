@@ -1,5 +1,5 @@
 import type { CueLine } from "@ishadow/shared";
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import type { PlayerHandle } from "./usePlayer";
 
 /** Seconds of video kept after the last subtitle line finishes (then the outro is skipped). */
@@ -22,19 +22,37 @@ export function sceneEndTime(cues: readonly CueLine[], duration: number): number
  * Many videos carry an outro after the dialogue. While playing, once the clock passes
  * the scene end, pause and rewind to the start, like the video ending there.
  */
-export function useSceneEnd(player: PlayerHandle, cues: readonly CueLine[], enabled = true) {
+export function useSceneEnd(
+  player: PlayerHandle,
+  cues: readonly CueLine[],
+  onEnded?: () => void,
+  enabled = true,
+) {
   const end = sceneEndTime(cues, player.duration);
+  const active = enabled && cues.length > 0;
+  const onEndedRef = useRef(onEnded);
+  onEndedRef.current = onEnded;
 
-  const active = enabled && cues.length > 0 && end < player.duration; // nothing to trim otherwise
-
-  // Played through the last line + buffer: stop and rewind, like the video ending here.
+  // Played through the last line + buffer (or near video end): stop, rewind, and notify.
   useEffect(() => {
     if (!active) return;
+    let endedFired = false;
+
     return player.clock.subscribe(() => {
       const m = player.getMedia();
-      if (!m || m.paused || player.clock.getTime() < end) return;
-      m.pause();
-      player.seek(0);
+      if (!m || m.paused) return;
+      const t = player.clock.getTime();
+      const cutoff = player.duration > 0 ? Math.min(end, player.duration - 0.35) : end;
+      if (t >= cutoff - 0.05) {
+        m.pause();
+        player.seek(0);
+        if (!endedFired) {
+          endedFired = true;
+          onEndedRef.current?.();
+        }
+      } else if (t < cutoff - 1) {
+        endedFired = false;
+      }
     });
   }, [active, end, player]);
 
