@@ -23,6 +23,7 @@ import { type DockRect, VideoPlayer } from "@/components/player/VideoPlayer";
 import { RecordStudio } from "@/components/record/RecordStudio";
 import { RecordingComingSoonDialog } from "@/components/coming-soon/RecordingComingSoon";
 import { FEATURES } from "@/lib/features";
+import { useSceneEnd } from "@/hooks/useSceneEnd";
 import { SubtitlePanel } from "@/components/subtitles/SubtitlePanel";
 import { DifficultyBadge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -100,6 +101,9 @@ function SceneView({ scene }: { scene: Scene }) {
   }, [loop, player, cues]);
 
   const closeSoon = useCallback(() => setSoon(false), []);
+
+  // Skip outros: stop 3 s after the last line and rewind (the duet studio drives playback itself).
+  useSceneEnd(player, cues, !studio);
 
   useKeyboardShortcuts(
     {
