@@ -123,7 +123,7 @@ function SceneView({ scene }: { scene: Scene }) {
         crumbs={[{ label: "Scenes", to: SCENES_PATH }, { label: scene.title }]}
         shortcuts={SCENE_SHORTCUTS}
         actions={
-          <Button variant="record" onClick={openStudio} title="Record a duet (R)" className="px-4">
+          <Button onClick={openStudio} title="Record a duet (R)" className="px-4">
             <CircleDot aria-hidden /> Record
           </Button>
         }
