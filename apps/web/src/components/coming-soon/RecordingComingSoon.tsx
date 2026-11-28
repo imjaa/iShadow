@@ -1,7 +1,8 @@
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { CircleDot, X } from "lucide-react";
+import { X } from "lucide-react";
 import { type ReactNode, useEffect, useId, useRef } from "react";
 import { cn } from "@/lib/utils";
+import { LogoMark } from "@/components/Logo";
 
 // ───────────────────────────── platform glyphs ─────────────────────────────
 // Simplified marks, only to show where duets will be shareable.
@@ -95,11 +96,8 @@ function SoonCard({ titleId, children, compact, onClose }: { titleId: string; ch
           <X className="size-5" aria-hidden />
         </button>
       )}
-      <div aria-hidden className="pointer-events-none absolute -top-16 left-1/2 size-48 -translate-x-1/2 rounded-full bg-crimson/25 blur-3xl" />
       <div className="relative">
-        <span className="mx-auto grid size-14 place-items-center rounded-2xl bg-crimson/15 text-crimson ring-1 ring-crimson/30">
-          <CircleDot className="size-7" aria-hidden />
-        </span>
+        <LogoMark className="mx-auto block h-12" />
         <p className="mt-5 inline-flex items-center gap-2 rounded-full border border-ember-500/30 bg-ember-500/10 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-ember-400">
           <span className="size-1.5 rounded-full bg-ember-400 motion-safe:animate-pulse" aria-hidden />
           Coming soon
