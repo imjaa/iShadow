@@ -1,8 +1,9 @@
 import { Loader2 } from "lucide-react";
 import { type ReactNode, useRef } from "react";
-import { Navigate, useLocation } from "react-router";
+import { Navigate, useLocation, useParams } from "react-router";
 import { useAuth } from "@/hooks/useAuth";
 import { signInPath } from "@/lib/auth";
+import { DEMO_SLUG } from "@/lib/routes";
 
 export function FullPageSpinner() {
   return (
@@ -60,4 +61,11 @@ export function RedirectIfSignedIn({ to, children }: { to: string; children: Rea
   if (decided.current === null) return <FullPageSpinner />;
   if (decided.current === "redirect") return <Navigate to={needsOnboarding ? `/onboarding?next=${encodeURIComponent(to)}` : to} replace />;
   return <>{children}</>;
+}
+
+/** Scene route: the demo scene is open to everyone; any other scene needs an account. */
+export function RequireAuthUnlessDemo({ children }: { children: ReactNode }) {
+  const { slug } = useParams();
+  if (slug === DEMO_SLUG) return <>{children}</>;
+  return <RequireAuth>{children}</RequireAuth>;
 }

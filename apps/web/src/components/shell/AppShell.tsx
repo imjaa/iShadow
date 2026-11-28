@@ -1,5 +1,22 @@
 import { AnimatePresence, motion } from "framer-motion";
-import { BarChart3, ChevronLeft, Clapperboard, Flame, Lightbulb, LogIn, LogOut, MoreHorizontal, Play, Settings, Shield, User, Video, type LucideIcon } from "lucide-react";
+import {
+  BarChart3,
+  ChevronLeft,
+  Clapperboard,
+  Flame,
+  Lightbulb,
+  Lock,
+  LogIn,
+  LogOut,
+  MoreHorizontal,
+  Play,
+  Settings,
+  Shield,
+  User,
+  UserPlus,
+  Video,
+  type LucideIcon,
+} from "lucide-react";
 import { type ReactNode, useEffect, useRef, useState } from "react";
 import { Link, useLocation, useMatch, useNavigate, useOutlet } from "react-router";
 import { motion as tokens } from "@ishadow/ui-tokens";
@@ -72,12 +89,23 @@ export function AppShell() {
   };
 
   return (
-    <div className={cn("mx-auto flex min-h-dvh w-full", onScene ? "max-w-[1760px]" : "max-w-[1360px]")}>
+    <div
+      className={cn("mx-auto flex min-h-dvh w-full", onScene ? "max-w-[1760px]" : "max-w-[1360px]")}
+    >
       <Sidebar collapsed={collapsed} onToggle={toggle} />
       <div className="min-w-0 flex-1 pb-[calc(4.25rem+env(safe-area-inset-bottom))] md:pb-0">
         {!onScene && <GuestBanner />}
-        <AnimatePresence mode="wait" onExitComplete={() => window.scrollTo({ top: 0, behavior: "instant" })}>
-          <motion.div key={location.pathname} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.2 }}>
+        <AnimatePresence
+          mode="wait"
+          onExitComplete={() => window.scrollTo({ top: 0, behavior: "instant" })}
+        >
+          <motion.div
+            key={location.pathname}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.2 }}
+          >
             {outlet}
           </motion.div>
         </AnimatePresence>
@@ -90,7 +118,7 @@ export function AppShell() {
 /* ───────────────────────────── sidebar (md+) ───────────────────────────── */
 
 function Sidebar({ collapsed, onToggle }: { collapsed: boolean; onToggle: () => void }) {
-  const { isAdmin } = useAuth();
+  const { isAdmin, isLocked } = useAuth();
   const { pathname } = useLocation();
   const { last } = useLastScene();
   const items = NAV.filter((n) => !n.admin || isAdmin);
@@ -105,11 +133,20 @@ function Sidebar({ collapsed, onToggle }: { collapsed: boolean; onToggle: () => 
       )}
     >
       {/* Brand + collapse */}
-      <div className={cn("mb-6 flex items-center", collapsed ? "flex-col gap-3" : "justify-between px-2")}>
+      <div
+        className={cn(
+          "mb-6 flex items-center",
+          collapsed ? "flex-col gap-3" : "justify-between px-2",
+        )}
+      >
         {collapsed ? (
-          <Logo to="/scenes" markOnly className="grid size-10 place-items-center text-[26px]" />
+          <Logo
+            to={isLocked ? "/" : "/scenes"}
+            markOnly
+            className="grid size-10 place-items-center text-[26px]"
+          />
         ) : (
-          <Logo to="/scenes" wordmark="mixed" className="text-[22px]" />
+          <Logo to={isLocked ? "/" : "/scenes"} wordmark="mixed" className="text-[22px]" />
         )}
         <button
           type="button"
@@ -119,25 +156,36 @@ function Sidebar({ collapsed, onToggle }: { collapsed: boolean; onToggle: () => 
           title={collapsed ? "Expand sidebar" : "Collapse sidebar"}
           className="grid size-8 place-items-center rounded-md text-steel-400 transition-colors duration-fast hover:bg-white/[0.06] hover:text-steel-50"
         >
-          <ChevronLeft className={cn("size-4 transition-transform duration-base", collapsed && "rotate-180")} aria-hidden />
+          <ChevronLeft
+            className={cn("size-4 transition-transform duration-base", collapsed && "rotate-180")}
+            aria-hidden
+          />
         </button>
       </div>
 
       {/* Navigation */}
       <nav aria-label="Main" className="flex flex-col gap-1">
         {items.map(({ to, label, Icon, alsoActive }) => {
-          const active = pathname === to || pathname.startsWith(`${to}/`) || !!alsoActive?.some((p) => pathname.startsWith(p));
+          // Signed out: every section is locked and leads to sign-in (then back here).
+          const active =
+            !isLocked &&
+            (pathname === to ||
+              pathname.startsWith(`${to}/`) ||
+              !!alsoActive?.some((p) => pathname.startsWith(p)));
+          const a11y = isLocked ? `${label} (sign in to unlock)` : label;
           return (
             <Link
               key={to}
-              to={to}
-              title={collapsed ? label : undefined}
-              aria-label={collapsed ? label : undefined}
+              to={isLocked ? signInPath(to) : to}
+              title={collapsed || isLocked ? a11y : undefined}
+              aria-label={collapsed || isLocked ? a11y : undefined}
               aria-current={active ? "page" : undefined}
               className={cn(
                 "relative flex h-11 items-center gap-3 rounded-lg text-[15px] font-medium transition-colors duration-fast",
                 collapsed ? "justify-center" : "px-3",
-                active ? "text-steel-50" : "text-steel-400 hover:bg-white/[0.04] hover:text-steel-100",
+                active
+                  ? "text-steel-50"
+                  : "text-steel-400 hover:bg-white/[0.04] hover:text-steel-100",
               )}
             >
               {active && (
@@ -148,34 +196,87 @@ function Sidebar({ collapsed, onToggle }: { collapsed: boolean; onToggle: () => 
                   transition={{ type: "spring", ...tokens.spring }}
                 />
               )}
-              <Icon className={cn("relative size-5 shrink-0", active && "text-ember-400")} aria-hidden />
-              {!collapsed && <span className="relative truncate">{label}</span>}
+              <Icon
+                className={cn(
+                  "relative size-5 shrink-0",
+                  active && "text-ember-400",
+                  isLocked && "opacity-60",
+                )}
+                aria-hidden
+              />
+              {!collapsed && (
+                <span className="relative truncate">{label}</span>
+              )}
+              {isLocked && <LockBadge collapsed={collapsed} />}
             </Link>
           );
         })}
       </nav>
 
-      {/* Primary action */}
-      <Link
-        to={continueTo}
-        title={collapsed ? (last ? `Continue: ${last.title}` : "Start practicing") : undefined}
-        aria-label={collapsed ? (last ? `Continue practicing ${last.title}` : "Start practicing") : undefined}
-        className={cn("btn-primary mt-6 h-12 text-[15px]", collapsed ? "mx-auto w-12 px-0" : "w-full px-4")}
-      >
-        <Play className="size-4 shrink-0" fill="currentColor" strokeWidth={1.75} aria-hidden />
-        {!collapsed && <span className="truncate">{last ? "Continue practicing" : "Start practicing"}</span>}
-      </Link>
-      {!collapsed && last && (
+      {/* Primary action (signed out: create an account instead) */}
+      {isLocked ? (
+        <Link
+          to="/sign-up"
+          title={collapsed ? "Join free" : undefined}
+          aria-label={collapsed ? "Join free" : undefined}
+          className={cn(
+            "btn-primary mt-6 h-12 text-[15px]",
+            collapsed ? "mx-auto w-12 px-0" : "w-full px-4",
+          )}
+        >
+          <UserPlus className="size-4 shrink-0" aria-hidden />
+          {!collapsed && <span className="truncate">Join free</span>}
+        </Link>
+      ) : (
+        <Link
+          to={continueTo}
+          title={collapsed ? (last ? `Continue: ${last.title}` : "Start practicing") : undefined}
+          aria-label={
+            collapsed
+              ? last
+                ? `Continue practicing ${last.title}`
+                : "Start practicing"
+              : undefined
+          }
+          className={cn(
+            "btn-primary mt-6 h-12 text-[15px]",
+            collapsed ? "mx-auto w-12 px-0" : "w-full px-4",
+          )}
+        >
+          <Play className="size-4 shrink-0" fill="currentColor" strokeWidth={1.75} aria-hidden />
+          {!collapsed && (
+            <span className="truncate">{last ? "Continue practicing" : "Start practicing"}</span>
+          )}
+        </Link>
+      )}
+      {!collapsed && !isLocked && last && (
         <p className="mt-2 truncate px-1 text-center text-xs text-steel-400" title={last.title}>
           {last.title}
         </p>
       )}
 
       <div className="mt-auto space-y-3 pt-6">
-        <SuggestButton collapsed={collapsed} />
+        {!isLocked && <SuggestButton collapsed={collapsed} />}
         <ProfileCard collapsed={collapsed} />
       </div>
     </aside>
+  );
+}
+
+/** Small lock on a nav item that needs an account. */
+function LockBadge({ collapsed }: { collapsed: boolean }) {
+  return (
+    <span
+      aria-hidden
+      className={cn(
+        "relative grid place-items-center text-steel-500",
+        collapsed
+          ? "absolute right-1.5 top-1.5 size-4 rounded-full bg-night ring-1 ring-white/[0.08]"
+          : "ml-auto",
+      )}
+    >
+      <Lock className={collapsed ? "size-2.5" : "size-3.5"} strokeWidth={2.25} />
+    </span>
   );
 }
 
@@ -193,14 +294,25 @@ function GuestBanner() {
   return (
     <div className="mx-auto max-w-6xl px-4 pt-5 sm:px-6">
       <div className="glass flex items-center gap-3 rounded-xl px-3 py-2.5 sm:px-4">
-        <span className="grid size-8 shrink-0 place-items-center rounded-full bg-ember-500/15 text-ember-400" aria-hidden>
+        <span
+          className="grid size-8 shrink-0 place-items-center rounded-full bg-ember-500/15 text-ember-400"
+          aria-hidden
+        >
           <Play className="size-3.5" fill="currentColor" strokeWidth={1.75} />
         </span>
-        <p className="min-w-0 flex-1 truncate text-sm font-medium text-steel-100">Shadow movie scenes. Start free.</p>
-        <Link to={signInPath(next)} className="hidden h-9 items-center rounded-md px-3 text-sm text-steel-300 transition-colors hover:text-steel-50 sm:inline-flex">
+        <p className="min-w-0 flex-1 truncate text-sm font-medium text-steel-100">
+          Shadow movie scenes. Start free.
+        </p>
+        <Link
+          to={signInPath(next)}
+          className="hidden h-9 items-center rounded-md px-3 text-sm text-steel-300 transition-colors hover:text-steel-50 sm:inline-flex"
+        >
           Sign in
         </Link>
-        <Link to={`/sign-up?next=${encodeURIComponent(next)}`} className="btn-primary h-9 px-4 text-sm">
+        <Link
+          to={`/sign-up?next=${encodeURIComponent(next)}`}
+          className="btn-primary h-9 px-4 text-sm"
+        >
           Join free
         </Link>
       </div>
@@ -233,7 +345,10 @@ function ProfileCard({ collapsed }: { collapsed: boolean }) {
   const navigate = useNavigate();
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
-  const stats = useAsync((signal) => (isSignedIn ? api.stats(signal) : Promise.resolve(null)), [isSignedIn]);
+  const stats = useAsync(
+    (signal) => (isSignedIn ? api.stats(signal) : Promise.resolve(null)),
+    [isSignedIn],
+  );
 
   useEffect(() => {
     if (!open) return;
@@ -249,7 +364,12 @@ function ProfileCard({ collapsed }: { collapsed: boolean }) {
   useEffect(() => setOpen(false), [location.pathname]);
 
   if (isPending) {
-    return <div className={cn("skeleton rounded-xl", collapsed ? "mx-auto size-11" : "h-[60px]")} aria-hidden />;
+    return (
+      <div
+        className={cn("skeleton rounded-xl", collapsed ? "mx-auto size-11" : "h-[60px]")}
+        aria-hidden
+      />
+    );
   }
 
   // Signed out or guest: a "Guest · Public preview" card in the profile's place;
@@ -276,7 +396,9 @@ function ProfileCard({ collapsed }: { collapsed: boolean }) {
           {!collapsed && (
             <>
               <span className="min-w-0 flex-1">
-                <span className="block truncate text-[15px] font-semibold text-steel-50">Guest</span>
+                <span className="block truncate text-[15px] font-semibold text-steel-50">
+                  Guest
+                </span>
                 <span className="mt-0.5 block text-xs text-steel-400">Public preview</span>
               </span>
               <MoreHorizontal className="size-4 shrink-0 text-steel-400" aria-hidden />
@@ -288,18 +410,29 @@ function ProfileCard({ collapsed }: { collapsed: boolean }) {
             <motion.div
               role="menu"
               initial={{ opacity: 0, y: 6, scale: 0.97 }}
-              animate={{ opacity: 1, y: 0, scale: 1, transition: { duration: 0.18, ease: [0.16, 1, 0.3, 1] } }}
+              animate={{
+                opacity: 1,
+                y: 0,
+                scale: 1,
+                transition: { duration: 0.18, ease: [0.16, 1, 0.3, 1] },
+              }}
               exit={{ opacity: 0, y: 4, transition: { duration: 0.12 } }}
               className={cn(
                 "absolute bottom-full z-dropdown mb-2 w-60 origin-bottom-left rounded-xl border border-white/[0.08] bg-iron/95 p-1.5 shadow-raised backdrop-blur-xl",
                 collapsed ? "left-0" : "inset-x-0 w-auto",
               )}
             >
-              <p className="px-2.5 pb-2 pt-1.5 text-xs text-steel-400">Sign in to keep streaks, favorites and duets.</p>
+              <p className="px-2.5 pb-2 pt-1.5 text-xs text-steel-400">
+                Sign in to keep streaks, favorites and duets.
+              </p>
               <Link to={signInPath(next)} role="menuitem" className={guestItem}>
                 <LogIn className="size-4" aria-hidden /> Sign in
               </Link>
-              <Link to={`/sign-up?next=${encodeURIComponent(next)}`} role="menuitem" className={guestItem}>
+              <Link
+                to={`/sign-up?next=${encodeURIComponent(next)}`}
+                role="menuitem"
+                className={guestItem}
+              >
                 <User className="size-4" aria-hidden /> Join free
               </Link>
             </motion.div>
@@ -311,7 +444,8 @@ function ProfileCard({ collapsed }: { collapsed: boolean }) {
 
   const name = user.displayName || user.name;
   const streak = stats.status === "success" && stats.data ? stats.data.currentStreak : null;
-  const item = "flex w-full items-center gap-2.5 rounded-md px-2.5 py-2 text-sm text-steel-200 transition-colors hover:bg-white/[0.06] hover:text-steel-50";
+  const item =
+    "flex w-full items-center gap-2.5 rounded-md px-2.5 py-2 text-sm text-steel-200 transition-colors hover:bg-white/[0.06] hover:text-steel-50";
 
   return (
     <div ref={ref} className="relative">
@@ -327,7 +461,11 @@ function ProfileCard({ collapsed }: { collapsed: boolean }) {
           open && "bg-white/[0.06]",
         )}
       >
-        <Avatar name={name} src={user.avatarUrl || user.image} className="size-10 shrink-0 text-sm" />
+        <Avatar
+          name={name}
+          src={user.avatarUrl || user.image}
+          className="size-10 shrink-0 text-sm"
+        />
         {!collapsed && (
           <>
             <span className="min-w-0 flex-1">
@@ -347,7 +485,12 @@ function ProfileCard({ collapsed }: { collapsed: boolean }) {
           <motion.div
             role="menu"
             initial={{ opacity: 0, y: 6, scale: 0.97 }}
-            animate={{ opacity: 1, y: 0, scale: 1, transition: { duration: 0.18, ease: [0.16, 1, 0.3, 1] } }}
+            animate={{
+              opacity: 1,
+              y: 0,
+              scale: 1,
+              transition: { duration: 0.18, ease: [0.16, 1, 0.3, 1] },
+            }}
             exit={{ opacity: 0, y: 4, transition: { duration: 0.12 } }}
             className={cn(
               "absolute bottom-full z-dropdown mb-2 w-60 origin-bottom-left rounded-xl border border-white/[0.08] bg-iron/95 p-1.5 shadow-raised backdrop-blur-xl",
@@ -385,21 +528,43 @@ function ProfileCard({ collapsed }: { collapsed: boolean }) {
 
 function BottomTabs() {
   const { pathname } = useLocation();
-  const { user, isSignedIn } = useAuth();
+  const { user, isSignedIn, isLocked } = useAuth();
   const profileTo = isSignedIn ? "/account" : signInPath(pathname);
-  const tabs: { to: string; label: string; icon: ReactNode; active: boolean }[] = [
+  const tabs: {
+    to: string;
+    label: string;
+    icon: ReactNode;
+    active: boolean;
+    ariaLabel?: string;
+  }[] = [
     ...NAV.filter((n) => !n.admin).map(({ to, label, Icon, alsoActive }) => ({
-      to,
+      to: isLocked ? signInPath(to) : to,
       label,
-      icon: <Icon className="size-[22px]" aria-hidden />,
-      active: pathname === to || pathname.startsWith(`${to}/`) || !!alsoActive?.some((p) => pathname.startsWith(p)),
+      icon: isLocked ? (
+        <span className="relative">
+          <Icon className="size-[22px] opacity-60" aria-hidden />
+          <LockBadge collapsed />
+        </span>
+      ) : (
+        <Icon className="size-[22px]" aria-hidden />
+      ),
+      active:
+        !isLocked &&
+        (pathname === to ||
+          pathname.startsWith(`${to}/`) ||
+          !!alsoActive?.some((p) => pathname.startsWith(p))),
+      ariaLabel: isLocked ? `${label} (sign in to unlock)` : undefined,
     })),
     {
       to: profileTo,
       label: isSignedIn ? "Profile" : "Sign in",
       icon:
         isSignedIn && user ? (
-          <Avatar name={user.displayName || user.name} src={user.avatarUrl || user.image} className="size-6 text-xs" />
+          <Avatar
+            name={user.displayName || user.name}
+            src={user.avatarUrl || user.image}
+            className="size-6 text-xs"
+          />
         ) : (
           <User className="size-[22px]" aria-hidden />
         ),
@@ -416,6 +581,7 @@ function BottomTabs() {
         <Link
           key={t.label}
           to={t.to}
+          aria-label={t.ariaLabel}
           aria-current={t.active ? "page" : undefined}
           className={cn(
             "flex h-[4.25rem] flex-1 flex-col items-center justify-center gap-1 text-xs font-medium transition-colors duration-fast",

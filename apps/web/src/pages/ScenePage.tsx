@@ -1,5 +1,5 @@
 import { AnimatePresence } from "framer-motion";
-import { CheckCircle2, ChevronDown, ChevronUp, Heart } from "lucide-react";
+import { CheckCircle2, ChevronDown, ChevronUp, Heart, Lock } from "lucide-react";
 import { useCallback, useEffect, useState } from "react";
 import { useClock, type PlaybackClock } from "@/lib/playback-clock";
 import { Link, useLocation, useParams } from "react-router";
@@ -28,7 +28,9 @@ import { MovieCameraIcon } from "@/components/icons/MovieCameraIcon";
 import { useSceneEnd } from "@/hooks/useSceneEnd";
 import { SubtitlePanel } from "@/components/subtitles/SubtitlePanel";
 import { DifficultyBadge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
+import { Button, buttonVariants } from "@/components/ui/button";
+import { useAuth } from "@/hooks/useAuth";
+import { signInPath } from "@/lib/auth";
 
 const EMPTY: CueLine[] = [];
 
@@ -60,6 +62,10 @@ export function ScenePage() {
 
 function SceneView({ scene }: { scene: Scene }) {
   const { remember } = useLastScene();
+  // Signed out: watch and read along only; looping, recording and saving need an account.
+  const { isLocked } = useAuth();
+  const location = useLocation();
+  const unlockTo = signInPath(location.pathname);
   useEffect(() => remember({ slug: scene.slug, title: scene.title }), [remember, scene.slug, scene.title]);
   const subs = useSubtitles(scene.subtitlesUrl);
   const cues = subs.data ?? EMPTY;
@@ -112,8 +118,7 @@ function SceneView({ scene }: { scene: Scene }) {
       Space: player.toggle,
       ArrowLeft: prevLine,
       ArrowRight: nextLine,
-      KeyL: loop.toggle,
-      KeyR: openStudio,
+      ...(isLocked ? {} : { KeyL: loop.toggle, KeyR: openStudio }),
     },
     !studio && !soon,
   );
@@ -121,13 +126,19 @@ function SceneView({ scene }: { scene: Scene }) {
   return (
     <div className="flex min-h-dvh flex-col lg:h-dvh">
       <PageToolbar
-        back={{ to: SCENES_PATH, label: "Back to scenes" }}
-        crumbs={[{ label: "Scenes", to: SCENES_PATH }, { label: scene.title }]}
-        shortcuts={SCENE_SHORTCUTS}
+        back={isLocked ? { to: "/", label: "Back to home" } : { to: SCENES_PATH, label: "Back to scenes" }}
+        crumbs={isLocked ? [{ label: "Demo" }, { label: scene.title }] : [{ label: "Scenes", to: SCENES_PATH }, { label: scene.title }]}
+        shortcuts={isLocked ? SCENE_SHORTCUTS.slice(0, 2) : SCENE_SHORTCUTS}
         actions={
-          <Button onClick={openStudio} title="Record a duet (R)" className="px-4">
-            <MovieCameraIcon /> Record
-          </Button>
+          isLocked ? (
+            <Link to={unlockTo} className={cn(buttonVariants(), "px-4")} title="Sign in to record a duet" aria-label="Record (sign in to unlock)">
+              <Lock aria-hidden /> Record
+            </Link>
+          ) : (
+            <Button onClick={openStudio} title="Record a duet (R)" className="px-4">
+              <MovieCameraIcon /> Record
+            </Button>
+          )
         }
       />
 
@@ -167,7 +178,18 @@ function SceneView({ scene }: { scene: Scene }) {
             <PostSceneFeedback sceneId={scene.id} completions={practice.completions} isPlaying={player.isPlaying} />
 
             <div className="rounded-xl border border-white/[0.07] bg-night/70 p-2.5 sm:p-3">
-              <LoopControls loop={loop} disabled={cues.length === 0} />
+              {isLocked ? (
+                <div className="flex flex-wrap items-center justify-between gap-3">
+                  <div className="pointer-events-none opacity-40" aria-hidden inert>
+                    <LoopControls loop={loop} disabled />
+                  </div>
+                  <Link to={unlockTo} className="inline-flex h-9 items-center gap-2 rounded-full border border-white/[0.1] bg-white/[0.04] px-3.5 text-sm text-steel-200 transition-colors hover:border-ember-500/50 hover:text-steel-50">
+                    <Lock className="size-3.5" aria-hidden /> Sign in to loop lines
+                  </Link>
+                </div>
+              ) : (
+                <LoopControls loop={loop} disabled={cues.length === 0} />
+              )}
             </div>
           </div>
         </section>
@@ -223,8 +245,11 @@ function FavoriteButton({ sceneId }: { sceneId: string }) {
   const cls = "grid size-9 place-items-center rounded-full border border-white/[0.08] transition-colors hover:border-white/20";
   if (!fav.signedIn) {
     return (
-      <Link to={`/sign-up?next=${encodeURIComponent(location.pathname)}`} className={cn(cls, "text-steel-400 hover:text-ember-400")} title="Sign up to save favorites" aria-label="Sign up to save favorites">
+      <Link to={`/sign-up?next=${encodeURIComponent(location.pathname)}`} className={cn(cls, "relative text-steel-500 hover:text-ember-400")} title="Sign up to save favorites" aria-label="Favorite (sign up to unlock)">
         <Heart className="size-4" />
+        <span aria-hidden className="absolute -bottom-0.5 -right-0.5 grid size-4 place-items-center rounded-full bg-night text-steel-400 ring-1 ring-white/[0.1]">
+          <Lock className="size-2.5" strokeWidth={2.25} />
+        </span>
       </Link>
     );
   }

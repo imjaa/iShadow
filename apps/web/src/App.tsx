@@ -9,7 +9,7 @@ import { PrivacyPage, TermsPage } from "./pages/LegalPage";
 import { ScenePage } from "./pages/ScenePage";
 import { ScenesPage } from "./pages/ScenesPage";
 import { SCENES_PATH } from "./lib/routes";
-import { RequireAdmin, RequireAuth } from "./components/auth/RequireAuth";
+import { RequireAdmin, RequireAuth, RequireAuthUnlessDemo } from "./components/auth/RequireAuth";
 import { AdminScenesPage } from "./pages/admin/AdminScenesPage";
 import { OnboardingPage } from "./pages/auth/OnboardingPage";
 import { ForgotPasswordPage, ResetPasswordPage } from "./pages/auth/PasswordPages";
@@ -72,8 +72,9 @@ export function App() {
 
             {/* app pages: left sidebar (bottom tabs on phones) */}
             <Route element={<AppShell />}>
-              <Route path={SCENES_PATH} element={<ScenesPage />} />
-              <Route path="/scene/:slug" element={<ScenePage />} />
+              {/* Visitors who aren't signed in may only open the demo scene. */}
+              <Route path={SCENES_PATH} element={<RequireAuth><ScenesPage /></RequireAuth>} />
+              <Route path="/scene/:slug" element={<RequireAuthUnlessDemo><ScenePage /></RequireAuthUnlessDemo>} />
               <Route path="/account" element={<RequireAuth><AccountPage /></RequireAuth>} />
               <Route path="/me/recordings" element={<RequireAuth><MyRecordingsPage /></RequireAuth>} />
               <Route path="/me/progress" element={<RequireAuth><MyProgressPage /></RequireAuth>} />
