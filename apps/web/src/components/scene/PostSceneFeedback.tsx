@@ -30,45 +30,26 @@ const CHIPS: Record<"rough" | "loved", { reason: FeedbackReason; emoji: string; 
 
 type Phase = "hidden" | "ask" | "rough" | "loved" | "thanks";
 
-const sessionKey = (sceneId: string) => `ishadow:scene-feedback:${sceneId}`;
-function alreadyAsked(sceneId: string) {
-  try {
-    return sessionStorage.getItem(sessionKey(sceneId)) === "1";
-  } catch {
-    return false;
-  }
-}
-function markAsked(sceneId: string) {
-  try {
-    sessionStorage.setItem(sessionKey(sceneId), "1");
-  } catch {
-    /* storage blocked: the in-memory flag still caps it for this page view */
-  }
-}
-
 /**
  * Sub-5-second micro-feedback shown right after a play-through of the scene, once
- * playback has stopped.
- * At most once per scene per browser session; fades away after 15 s untouched or
- * when playback starts again.
+ * playback has stopped. At most once per visit to the scene; fades away after 15 s
+ * untouched or when playback starts again.
  */
 export function PostSceneFeedback({ sceneId, completions, isPlaying }: { sceneId: string; completions: number; isPlaying: boolean }) {
   const reduce = useReducedMotion();
   const [phase, setPhase] = useState<Phase>("hidden");
-  const askedHere = useRef(false);
 
-  // Trigger: a new completion, unless already asked this session. It waits until playback
-  // stops (the scene end rewinds 3 s after the last line), so it slides in once, after the
-  // video has settled, instead of mid-playback right before the rewind jump.
+  // Trigger: a new completion, then wait until playback stops (the scene end rewinds 3 s after
+  // the last line) so it slides in once the video has settled. At most once per visit to the
+  // scene: the flag lives in memory, so a reload or coming back to the scene asks again.
+  const shown = useRef(false);
   const [pending, setPending] = useState(false);
   useEffect(() => {
-    if (completions === 0 || askedHere.current || alreadyAsked(sceneId)) return;
-    askedHere.current = true;
-    markAsked(sceneId);
-    setPending(true);
-  }, [completions, sceneId]);
+    if (completions > 0 && !shown.current) setPending(true);
+  }, [completions]);
   useEffect(() => {
-    if (!pending || isPlaying) return;
+    if (!pending || isPlaying || shown.current) return;
+    shown.current = true; // used up only when it actually appears
     setPending(false);
     setPhase("ask");
   }, [pending, isPlaying]);

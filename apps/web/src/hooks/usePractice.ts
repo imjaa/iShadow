@@ -58,7 +58,9 @@ export function usePractice(sceneId: string, player: PlayerHandle, cues: CueLine
         // past it) → the whole scene counts as completed once.
         const endAt = last ? last.end - 0.05 : Infinity;
         const crossed = lastTime >= 0 && lastTime < endAt && time >= endAt && time - lastTime <= MAX_TICK_STEP_SEC;
-        if (last && crossed && !acc.current.lines.has(c.length - 1)) {
+        // Edge-triggered (only on the crossing), so no extra guard is needed: a line already
+        // counted earlier, e.g. by looping it, must not block the completion.
+        if (last && crossed) {
           acc.current.lines.add(c.length - 1);
           acc.current.completed = true;
           setCompletions((n) => n + 1);
