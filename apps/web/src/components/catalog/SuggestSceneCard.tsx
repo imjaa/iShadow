@@ -1,5 +1,5 @@
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { CheckCircle2, Lightbulb, Loader2, Search, Send, X } from "lucide-react";
+import { CheckCircle2, Lightbulb, Loader2, Send, X } from "lucide-react";
 import { type FormEvent, useEffect, useId, useRef, useState } from "react";
 import { useLocation } from "react-router";
 import { useSuggestCard } from "@/hooks/useSuggestCard";
@@ -96,7 +96,6 @@ export function SuggestSceneCard() {
                 <div className="min-w-0 flex-1">
                   <label className="relative block">
                     <span className="sr-only">Scene suggestion</span>
-                    <Search className="pointer-events-none absolute left-4 top-1/2 size-4 -translate-y-1/2 text-steel-400" aria-hidden />
                     <input
                       ref={inputRef}
                       value={text}
@@ -110,8 +109,9 @@ export function SuggestSceneCard() {
                       aria-invalid={state.kind === "error" || undefined}
                       disabled={state.kind === "sending"}
                       className={cn(
-                        "h-12 w-full rounded-xl border bg-void/60 pl-11 pr-4 text-[15px] text-steel-50 placeholder:text-steel-500 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-ember-500/60 disabled:opacity-60",
-                        state.kind === "error" ? "border-blood/70" : "border-white/[0.1] hover:border-white/[0.18] focus:border-ember-500/60",
+                        // One focus indicator: the orange border + a soft halo (the global focus ring's offset drew a second line).
+                        "h-12 w-full rounded-xl border bg-void/60 px-4 text-[15px] text-steel-50 placeholder:text-steel-500 transition-[border-color,box-shadow] focus:outline-none focus-visible:ring-0 focus-visible:ring-offset-0 disabled:opacity-60",
+                        state.kind === "error" ? "border-blood/70 focus:shadow-[0_0_0_3px_theme(colors.blood/15%)]" : "border-white/[0.1] hover:border-white/[0.18] focus:border-ember-500/70 focus:shadow-[0_0_0_3px_theme(colors.ember.500/15%)]",
                       )}
                     />
                   </label>
