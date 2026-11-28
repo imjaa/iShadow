@@ -9,6 +9,8 @@ import type { PlayerHandle } from "./usePlayer";
 /** Don't save (or create a guest account) for less practice than this. */
 const MIN_SECONDS = 10;
 const FLUSH_EVERY_MS = 60_000;
+/** Largest clock step between two 500 ms ticks that still counts as playing (1× plus slack). */
+const MAX_TICK_STEP_SEC = 1.5;
 
 /**
  * Tracks practice on a scene and saves it:
@@ -41,22 +43,29 @@ export function usePractice(sceneId: string, player: PlayerHandle, cues: CueLine
   useEffect(() => {
     let lastCue = -1;
     let lastTick = performance.now();
+    /** Clock time at the previous tick, to tell playing through a point from seeking onto it. */
+    let lastTime = -1;
     const t = setInterval(() => {
       const now = performance.now();
       const { player: p, cues: c } = live.current;
+      const time = p.clock.getTime();
       if (p.isPlaying) {
         acc.current.seconds += (now - lastTick) / 1000;
-        const i = findCurrentCueIndex(c, p.clock.getTime());
+        const i = findCurrentCueIndex(c, time);
         if (lastCue >= 0 && i === lastCue + 1) acc.current.lines.add(lastCue); // moved on naturally → line heard
         const last = c[c.length - 1];
-        // Played through the final line → the whole scene counts as completed once.
-        if (last && i === c.length - 1 && p.clock.getTime() >= last.end - 0.05 && !acc.current.lines.has(c.length - 1)) {
+        // Played through the end of the final line (a small forward step, not a seek onto or
+        // past it) → the whole scene counts as completed once.
+        const endAt = last ? last.end - 0.05 : Infinity;
+        const crossed = lastTime >= 0 && lastTime < endAt && time >= endAt && time - lastTime <= MAX_TICK_STEP_SEC;
+        if (last && crossed && !acc.current.lines.has(c.length - 1)) {
           acc.current.lines.add(c.length - 1);
           acc.current.completed = true;
           setCompletions((n) => n + 1);
         }
         lastCue = i;
       }
+      lastTime = time; // also follows seeks made while paused
       lastTick = now;
     }, 500);
     return () => clearInterval(t);

@@ -47,7 +47,8 @@ function markAsked(sceneId: string) {
 }
 
 /**
- * Sub-5-second micro-feedback shown right after a play-through of the scene.
+ * Sub-5-second micro-feedback shown right after a play-through of the scene, once
+ * playback has stopped.
  * At most once per scene per browser session; fades away after 15 s untouched or
  * when playback starts again.
  */
@@ -56,13 +57,21 @@ export function PostSceneFeedback({ sceneId, completions, isPlaying }: { sceneId
   const [phase, setPhase] = useState<Phase>("hidden");
   const askedHere = useRef(false);
 
-  // Trigger: a new completion, unless already asked this session.
+  // Trigger: a new completion, unless already asked this session. It waits until playback
+  // stops (the scene end rewinds 3 s after the last line), so it slides in once, after the
+  // video has settled, instead of mid-playback right before the rewind jump.
+  const [pending, setPending] = useState(false);
   useEffect(() => {
     if (completions === 0 || askedHere.current || alreadyAsked(sceneId)) return;
     askedHere.current = true;
     markAsked(sceneId);
-    setPhase("ask");
+    setPending(true);
   }, [completions, sceneId]);
+  useEffect(() => {
+    if (!pending || isPlaying) return;
+    setPending(false);
+    setPhase("ask");
+  }, [pending, isPlaying]);
 
   // Auto-dismiss after 15 s without interaction (the timer restarts on every step change).
   useEffect(() => {
