@@ -15,7 +15,7 @@ export function LandingNav() {
   const startPath = useStartPath(); // signed in → scenes, otherwise sign in first
   return (
     <header className="absolute inset-x-0 top-0 z-30">
-      <nav className="mx-auto flex h-20 max-w-page items-center justify-between px-5 sm:px-8" aria-label="Main">
+      <nav className="mx-auto flex h-20 max-w-page xl:max-w-[60%] items-center justify-between px-5 sm:px-8 xl:px-0" aria-label="Main">
         <Logo className="text-3xl" />
         <div className="flex items-center gap-6 sm:gap-8">
           <a href="#how-it-works" className="hidden min-h-10 items-center text-sm font-medium text-steel-300 sm:inline-flex transition-colors hover:text-steel-50">
@@ -44,10 +44,10 @@ export function Hero() {
         <div className="absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-void/80 to-transparent" />
       </div>
 
-      <div className="relative mx-auto grid w-full max-w-page grid-cols-1 items-center gap-14 px-5 pb-16 sm:px-8 lg:grid-cols-[1.05fr_1fr] lg:gap-8 lg:pb-20">
+      <div className="relative mx-auto grid w-full max-w-page xl:max-w-[60%] grid-cols-1 items-center gap-14 px-5 pb-16 sm:px-8 xl:px-0 lg:grid-cols-[1.05fr_1fr] lg:gap-8 lg:pb-20">
         <div className="min-w-0">
           <p className="eyebrow anim-fade-up">Speak English like the screen</p>
-          <h1 className="display anim-fade-up mt-3 text-[clamp(2.75rem,10.5vw,4.5rem)] lg:text-[clamp(4.25rem,6.6vw,5.5rem)]" style={delay(0.08)}>
+          <h1 className="display anim-fade-up mt-3 text-[clamp(2.75rem,10.5vw,4.5rem)] lg:text-[clamp(4.25rem,6.6vw,5.5rem)] xl:text-[clamp(3.25rem,4.1vw,5.5rem)]" style={delay(0.08)}>
             <span className="block text-balance">Stop studying English.</span>
             <span className="block whitespace-nowrap text-ember-500">Start acting it.</span>
           </h1>
@@ -108,7 +108,7 @@ function SectionHeading({ id, eyebrow, lead, title }: { id: string; eyebrow: str
 
 export function HowItWorks() {
   return (
-    <section id="how-it-works" className="mx-auto max-w-page scroll-mt-8 px-5 py-16 sm:px-8 sm:py-20" aria-labelledby="how-title">
+    <section id="how-it-works" className="mx-auto max-w-page xl:max-w-[60%] scroll-mt-8 px-5 py-16 sm:px-8 xl:px-0 sm:py-20" aria-labelledby="how-title">
       <SectionHeading
         id="how-title"
         eyebrow="The secret of polyglots & actors: speech shadowing"
@@ -129,7 +129,7 @@ const FEATURES = [
 
 export function Features() {
   return (
-    <section className="mx-auto max-w-page px-5 pb-8 pt-16 sm:px-8 sm:pb-10 sm:pt-20" aria-labelledby="features-title">
+    <section className="mx-auto max-w-page xl:max-w-[60%] px-5 pb-8 pt-16 sm:px-8 xl:px-0 sm:pb-10 sm:pt-20" aria-labelledby="features-title">
       <SectionHeading
         id="features-title"
         eyebrow="Built for real spoken English"
@@ -169,7 +169,7 @@ export function FinalCta() {
         <Embers className="absolute inset-x-0 bottom-0 h-full w-full opacity-70" count={12} />
       </div>
 
-      <div className="relative mx-auto flex max-w-page flex-col items-center px-5 text-center sm:px-8">
+      <div className="relative mx-auto flex max-w-page xl:max-w-[60%] flex-col items-center px-5 text-center sm:px-8 xl:px-0">
         <p className="inline-flex items-center gap-2 rounded-full border border-glass bg-white/[0.04] px-3.5 py-1.5 text-sm text-steel-200 backdrop-blur">
           <Clapperboard className="size-4 text-ember-400" aria-hidden />
           <span>
@@ -238,7 +238,7 @@ export function Soundstage({ children }: { children: React.ReactNode }) {
 export function SiteFooter() {
   return (
     <footer className="mt-6 border-t border-white/[0.06]">
-      <div className="mx-auto flex max-w-page flex-col items-center gap-4 px-5 py-8 text-sm text-steel-400 sm:flex-row sm:justify-between sm:px-8">
+      <div className="mx-auto flex max-w-page xl:max-w-[60%] flex-col items-center gap-4 px-5 py-8 text-sm text-steel-400 sm:flex-row sm:justify-between sm:px-8 xl:px-0">
         <Logo />
         <p>© {new Date().getFullYear()} iShadow</p>
         <nav className="flex items-center gap-2" aria-label="Legal">
