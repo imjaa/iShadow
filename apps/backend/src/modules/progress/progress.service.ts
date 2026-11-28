@@ -99,6 +99,7 @@ export class ProgressService {
         const date = addDays(today, i - 29);
         return { date, minutes: byDay.get(date) ?? 0 };
       }),
+      activeDays: [...byDay].map(([date, minutes]) => ({ date, minutes })).sort((a, b) => a.date.localeCompare(b.date)),
     };
   }
 

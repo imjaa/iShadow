@@ -189,6 +189,8 @@ export interface StatsDto {
   sessionsCount: number;
   /** Last 30 days, oldest first (YYYY-MM-DD → minutes). */
   days: { date: string; minutes: number }[];
+  /** Every day with practice, oldest first (sparse). Powers the streak tracker grid. */
+  activeDays?: { date: string; minutes: number }[];
 }
 
 // ───────────────────────────── favorites ─────────────────────────────

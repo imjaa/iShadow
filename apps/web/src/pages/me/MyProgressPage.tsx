@@ -6,6 +6,7 @@ import type { ReactNode } from "react";
 import { Link } from "react-router";
 import { ErrorState } from "@/components/ErrorState";
 import { PageMeta } from "@/components/PageMeta";
+import { StreakTracker } from "@/components/progress/StreakTracker";
 import { DifficultyBadge } from "@/components/ui/badge";
 import { buttonVariants } from "@/components/ui/button";
 import { useAsync } from "@/hooks/useAsync";
@@ -84,6 +85,8 @@ function ProgressBody({ stats, progress, scenes }: { stats: StatsDto; progress: 
           hint={`Of ${rows.length} ${plural(rows.length, "scene")} practiced`}
         />
       </section>
+
+      <StreakTracker stats={stats} />
 
       <ActivityChart days={stats.days} />
 
