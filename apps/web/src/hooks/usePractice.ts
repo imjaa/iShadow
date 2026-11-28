@@ -19,6 +19,8 @@ const FLUSH_EVERY_MS = 60_000;
  */
 export function usePractice(sceneId: string, player: PlayerHandle, cues: CueLine[], loopStatus: LoopStatus | null) {
   const [progress, setProgress] = useState<SceneProgressDto | null>(null);
+  /** Bumps the moment a play-through reaches the end of the final line (before it's saved). */
+  const [completions, setCompletions] = useState(0);
   const { data: session, isPending } = authClient.useSession();
   const userId = session?.user.id;
 
@@ -51,6 +53,7 @@ export function usePractice(sceneId: string, player: PlayerHandle, cues: CueLine
         if (last && i === c.length - 1 && p.clock.getTime() >= last.end - 0.05 && !acc.current.lines.has(c.length - 1)) {
           acc.current.lines.add(c.length - 1);
           acc.current.completed = true;
+          setCompletions((n) => n + 1);
         }
         lastCue = i;
       }
@@ -115,7 +118,7 @@ export function usePractice(sceneId: string, player: PlayerHandle, cues: CueLine
     };
   }, [flush]);
 
-  return { progress, practiced: new Set(progress?.completedLines ?? []), flush };
+  return { progress, practiced: new Set(progress?.completedLines ?? []), flush, completions };
 }
 
 /** Favorite toggle. Guests are sent to sign up (favorites need an account). */

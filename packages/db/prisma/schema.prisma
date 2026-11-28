@@ -47,6 +47,7 @@ model User {
   favorites        Favorite[]
   dailyStreaks     DailyStreak[]
   sceneSuggestions SceneSuggestion[]
+  sceneFeedback    SceneFeedback[]
 
   @@unique([email])
   @@map("user")
@@ -170,6 +171,7 @@ model Scene {
   progress         SceneProgress[]
   recordings       Recording[]
   favorites        Favorite[]
+  feedback         SceneFeedback[]
 
   @@index([isPublished, createdAt])
   @@map("scene")
@@ -287,4 +289,23 @@ model SceneSuggestion {
   @@index([createdAt])
   @@index([userId])
   @@map("scene_suggestion")
+}
+
+/// Post-scene micro-feedback ("How was practicing this scene?").
+model SceneFeedback {
+  id        String   @id @default(cuid())
+  sceneId   String
+  userId    String?
+  /// "rough" | "good" | "loved"
+  rating    String
+  /// Optional tag, e.g. "too_fast", "muffled_audio", "great_acting"
+  reason    String?
+  createdAt DateTime @default(now())
+
+  scene Scene @relation(fields: [sceneId], references: [id], onDelete: Cascade)
+  user  User? @relation(fields: [userId], references: [id], onDelete: SetNull)
+
+  @@index([sceneId])
+  @@index([createdAt])
+  @@map("scene_feedback")
 }

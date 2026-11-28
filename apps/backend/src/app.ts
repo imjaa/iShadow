@@ -7,6 +7,7 @@ import type { AppContext } from "./context";
 import { HttpError } from "./lib/http-error";
 import { favoritesRouter } from "./modules/favorites/favorites.routes";
 import { suggestionsRouter } from "./modules/suggestions/suggestions.routes";
+import { sceneFeedbackRouter } from "./modules/feedback/feedback.routes";
 import { progressRouter } from "./modules/progress/progress.routes";
 import { convertRouter } from "./modules/recordings/convert.routes";
 import { recordingsRouter } from "./modules/recordings/recordings.routes";
@@ -49,6 +50,7 @@ export function createApp(ctx: AppContext) {
   });
 
   app.use("/api/scenes", scenesRouter(ctx.scenes));
+  app.use("/api/scenes", sceneFeedbackRouter({ prisma: ctx.prisma, scenes: ctx.scenes, guards })); // POST /:sceneId/feedback
   app.use("/api/admin/scenes", adminScenesRouter(ctx.scenes, guards));
   app.use("/api", progressRouter(ctx.progress, guards)); // /progress/*, /me/stats
   app.use("/api/me", usersRouter({ prisma: ctx.prisma, storage: ctx.storage, guards, production: config.production }));

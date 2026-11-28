@@ -201,6 +201,30 @@ export const CreateSuggestionSchema = z
   .strict();
 export type CreateSuggestionInput = z.infer<typeof CreateSuggestionSchema>;
 
+// ───────────────────────────── scene feedback ─────────────────────────────
+
+export const FEEDBACK_RATINGS = ["rough", "good", "loved"] as const;
+export type FeedbackRating = (typeof FEEDBACK_RATINGS)[number];
+/** One-tap follow-up tags offered per rating ("good" has none). */
+export const FEEDBACK_REASONS = {
+  rough: ["too_fast", "muffled_audio", "hard_vocabulary"],
+  good: [],
+  loved: ["great_acting", "perfect_pace", "clear_accent"],
+} as const satisfies Record<FeedbackRating, readonly string[]>;
+export type FeedbackReason = (typeof FEEDBACK_REASONS)[FeedbackRating][number];
+
+export const CreateSceneFeedbackSchema = z
+  .object({
+    rating: z.enum(FEEDBACK_RATINGS),
+    reason: z.string().max(40).optional(),
+  })
+  .strict()
+  .refine((v) => v.reason === undefined || (FEEDBACK_REASONS[v.rating] as readonly string[]).includes(v.reason), {
+    message: "That reason doesn't go with this rating",
+    path: ["reason"],
+  });
+export type CreateSceneFeedbackInput = z.infer<typeof CreateSceneFeedbackSchema>;
+
 // ───────────────────────────── favorites ─────────────────────────────
 
 export interface FavoriteDto {

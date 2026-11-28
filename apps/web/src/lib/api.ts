@@ -18,6 +18,7 @@ import type {
   UpdateMeInput,
   UpdateProgressInput,
   UpdateSceneInput,
+  CreateSceneFeedbackInput,
 } from "@ishadow/shared/api";
 
 /**
@@ -98,6 +99,10 @@ export const api = {
   favorites: (signal?: AbortSignal) => request<FavoriteDto[]>("/favorites", { signal }),
   addFavorite: (sceneId: string) => request<FavoriteDto>(`/favorites/${enc(sceneId)}`, { method: "PUT" }),
   removeFavorite: (sceneId: string) => request<void>(`/favorites/${enc(sceneId)}`, { method: "DELETE" }),
+
+  // scene feedback
+  submitSceneFeedback: (sceneId: string, input: CreateSceneFeedbackInput) =>
+    request<{ id: string }>(`/scenes/${enc(sceneId)}/feedback`, { method: "POST", json: input }),
 
   // suggestions
   suggestScene: (text: string) => request<{ id: string }>("/suggestions", { method: "POST", json: { text } }),

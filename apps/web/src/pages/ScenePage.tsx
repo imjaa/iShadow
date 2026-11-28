@@ -15,6 +15,7 @@ import { cn } from "@/lib/utils";
 import { parseYouTubeId } from "@/lib/youtube";
 import { ErrorState } from "@/components/ErrorState";
 import { LoopControls } from "@/components/LoopControls";
+import { PostSceneFeedback } from "@/components/scene/PostSceneFeedback";
 import { PageToolbar } from "@/components/shell/PageToolbar";
 import type { Shortcut } from "@/components/shell/ShortcutsPopover";
 import { PageMeta } from "@/components/PageMeta";
@@ -161,6 +162,9 @@ function SceneView({ scene }: { scene: Scene }) {
                 {practice.progress.timesCompleted > 0 && <span className="text-steel-400">· completed {practice.progress.timesCompleted}×</span>}
               </p>
             )}
+
+            {/* Micro-feedback after a play-through (once per scene per session) */}
+            <PostSceneFeedback sceneId={scene.id} completions={practice.completions} isPlaying={player.isPlaying} />
 
             <div className="rounded-xl border border-white/[0.07] bg-night/70 p-2.5 sm:p-3">
               <LoopControls loop={loop} disabled={cues.length === 0} />
