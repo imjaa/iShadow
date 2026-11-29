@@ -1,12 +1,12 @@
 import type { Scene } from "@ishadow/shared";
 import type { FavoriteDto, SceneProgressDto, StatsDto } from "@ishadow/shared/api";
 import { motion } from "framer-motion";
-import { Clock, Flame, Play, Trophy, Zap } from "lucide-react";
-import type { ReactNode } from "react";
+import { Play } from "lucide-react";
 import { Link } from "react-router";
 import { ErrorState } from "@/components/ErrorState";
 import { PageMeta } from "@/components/PageMeta";
 import { SceneLibrary } from "@/components/progress/SceneLibrary";
+import { ShadowCore } from "@/components/progress/ShadowCore";
 import { StreakTracker } from "@/components/progress/StreakTracker";
 import { buttonVariants } from "@/components/ui/button";
 import { useAsync } from "@/hooks/useAsync";
@@ -71,35 +71,9 @@ function ProgressBody({
   favorites: FavoriteDto[];
   scenes: Map<string, Scene>;
 }) {
-  const rows = progress
-    .filter((p) => scenes.has(p.sceneId))
-    .sort((a, b) => (b.lastPracticedAt ?? "").localeCompare(a.lastPracticedAt ?? ""));
-
   return (
     <>
-      <section aria-label="Totals" className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
-        <Stat
-          icon={<Flame />}
-          label="Current streak"
-          value={stats.currentStreak}
-          unit={plural(stats.currentStreak, "day")}
-          hint={stats.currentStreak > 0 ? "Keep it going today" : "Practice today to start one"}
-          accent
-        />
-        <Stat icon={<Zap />} label="Longest streak" value={stats.longestStreak} unit={plural(stats.longestStreak, "day")} hint="Your personal best" />
-        <Stat
-          icon={<Clock />}
-          label="Time practiced"
-          {...splitMinutes(stats.totalMinutes)}
-          hint={`Across ${stats.sessionsCount} ${plural(stats.sessionsCount, "session")}`}
-        />
-        <Stat
-          icon={<Trophy />}
-          label="Scenes completed"
-          value={stats.scenesCompleted}
-          hint={`Of ${rows.length} ${plural(rows.length, "scene")} practiced`}
-        />
-      </section>
+      <ShadowCore stats={stats} progress={progress} scenes={scenes} />
 
       <StreakTracker stats={stats} />
 
@@ -107,25 +81,6 @@ function ProgressBody({
 
       <SceneLibrary progress={progress} favorites={favorites} scenes={scenes} />
     </>
-  );
-}
-
-function Stat({ icon, label, value, unit, hint, accent }: { icon: ReactNode; label: string; value: number | string; unit?: string; hint?: string; accent?: boolean }) {
-  return (
-    <div className={cn("glass-card relative overflow-hidden rounded-2xl p-4 sm:p-5", accent && "border-ember-500/25")}>
-      {accent && <div aria-hidden className="pointer-events-none absolute -right-10 -top-10 size-32 rounded-full bg-ember-500/15 blur-2xl" />}
-      <div className="relative flex items-start justify-between gap-3">
-        <p className="text-xs font-medium uppercase tracking-wide text-steel-400">{label}</p>
-        <span className={cn("grid size-8 shrink-0 place-items-center rounded-lg [&_svg]:size-4", accent ? "bg-ember-500/20 text-ember-400" : "bg-white/[0.05] text-steel-300")}>
-          {icon}
-        </span>
-      </div>
-      <p className="relative mt-3 flex items-baseline gap-1.5">
-        <span className="text-3xl font-semibold tabular-nums tracking-tight text-steel-50 sm:text-4xl">{value}</span>
-        {unit && <span className="text-sm text-steel-400">{unit}</span>}
-      </p>
-      {hint && <p className="relative mt-1 truncate text-xs text-steel-500">{hint}</p>}
-    </div>
   );
 }
 
@@ -215,11 +170,7 @@ function ActivityChart({ days }: { days: StatsDto["days"] }) {
 function ProgressSkeleton() {
   return (
     <div className="space-y-6" aria-busy="true" aria-label="Loading progress">
-      <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
-        {Array.from({ length: 4 }, (_, i) => (
-          <div key={i} className="skeleton h-[124px] rounded-2xl" />
-        ))}
-      </div>
+      <div className="skeleton h-[560px] rounded-2xl lg:h-[480px]" />
       <div className="skeleton h-72 rounded-2xl" />
       <div className="skeleton h-64 rounded-2xl" />
     </div>
@@ -234,12 +185,6 @@ function plural(n: number, word: string) {
 
 function formatMinutes(m: number) {
   return m < 60 ? `${m} min` : `${Math.floor(m / 60)} h ${m % 60} min`;
-}
-
-function splitMinutes(m: number): { value: string; unit: string } {
-  if (m < 60) return { value: String(m), unit: "min" };
-  const h = m / 60;
-  return { value: h >= 10 ? String(Math.round(h)) : h.toFixed(1).replace(/\.0$/, ""), unit: "hours" };
 }
 
 function summary(stats: StatsDto, scenes: number) {
