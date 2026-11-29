@@ -465,7 +465,7 @@ function ProfileCard({ collapsed }: { collapsed: boolean }) {
           open && "bg-white/[0.06]",
         )}
       >
-        <UserAvatar imageUrl={user.avatarUrl || user.image} identifier={user.id} name={name} size={40} />
+        <UserAvatar imageUrl={user.avatarUrl} fallbackImageUrl={user.image} identifier={user.id} name={name} size={40} />
         {!collapsed && (
           <>
             <span className="min-w-0 flex-1">
@@ -498,7 +498,7 @@ function ProfileCard({ collapsed }: { collapsed: boolean }) {
             )}
           >
             <div className="flex items-center gap-3 border-b border-white/[0.06] px-2.5 pb-3 pt-2">
-              <UserAvatar imageUrl={user.avatarUrl || user.image} identifier={user.id} name={name} size={40} />
+              <UserAvatar imageUrl={user.avatarUrl} fallbackImageUrl={user.image} identifier={user.id} name={name} size={40} />
               <div className="min-w-0">
                 <p className="truncate text-[15px] font-semibold text-steel-50">{name}</p>
                 <p className="truncate text-sm text-steel-400">{user.email}</p>
@@ -564,7 +564,7 @@ function BottomTabs() {
       label: isSignedIn ? "Profile" : "Sign in",
       icon:
         isSignedIn && user ? (
-          <UserAvatar imageUrl={user.avatarUrl || user.image} identifier={user.id} name={user.displayName || user.name} size={24} />
+          <UserAvatar imageUrl={user.avatarUrl} fallbackImageUrl={user.image} identifier={user.id} name={user.displayName || user.name} size={24} />
         ) : (
           <User className="size-[22px]" aria-hidden />
         ),

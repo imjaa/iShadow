@@ -4,25 +4,28 @@ import { cn } from "@/lib/utils";
 /** Generated gradient avatar, unique per identifier. */
 export const fallbackAvatarUrl = (identifier: string) => `https://avatar.vercel.sh/${encodeURIComponent(identifier)}`;
 
-type Stage = "photo" | "generated" | "initials";
-
 /**
- * Round user avatar with a three-step fallback, each step tried once (no error loops):
- * 1. `imageUrl` (the uploaded or Google profile photo), if there is one;
+ * Round user avatar with a prioritized fallback chain (each step tried once):
+ * 1. `imageUrl` (custom uploaded profile photo), if set;
  * 2. a generated gradient from avatar.vercel.sh, seeded by `identifier`;
- * 3. the user's initials on an ember gradient (when offline or that service fails).
+ * 3. `fallbackImageUrl` (e.g. Google profile photo), if avatar.vercel.sh fails;
+ * 4. the user's initials on an ember gradient (when offline or all images fail).
  *
  * Pass the user's id as `identifier`, not their email: it's sent to a third party in the URL.
  */
 export function UserAvatar({
   imageUrl,
+  fallbackImageUrl,
   identifier,
   name,
   alt = "",
   size = 40,
   className,
 }: {
+  /** Custom uploaded profile photo URL. */
   imageUrl?: string | null;
+  /** Secondary photo URL (e.g. OAuth/Google photo), used if the generated avatar fails. */
+  fallbackImageUrl?: string | null;
   /** Seeds the generated avatar. Use the user id. */
   identifier?: string | null;
   /** Used for the initials fallback. */
@@ -33,15 +36,16 @@ export function UserAvatar({
   className?: string;
 }) {
   const seed = identifier || "user";
-  const first: Stage = imageUrl ? "photo" : "generated";
-  const [stage, setStage] = useState<Stage>(first);
+  const candidates = [imageUrl, fallbackAvatarUrl(seed), fallbackImageUrl].filter((u): u is string => !!u);
+  const [index, setIndex] = useState(0);
 
   // A new photo (e.g. just uploaded) or a different user starts over from the top.
-  useEffect(() => setStage(first), [first, imageUrl, seed]);
+  useEffect(() => setIndex(0), [imageUrl, fallbackImageUrl, seed]);
 
   const box = { width: size, height: size };
+  const src = candidates[index];
 
-  if (stage === "initials") {
+  if (!src) {
     const initials = (name ?? "")
       .split(/\s+/)
       .map((p) => p[0])
@@ -63,8 +67,8 @@ export function UserAvatar({
 
   return (
     <img
-      key={stage}
-      src={stage === "photo" ? imageUrl! : fallbackAvatarUrl(seed)}
+      key={src}
+      src={src}
       alt={alt}
       width={size}
       height={size}
@@ -72,7 +76,7 @@ export function UserAvatar({
       loading="lazy"
       decoding="async"
       referrerPolicy="no-referrer"
-      onError={() => setStage((s) => (s === "photo" ? "generated" : "initials"))}
+      onError={() => setIndex((i) => i + 1)}
       className={cn("shrink-0 rounded-full bg-slate object-cover", className)}
     />
   );

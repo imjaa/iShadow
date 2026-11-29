@@ -40,6 +40,7 @@ export interface MeDto {
   username: string | null;
   displayName: string | null;
   avatarUrl: string | null;
+  image: string | null;
   nativeLanguage: string | null;
   englishLevel: EnglishLevel | null;
   role: "user" | "admin";

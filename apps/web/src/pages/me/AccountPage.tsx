@@ -118,7 +118,7 @@ function ProfileSection({ me, onSaved }: { me: MeDto; onSaved: () => void }) {
     <Section title="Profile">
       <div className="mb-6 flex items-center gap-4">
         <div className="relative">
-          <UserAvatar imageUrl={avatar} identifier={me.id} name={me.displayName || me.name} alt={`${me.displayName || me.name}'s profile picture`} size={80} />
+          <UserAvatar imageUrl={avatar} fallbackImageUrl={me.image} identifier={me.id} name={me.displayName || me.name} alt={`${me.displayName || me.name}'s profile picture`} size={80} />
           {uploading !== null && (
             <span className="absolute inset-0 grid place-items-center rounded-full bg-void/70 text-xs font-semibold text-steel-50">{Math.round(uploading * 100)}%</span>
           )}
