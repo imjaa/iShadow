@@ -149,15 +149,14 @@ function Core({ stats, completed, practiced }: { stats: StatsDto; completed: num
             animate={{ strokeDashoffset: circ * (1 - share) }}
             transition={{ duration: 1.2, ease: EASE, delay: 0.2 }}
           />
-          <circle cx={C} cy={C} r={R - 14} fill="none" stroke="rgba(255,255,255,0.04)" />
         </svg>
 
         <div className="absolute inset-0 flex flex-col items-center justify-center text-center">
           <p className="flex items-baseline">
-            <span className="font-display text-6xl leading-none tracking-display text-steel-50">{active}</span>
+            <span className="font-display text-[52px] leading-none tracking-display text-steel-50">{active}</span>
             <span className="ml-1 font-mono text-sm text-steel-500">/30</span>
           </p>
-          <Label className="mt-1.5 text-steel-400">Days trained</Label>
+          <Label className="mt-1.5 whitespace-nowrap text-[10px] tracking-[0.14em] text-steel-400">Days trained</Label>
         </div>
       </div>
 
@@ -346,7 +345,7 @@ function Collection({ completed, scenes, stats }: { completed: SceneProgressDto[
         <div className="flex items-center justify-between">
           <Label>Collected scenes · {completed.length}</Label>
         </div>
-        <ul className="scrollbar-thin -mx-1 mt-3 flex gap-3 overflow-x-auto px-1 pb-1">
+        <ul className="scrollbar-thin -mx-1 mt-2 flex gap-3 overflow-x-auto px-1 pb-1 pt-1">
           {frames.map((p) => {
             const scene = scenes.get(p.sceneId)!;
             return (

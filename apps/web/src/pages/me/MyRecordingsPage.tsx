@@ -1,6 +1,6 @@
 import type { RecordingDto } from "@ishadow/shared/api";
 import { formatTime } from "@ishadow/shared";
-import { AlertTriangle, Download, Film, Loader2, RotateCcw, Trash2 } from "lucide-react";
+import { AlertTriangle, Download, Film, Loader2, Play, RotateCcw, Trash2 } from "lucide-react";
 import { useEffect, useState } from "react";
 import { Link } from "react-router";
 import { ErrorState } from "@/components/ErrorState";
@@ -29,7 +29,13 @@ function RecordingsComingSoon() {
         <p className="mt-2 max-w-lg text-steel-300">Your saved duets will live here, ready to download and share.</p>
         <div className="mt-8 sm:mt-10">
           <RecordingComingSoon>
-            <Link to="/scenes" className={cn(buttonVariants({ size: "lg" }))}>
+            <Link
+              to="/scenes"
+              className="btn-primary group h-12 px-7 text-[15px] hover:-translate-y-0.5 motion-reduce:hover:translate-y-0"
+            >
+              <span className="grid size-6 place-items-center rounded-full bg-void/15">
+                <Play className="size-3.5 fill-current" aria-hidden />
+              </span>
               Practice a scene
             </Link>
           </RecordingComingSoon>
