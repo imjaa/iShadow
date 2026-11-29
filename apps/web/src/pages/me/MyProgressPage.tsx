@@ -6,6 +6,7 @@ import { Link } from "react-router";
 import { ErrorState } from "@/components/ErrorState";
 import { PageMeta } from "@/components/PageMeta";
 import { SceneLibrary } from "@/components/progress/SceneLibrary";
+import { EnergyWaveform } from "@/components/progress/EnergyWaveform";
 import { ShadowCore } from "@/components/progress/ShadowCore";
 import { StreakTracker } from "@/components/progress/StreakTracker";
 import { buttonVariants } from "@/components/ui/button";
@@ -75,95 +76,12 @@ function ProgressBody({
     <>
       <ShadowCore stats={stats} progress={progress} scenes={scenes} />
 
-      <StreakTracker stats={stats} />
+      <EnergyWaveform days={stats.days} />
 
-      <ActivityChart days={stats.days} />
+      <StreakTracker stats={stats} />
 
       <SceneLibrary progress={progress} favorites={favorites} scenes={scenes} />
     </>
-  );
-}
-
-/** Minutes per day, last 30 days: a single-series bar chart with a hover tooltip. */
-function ActivityChart({ days }: { days: StatsDto["days"] }) {
-  const total = days.reduce((s, d) => s + d.minutes, 0);
-  const active = days.filter((d) => d.minutes > 0).length;
-  const top = niceMax(Math.max(...days.map((d) => d.minutes), 0));
-  const ticks = [top, top / 2, 0];
-  const labelAt = new Set([0, Math.floor(days.length / 2), days.length - 1]);
-
-  return (
-    <section aria-labelledby="activity-heading" className="glass-card rounded-2xl p-5 sm:p-6">
-      <div className="flex flex-wrap items-end justify-between gap-4">
-        <div>
-          <h2 id="activity-heading" className="text-lg font-semibold text-steel-50">
-            Practice activity
-          </h2>
-          <p className="text-sm text-steel-400">Minutes per day · last 30 days</p>
-        </div>
-        <dl className="flex gap-6 text-right">
-          <div>
-            <dt className="text-xs text-steel-500">Total</dt>
-            <dd className="text-lg font-semibold tabular-nums text-steel-50">{formatMinutes(total)}</dd>
-          </div>
-          <div>
-            <dt className="text-xs text-steel-500">Active days</dt>
-            <dd className="text-lg font-semibold tabular-nums text-steel-50">
-              {active}
-              <span className="text-sm font-normal text-steel-500">/{days.length}</span>
-            </dd>
-          </div>
-        </dl>
-      </div>
-
-      <div className="relative mt-6 pl-8">
-        {/* Recessive grid with y labels */}
-        <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-40">
-          {ticks.map((t) => (
-            <div key={t} className="absolute inset-x-0 flex -translate-y-1/2 items-center gap-2" style={{ top: `${(1 - t / top) * 100}%` }}>
-              <span className="w-6 text-right text-[10px] tabular-nums text-steel-500">{t}</span>
-              <span className={cn("h-px flex-1", t === 0 ? "bg-white/[0.12]" : "border-t border-dashed border-white/[0.06]")} />
-            </div>
-          ))}
-        </div>
-
-        <div className="relative flex h-40 items-end" role="img" aria-label={`Minutes practiced per day over the last 30 days: ${total} minutes on ${active} days`}>
-          {days.map((d, i) => {
-            const today = i === days.length - 1;
-            return (
-              <div key={d.date} className="group relative flex h-full flex-1 cursor-default items-end justify-center">
-                <span className="absolute inset-0 rounded-md group-hover:bg-white/[0.03]" />
-                {d.minutes > 0 && (
-                  <span
-                    className={cn(
-                      "relative w-[min(14px,70%)] rounded-t-[4px] transition-colors duration-fast",
-                      today ? "bg-ember-400" : "bg-ember-500/80 group-hover:bg-ember-400",
-                    )}
-                    style={{ height: `${Math.max(3, (d.minutes / top) * 100)}%` }}
-                  />
-                )}
-                <span className="glass pointer-events-none absolute bottom-full z-10 mb-2 hidden whitespace-nowrap rounded-md px-2 py-1 text-xs text-steel-200 group-hover:block">
-                  <span className="text-steel-400">{shortDate(d.date)}</span> · <span className="font-medium text-steel-50">{d.minutes} min</span>
-                </span>
-              </div>
-            );
-          })}
-        </div>
-
-        <div aria-hidden className="mt-2 flex text-[10px] text-steel-500">
-          {days.map((d, i) => (
-            <span key={d.date} className="relative flex-1">
-              {labelAt.has(i) && (
-                <span className={cn("absolute whitespace-nowrap", i === 0 ? "left-0" : i === days.length - 1 ? "right-0" : "left-1/2 -translate-x-1/2")}>
-                  {i === days.length - 1 ? "Today" : shortDate(d.date)}
-                </span>
-              )}
-            </span>
-          ))}
-        </div>
-      </div>
-      {total === 0 && <p className="mt-6 text-center text-sm text-steel-400">No practice in the last 30 days yet. Your bars will show up here.</p>}
-    </section>
   );
 }
 
@@ -190,16 +108,4 @@ function formatMinutes(m: number) {
 function summary(stats: StatsDto, scenes: number) {
   if (stats.totalMinutes === 0) return "Your streaks, practice time and scenes will show up here after your first session.";
   return `${formatMinutes(stats.totalMinutes)} of shadowing across ${scenes} ${plural(scenes, "scene")}. Every line counts.`;
-}
-
-/** Round up to a friendly axis maximum (at least 10 minutes). */
-function niceMax(v: number) {
-  if (v <= 10) return 10;
-  const step = v <= 30 ? 10 : v <= 120 ? 30 : 60;
-  return Math.ceil(v / step) * step;
-}
-
-function shortDate(iso: string) {
-  const [y = 1970, m = 1, d = 1] = iso.split("-").map(Number);
-  return new Date(y, m - 1, d).toLocaleDateString(undefined, { month: "short", day: "numeric" });
 }

@@ -52,9 +52,10 @@ function ShortsIcon({ className }: { className?: string }) {
 }
 
 const PLATFORMS = [
-  { name: "TikTok", Icon: TikTokIcon, pos: "lg:left-[8%] lg:top-2 lg:-rotate-6", delay: 0 },
-  { name: "Instagram Reels", Icon: ReelsIcon, pos: "lg:right-[6%] lg:top-6 lg:rotate-[5deg]", delay: 0.8 },
-  { name: "YouTube Shorts", Icon: ShortsIcon, pos: "lg:bottom-1 lg:left-[16%] lg:rotate-[3deg]", delay: 1.6 },
+  // `pos`: around the page panel; `compactPos`: around the modal panel.
+  { name: "TikTok", Icon: TikTokIcon, pos: "lg:left-[8%] lg:top-2 lg:-rotate-6", compactPos: "lg:left-[8%] lg:top-2 lg:-rotate-6", delay: 0 },
+  { name: "Instagram Reels", Icon: ReelsIcon, pos: "lg:right-[6%] lg:top-6 lg:rotate-[5deg]", compactPos: "lg:right-[6%] lg:top-6 lg:rotate-[5deg]", delay: 0.8 },
+  { name: "YouTube Shorts", Icon: ShortsIcon, pos: "lg:bottom-1 lg:left-[16%] lg:rotate-[3deg]", compactPos: "lg:bottom-1 lg:left-[16%] lg:rotate-[3deg]", delay: 1.6 },
 ] as const;
 
 /** Export destination: a small glass capsule orbiting the core (floats on large screens). */
@@ -242,9 +243,14 @@ export function RecordingComingSoon({
   return (
     <div className={cn("relative mx-auto max-w-5xl", compact ? "lg:px-10 lg:py-16" : "lg:px-16 lg:py-16")}>
       {/* ambient glow + slowly turning energy ring behind the panel */}
-      <div aria-hidden className="pointer-events-none absolute inset-0 grid place-items-center overflow-hidden">
-        <div className="absolute size-[30rem] rounded-full bg-ember-500/[0.08] blur-3xl" />
-        <svg viewBox="0 0 400 400" className="soon-ring absolute hidden size-[40rem] max-w-none md:block">
+      {/* Not clipped, so the ring's top and bottom arcs show in full above and below the
+          panel. Its width never exceeds the container (no sideways scroll). The modal skips it. */}
+      <div aria-hidden className="pointer-events-none absolute inset-0 grid place-items-center">
+        <div className="absolute size-[30rem] max-w-full rounded-full bg-ember-500/[0.08] blur-3xl" />
+        <svg
+          viewBox="0 0 400 400"
+          className={cn("soon-ring absolute aspect-square w-[min(35rem,calc((100%-2rem)*0.65))] max-w-none", compact ? "hidden" : "hidden lg:block")}
+        >
           <circle cx="200" cy="200" r="198" fill="none" stroke="rgba(255,255,255,0.05)" />
           <circle cx="200" cy="200" r="180" fill="none" stroke="rgba(255,138,31,0.22)" strokeDasharray="2 10" />
           <circle cx="200" cy="200" r="160" fill="none" stroke="rgba(255,138,31,0.35)" strokeWidth="1.2" strokeDasharray="120 880" strokeLinecap="round" />
@@ -255,7 +261,7 @@ export function RecordingComingSoon({
       </SoonCard>
       <ul aria-label="Export destinations" className="relative mt-5 flex flex-wrap justify-center gap-2.5 lg:static lg:mt-0">
         {PLATFORMS.map((p) => (
-          <PlatformChip key={p.name} {...p} className={p.pos} />
+          <PlatformChip key={p.name} {...p} className={compact ? p.compactPos : p.pos} />
         ))}
       </ul>
     </div>
