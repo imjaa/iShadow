@@ -83,12 +83,6 @@
     );
   }
 
-  /* ---- Account menu: slow-turning avatar ring ---- */
-  .avatar-ring { animation: soon-spin 8s linear infinite; }
-  @media (prefers-reduced-motion: reduce) {
-    .avatar-ring { animation: none; }
-  }
-
   /* ---- Progress: energy waveform pulse (a short bright dash travelling the line) ---- */
   .energy-pulse {
     stroke-dasharray: 6 94;

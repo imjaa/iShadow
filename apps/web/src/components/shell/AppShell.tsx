@@ -383,6 +383,10 @@ function MenuRow({ icon, label, hint, danger = false }: { icon: ReactNode; label
     </>
   );
 }
+/** Account menu row (signed in): label on the left, icon on the right, as in the reference. */
+const plainRow =
+  "group relative flex w-full items-center justify-between gap-3 px-4 py-2.5 text-left text-[15px] text-steel-200 transition-colors duration-fast hover:bg-white/[0.04] hover:text-steel-50 focus-visible:bg-white/[0.05] focus-visible:ring-inset focus-visible:ring-offset-0 [&_svg]:size-[18px] [&_svg]:shrink-0 [&_svg]:text-steel-400 [&_svg]:transition-colors hover:[&_svg]:text-ember-400";
+
 const menuRowCls =
   "group relative flex w-full items-center gap-3 rounded-xl px-2.5 py-2 text-left transition-[background-color,transform] duration-base hover:-translate-y-px hover:bg-white/[0.04] focus-visible:bg-white/[0.05] focus-visible:ring-offset-0 motion-reduce:hover:translate-y-0";
 
@@ -518,54 +522,43 @@ function ProfileCard({ collapsed }: { collapsed: boolean }) {
             {...MENU_MOTION}
             className={cn(
               MENU_PANEL,
+              "w-72 p-0",
               collapsed ? "bottom-0 left-full ml-3 origin-bottom-left" : "bottom-full left-[calc(100%-2.75rem)] mb-2 origin-bottom-left",
             )}
           >
-            {/* Identity card */}
-            <div className="relative overflow-hidden rounded-2xl border border-white/[0.05] bg-gradient-to-b from-white/[0.04] to-transparent p-3.5">
-              <div aria-hidden className="pointer-events-none absolute -right-10 -top-12 size-32 rounded-full bg-ember-500/[0.12] blur-2xl" />
-              <div aria-hidden className="absolute inset-x-6 top-0 h-px bg-gradient-to-r from-transparent via-ember-400/50 to-transparent" />
-              <div className="relative flex items-center gap-3.5">
-                <span className="relative shrink-0">
-                  {/* slow-turning gradient ring */}
-                  <span aria-hidden className="avatar-ring absolute -inset-[3px] rounded-full bg-[conic-gradient(from_0deg,theme(colors.ember.500),theme(colors.ember.300),transparent_55%,theme(colors.ember.600),theme(colors.ember.500))]" />
-                  <span aria-hidden className="absolute -inset-px rounded-full bg-night" />
-                  <UserAvatar imageUrl={user.avatarUrl} fallbackImageUrl={user.image} identifier={user.id} name={name} size={52} className="relative" />
-                  <span className="absolute bottom-0 right-0 size-3 rounded-full bg-ember-500 ring-[2.5px] ring-night" title="Signed in">
-                    <span className="sr-only">Signed in</span>
-                  </span>
-                </span>
-                <div className="min-w-0">
-                  <p className="truncate text-base font-semibold leading-tight text-steel-50">{name}</p>
-                  <p className="mt-0.5 truncate text-[13px] text-steel-400">{user.email}</p>
-                  {streak !== null && streak > 0 && (
-                    <p className="mt-1.5 inline-flex items-center gap-1 rounded-full bg-ember-500/10 px-2 py-0.5 font-mono text-[10px] uppercase tracking-[0.14em] text-ember-400">
-                      <Flame className="size-3" aria-hidden /> {streak} day streak
-                    </p>
-                  )}
-                </div>
+            {/* Header: who you are, with a shortcut to account settings */}
+            <div className="flex items-center gap-3 px-4 py-3.5">
+              <div className="min-w-0 flex-1">
+                <p className="truncate text-[15px] font-semibold text-steel-50">{name}</p>
+                <p className="mt-0.5 truncate text-sm text-steel-400">{user.email}</p>
               </div>
-            </div>
-
-            <div className="mt-1.5">
-              <Link to="/account" role="menuitem" className={menuRowCls}>
-                <MenuRow icon={<Settings />} label="Account Settings" hint="Profile & preferences" />
+              <Link
+                to="/account"
+                role="menuitem"
+                onClick={() => setOpen(false)}
+                aria-label="Account settings"
+                title="Account settings"
+                className="grid size-9 shrink-0 place-items-center rounded-lg text-steel-300 transition-colors hover:bg-white/[0.06] hover:text-ember-400"
+              >
+                <Settings className="size-5" aria-hidden />
               </Link>
             </div>
 
-            <div className="mx-2 my-1.5 h-px bg-white/[0.06]" aria-hidden />
+            <div className="h-px bg-white/[0.06]" aria-hidden />
 
-            <button
-              type="button"
-              role="menuitem"
-              className={cn(menuRowCls, "hover:bg-blood/[0.07] focus-visible:bg-blood/[0.08]")}
-              onClick={() => {
-                setOpen(false);
-                void signOutToLanding(navigate);
-              }}
-            >
-              <MenuRow icon={<LogOut />} label="Sign out" danger />
-            </button>
+            <div className="p-1.5">
+              <button
+                type="button"
+                role="menuitem"
+                className={cn(plainRow, "rounded-xl px-2.5 text-blood hover:bg-blood/[0.08] hover:text-blood focus-visible:bg-blood/[0.08] [&_svg]:text-blood/80 hover:[&_svg]:text-blood")}
+                onClick={() => {
+                  setOpen(false);
+                  void signOutToLanding(navigate);
+                }}
+              >
+                Log out <LogOut aria-hidden />
+              </button>
+            </div>
           </motion.div>
         )}
       </AnimatePresence>
