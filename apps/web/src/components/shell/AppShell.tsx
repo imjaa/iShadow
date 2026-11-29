@@ -20,7 +20,7 @@ import {
 import { type ReactNode, useEffect, useRef, useState } from "react";
 import { Link, useLocation, useMatch, useNavigate, useOutlet } from "react-router";
 import { motion as tokens } from "@ishadow/ui-tokens";
-import { Avatar } from "@/components/ui/avatar";
+import { UserAvatar } from "@/components/ui/user-avatar";
 import { Logo } from "@/components/Logo";
 import { useAsync } from "@/hooks/useAsync";
 import { useAuth } from "@/hooks/useAuth";
@@ -283,7 +283,7 @@ function LockBadge({ collapsed }: { collapsed: boolean }) {
 /* ───────────────────────────── profile card ───────────────────────────── */
 
 const guestItem =
-  "flex w-full items-center gap-2.5 rounded-md px-2.5 py-2 text-sm text-steel-200 transition-colors hover:bg-white/[0.06] hover:text-steel-50";
+  "flex w-full items-center gap-3 rounded-lg px-2.5 py-2.5 text-[15px] text-steel-200 transition-colors hover:bg-white/[0.06] hover:text-steel-50";
 
 /** Slim "start free" strip at the top of app pages for signed-out visitors and guests. */
 function GuestBanner() {
@@ -338,6 +338,10 @@ function SuggestButton({ collapsed }: { collapsed: boolean }) {
     </Link>
   );
 }
+
+/** Profile / guest menu: pops out to the right of the sidebar, anchored at the card's "⋯" end. */
+const MENU_PANEL =
+  "absolute z-dropdown w-72 origin-bottom-left rounded-[21px] border border-white/[0.08] bg-iron/80 p-2 shadow-raised backdrop-blur-xl";
 
 function ProfileCard({ collapsed }: { collapsed: boolean }) {
   const { user, isPending, isSignedIn } = useAuth();
@@ -418,8 +422,8 @@ function ProfileCard({ collapsed }: { collapsed: boolean }) {
               }}
               exit={{ opacity: 0, y: 4, transition: { duration: 0.12 } }}
               className={cn(
-                "absolute bottom-full z-dropdown mb-2 w-60 origin-bottom-left rounded-xl border border-white/[0.08] bg-iron/95 p-1.5 shadow-raised backdrop-blur-xl",
-                collapsed ? "left-0" : "inset-x-0 w-auto",
+                MENU_PANEL,
+                collapsed ? "bottom-0 left-full ml-3" : "bottom-full left-[calc(100%-2.75rem)] mb-2",
               )}
             >
               <p className="px-2.5 pb-2 pt-1.5 text-xs text-steel-400">
@@ -445,7 +449,7 @@ function ProfileCard({ collapsed }: { collapsed: boolean }) {
   const name = user.displayName || user.name;
   const streak = stats.status === "success" && stats.data ? stats.data.currentStreak : null;
   const item =
-    "flex w-full items-center gap-2.5 rounded-md px-2.5 py-2 text-sm text-steel-200 transition-colors hover:bg-white/[0.06] hover:text-steel-50";
+    "flex w-full items-center gap-3 rounded-lg px-2.5 py-2.5 text-[15px] text-steel-200 transition-colors hover:bg-white/[0.06] hover:text-steel-50";
 
   return (
     <div ref={ref} className="relative">
@@ -461,11 +465,7 @@ function ProfileCard({ collapsed }: { collapsed: boolean }) {
           open && "bg-white/[0.06]",
         )}
       >
-        <Avatar
-          name={name}
-          src={user.avatarUrl || user.image}
-          className="size-10 shrink-0 text-sm"
-        />
+        <UserAvatar imageUrl={user.avatarUrl || user.image} identifier={user.id} name={name} size={40} />
         {!collapsed && (
           <>
             <span className="min-w-0 flex-1">
@@ -493,23 +493,27 @@ function ProfileCard({ collapsed }: { collapsed: boolean }) {
             }}
             exit={{ opacity: 0, y: 4, transition: { duration: 0.12 } }}
             className={cn(
-              "absolute bottom-full z-dropdown mb-2 w-60 origin-bottom-left rounded-xl border border-white/[0.08] bg-iron/95 p-1.5 shadow-raised backdrop-blur-xl",
-              collapsed ? "left-0" : "inset-x-0 w-auto",
+              MENU_PANEL,
+              collapsed ? "bottom-0 left-full ml-3" : "bottom-full left-[calc(100%-2.75rem)] mb-2",
             )}
           >
-            <div className="border-b border-white/[0.06] px-2.5 pb-2.5 pt-1.5">
-              <p className="truncate text-sm font-semibold text-steel-50">{name}</p>
-              <p className="truncate text-xs text-steel-400">{user.email}</p>
+            <div className="flex items-center gap-3 border-b border-white/[0.06] px-2.5 pb-3 pt-2">
+              <UserAvatar imageUrl={user.avatarUrl || user.image} identifier={user.id} name={name} size={40} />
+              <div className="min-w-0">
+                <p className="truncate text-[15px] font-semibold text-steel-50">{name}</p>
+                <p className="truncate text-sm text-steel-400">{user.email}</p>
+              </div>
             </div>
             <div className="py-1">
               <Link to="/account" role="menuitem" className={item}>
                 <Settings className="size-4" aria-hidden /> Account
               </Link>
             </div>
+            <div className="my-1 border-t border-white/[0.06]" />
             <button
               type="button"
               role="menuitem"
-              className={cn(item, "border-t border-white/[0.06] pt-2.5")}
+              className={cn(item, "text-blood hover:bg-blood/10 hover:text-blood")}
               onClick={() => {
                 setOpen(false);
                 void signOutToLanding(navigate);
@@ -560,11 +564,7 @@ function BottomTabs() {
       label: isSignedIn ? "Profile" : "Sign in",
       icon:
         isSignedIn && user ? (
-          <Avatar
-            name={user.displayName || user.name}
-            src={user.avatarUrl || user.image}
-            className="size-6 text-xs"
-          />
+          <UserAvatar imageUrl={user.avatarUrl || user.image} identifier={user.id} name={user.displayName || user.name} size={24} />
         ) : (
           <User className="size-[22px]" aria-hidden />
         ),

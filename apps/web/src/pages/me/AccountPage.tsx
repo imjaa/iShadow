@@ -6,7 +6,7 @@ import { Controller, useForm } from "react-hook-form";
 import { useNavigate } from "react-router";
 import { z } from "zod";
 import { useEmailPasswordEnabled } from "@/components/auth/AuthMethods";
-import { Avatar } from "@/components/ui/avatar";
+import { UserAvatar } from "@/components/ui/user-avatar";
 import { ErrorState } from "@/components/ErrorState";
 import { PageMeta } from "@/components/PageMeta";
 import { Button } from "@/components/ui/button";
@@ -118,7 +118,7 @@ function ProfileSection({ me, onSaved }: { me: MeDto; onSaved: () => void }) {
     <Section title="Profile">
       <div className="mb-6 flex items-center gap-4">
         <div className="relative">
-          <Avatar name={me.displayName || me.name} src={avatar} className="size-20 text-2xl" />
+          <UserAvatar imageUrl={avatar} identifier={me.id} name={me.displayName || me.name} alt={`${me.displayName || me.name}'s profile picture`} size={80} />
           {uploading !== null && (
             <span className="absolute inset-0 grid place-items-center rounded-full bg-void/70 text-xs font-semibold text-steel-50">{Math.round(uploading * 100)}%</span>
           )}

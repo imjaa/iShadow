@@ -1,13 +1,13 @@
 import type { Scene } from "@ishadow/shared";
-import type { SceneProgressDto, StatsDto } from "@ishadow/shared/api";
+import type { FavoriteDto, SceneProgressDto, StatsDto } from "@ishadow/shared/api";
 import { motion } from "framer-motion";
-import { CheckCircle2, ChevronRight, Clock, Flame, Play, Trophy, Zap } from "lucide-react";
+import { Clock, Flame, Play, Trophy, Zap } from "lucide-react";
 import type { ReactNode } from "react";
 import { Link } from "react-router";
 import { ErrorState } from "@/components/ErrorState";
 import { PageMeta } from "@/components/PageMeta";
+import { SceneLibrary } from "@/components/progress/SceneLibrary";
 import { StreakTracker } from "@/components/progress/StreakTracker";
-import { DifficultyBadge } from "@/components/ui/badge";
 import { buttonVariants } from "@/components/ui/button";
 import { useAsync } from "@/hooks/useAsync";
 import { useLastScene } from "@/hooks/useLastScene";
@@ -18,8 +18,13 @@ const EASE = [0.16, 1, 0.3, 1] as const;
 
 export function MyProgressPage() {
   const data = useAsync(async (signal) => {
-    const [stats, progress, scenes] = await Promise.all([api.stats(signal), api.listProgress(signal), api.listScenes(signal)]);
-    return { stats, progress, scenes: new Map<string, Scene>(scenes.map((s) => [s.id, s])) };
+    const [stats, progress, scenes, favorites] = await Promise.all([
+      api.stats(signal),
+      api.listProgress(signal),
+      api.listScenes(signal),
+      api.favorites(signal),
+    ]);
+    return { stats, progress, favorites, scenes: new Map<string, Scene>(scenes.map((s) => [s.id, s])) };
   }, []);
   const { last } = useLastScene();
 
@@ -55,7 +60,17 @@ export function MyProgressPage() {
   );
 }
 
-function ProgressBody({ stats, progress, scenes }: { stats: StatsDto; progress: SceneProgressDto[]; scenes: Map<string, Scene> }) {
+function ProgressBody({
+  stats,
+  progress,
+  favorites,
+  scenes,
+}: {
+  stats: StatsDto;
+  progress: SceneProgressDto[];
+  favorites: FavoriteDto[];
+  scenes: Map<string, Scene>;
+}) {
   const rows = progress
     .filter((p) => scenes.has(p.sceneId))
     .sort((a, b) => (b.lastPracticedAt ?? "").localeCompare(a.lastPracticedAt ?? ""));
@@ -90,90 +105,8 @@ function ProgressBody({ stats, progress, scenes }: { stats: StatsDto; progress: 
 
       <ActivityChart days={stats.days} />
 
-      <section aria-labelledby="practiced-heading" className="glass-card overflow-hidden rounded-2xl">
-        <div className="flex items-baseline justify-between gap-4 px-5 pb-3 pt-5 sm:px-6">
-          <h2 id="practiced-heading" className="text-lg font-semibold text-steel-50">
-            Scenes you've practiced
-          </h2>
-          {rows.length > 0 && <span className="text-sm text-steel-400">{rows.length} total</span>}
-        </div>
-
-        {rows.length === 0 ? (
-          <div className="px-5 pb-8 pt-2 sm:px-6">
-            <p className="text-steel-300">Nothing yet. Pick a scene and shadow your first line.</p>
-            <Link to="/scenes" className={cn(buttonVariants({ variant: "secondary" }), "mt-4")}>
-              Browse scenes
-            </Link>
-          </div>
-        ) : (
-          <>
-            <div
-              aria-hidden
-              className="hidden grid-cols-[minmax(0,1fr)_110px_110px_120px_20px] gap-4 border-y border-white/[0.06] bg-white/[0.02] px-6 py-2 text-[11px] font-semibold uppercase tracking-wide text-steel-500 md:grid"
-            >
-              <span>Scene</span>
-              <span className="text-right">Lines</span>
-              <span className="text-right">Completed</span>
-              <span className="text-right">Last practiced</span>
-              <span />
-            </div>
-            <ul className="divide-y divide-white/[0.06] border-t border-white/[0.06] md:border-t-0">
-              {rows.map((p) => (
-                <SceneRow key={p.sceneId} p={p} scene={scenes.get(p.sceneId)!} />
-              ))}
-            </ul>
-          </>
-        )}
-      </section>
+      <SceneLibrary progress={progress} favorites={favorites} scenes={scenes} />
     </>
-  );
-}
-
-function SceneRow({ p, scene }: { p: SceneProgressDto; scene: Scene }) {
-  const done = p.timesCompleted > 0;
-  return (
-    <li>
-      <Link
-        to={`/scene/${scene.slug}`}
-        className="group grid grid-cols-[auto_minmax(0,1fr)_20px] items-center gap-4 px-4 py-3 transition-colors duration-fast hover:bg-white/[0.03] focus-visible:bg-white/[0.04] sm:px-6 md:grid-cols-[minmax(0,1fr)_110px_110px_120px_20px]"
-      >
-        <div className="col-span-2 flex min-w-0 items-center gap-4 md:col-span-1">
-          <img
-            src={scene.posterUrl}
-            alt=""
-            loading="lazy"
-            className="aspect-video w-24 shrink-0 rounded-lg object-cover ring-1 ring-white/[0.08] sm:w-28"
-          />
-          <div className="min-w-0">
-            <p className="truncate font-medium text-steel-50">{scene.title}</p>
-            <p className="truncate text-sm text-steel-400">
-              {scene.character} · {scene.show}
-            </p>
-            <div className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1">
-              <DifficultyBadge difficulty={scene.difficulty} />
-              {/* Compact stats on small screens; columns take over from md. */}
-              <span className="text-xs text-steel-400 md:hidden">
-                {p.completedLines.length} lines · {relativeDay(p.lastPracticedAt)}
-              </span>
-            </div>
-          </div>
-        </div>
-
-        <span className="hidden text-right text-sm tabular-nums text-steel-200 md:block">{p.completedLines.length}</span>
-        <span className="hidden justify-end md:flex">
-          {done ? (
-            <span className="inline-flex items-center gap-1.5 text-sm text-moss">
-              <CheckCircle2 className="size-4" aria-hidden />
-              {p.timesCompleted}×
-            </span>
-          ) : (
-            <span className="text-sm text-steel-500">In progress</span>
-          )}
-        </span>
-        <span className="hidden text-right text-sm text-steel-300 md:block">{relativeDay(p.lastPracticedAt)}</span>
-        <ChevronRight className="size-5 text-steel-600 transition-transform duration-fast group-hover:translate-x-0.5 group-hover:text-steel-300" aria-hidden />
-      </Link>
-    </li>
   );
 }
 
@@ -324,15 +257,4 @@ function niceMax(v: number) {
 function shortDate(iso: string) {
   const [y = 1970, m = 1, d = 1] = iso.split("-").map(Number);
   return new Date(y, m - 1, d).toLocaleDateString(undefined, { month: "short", day: "numeric" });
-}
-
-function relativeDay(iso: string | null) {
-  if (!iso) return "Never";
-  const then = new Date(iso);
-  const start = (d: Date) => new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime();
-  const diff = Math.round((start(new Date()) - start(then)) / 86_400_000);
-  if (diff <= 0) return "Today";
-  if (diff === 1) return "Yesterday";
-  if (diff < 7) return `${diff} days ago`;
-  return then.toLocaleDateString(undefined, { month: "short", day: "numeric" });
 }
