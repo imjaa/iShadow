@@ -77,7 +77,7 @@ export function Segmented<T extends string | number>({
             {active && (
               <motion.span
                 layoutId={`seg-${id}`}
-                className="absolute inset-0 rounded-sm bg-steel-100"
+                className="absolute inset-0 rounded-sm bg-ember-500 shadow-[0_0_14px_-4px_theme(colors.ember.500/70%)]"
                 transition={{ type: "spring", ...tokens.spring }}
               />
             )}

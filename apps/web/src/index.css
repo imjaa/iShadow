@@ -83,6 +83,31 @@
     );
   }
 
+  /* ---- Progress: energy waveform pulse (a short bright dash travelling the line) ---- */
+  .energy-pulse {
+    stroke-dasharray: 6 94;
+    animation: energy-pulse 5s linear infinite;
+  }
+  @keyframes energy-pulse {
+    from { stroke-dashoffset: 100; }
+    to { stroke-dashoffset: 0; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .energy-pulse { animation: none; }
+  }
+
+  /* ---- Recording coming-soon core ---- */
+  .soon-ring { animation: soon-spin 90s linear infinite; }
+  .soon-wave > span { transform-origin: center; animation: soon-wave 2.6s ease-in-out infinite; }
+  @keyframes soon-spin { to { transform: rotate(360deg); } }
+  @keyframes soon-wave {
+    0%, 100% { transform: scaleY(0.55); }
+    50% { transform: scaleY(1); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .soon-ring, .soon-wave > span { animation: none; }
+  }
+
   .scrollbar-thin {
     scrollbar-width: thin;
     scrollbar-color: theme("colors.steel.700") transparent;

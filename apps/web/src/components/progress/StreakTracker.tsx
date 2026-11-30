@@ -96,9 +96,8 @@ export function StreakTracker({ stats }: { stats: StatsDto }) {
   return (
     <section
       aria-labelledby="streak-heading"
-      className="glass-card relative overflow-hidden rounded-2xl border-ember-500/35 p-5 shadow-[0_0_0_1px_theme(colors.ember.500/8%),0_20px_60px_-30px_theme(colors.ember.500/45%)] sm:p-6"
+      className="glass-card relative overflow-hidden rounded-2xl border-ember-500/35 p-5 sm:p-6"
     >
-      <div aria-hidden className="pointer-events-none absolute -left-20 -top-24 size-64 rounded-full bg-ember-500/10 blur-3xl" />
 
       <div className="relative flex flex-wrap items-start justify-between gap-4">
         <div className="flex items-start gap-3">
