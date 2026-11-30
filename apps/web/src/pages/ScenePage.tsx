@@ -17,7 +17,6 @@ import { ErrorState } from "@/components/ErrorState";
 import { LoopControls } from "@/components/LoopControls";
 import { PostSceneFeedback } from "@/components/scene/PostSceneFeedback";
 import { PageToolbar } from "@/components/shell/PageToolbar";
-import type { Shortcut } from "@/components/shell/ShortcutsPopover";
 import { PageMeta } from "@/components/PageMeta";
 import { SCENES_PATH } from "@/lib/routes";
 import { type DockRect, VideoPlayer } from "@/components/player/VideoPlayer";
@@ -128,7 +127,6 @@ function SceneView({ scene }: { scene: Scene }) {
       <PageToolbar
         back={isLocked ? { to: "/", label: "Back to home" } : { to: SCENES_PATH, label: "Back to scenes" }}
         crumbs={isLocked ? [{ label: "Demo" }, { label: scene.title }] : [{ label: "Scenes", to: SCENES_PATH }, { label: scene.title }]}
-        shortcuts={isLocked ? SCENE_SHORTCUTS.slice(0, 2) : SCENE_SHORTCUTS}
         actions={
           isLocked ? (
             <Link to={unlockTo} className={cn(buttonVariants(), "px-4")} title="Sign in to record a duet" aria-label="Record (sign in to unlock)">
@@ -287,10 +285,3 @@ function ScriptNav({ clock, cues, onPrev, onNext }: { clock: PlaybackClock; cues
     </div>
   );
 }
-
-const SCENE_SHORTCUTS: Shortcut[] = [
-  { keys: ["Space"], label: "Play / pause" },
-  { keys: ["←", "→"], label: "Previous / next line" },
-  { keys: ["L"], label: "Loop current line" },
-  { keys: ["R"], label: "Record duet" },
-];
