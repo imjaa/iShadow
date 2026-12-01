@@ -63,9 +63,6 @@ const EnvSchema = z
       ctx.addIssue({ code: "custom", path: ["GOOGLE_CLIENT_SECRET"], message: "set both GOOGLE_CLIENT_ID and GOOGLE_CLIENT_SECRET, or neither" });
     }
     if (env.NODE_ENV === "production") {
-      if (!env.RESEND_API_KEY && !env.SMTP_HOST) {
-        ctx.addIssue({ code: "custom", path: ["RESEND_API_KEY"], message: "production needs RESEND_API_KEY or SMTP_HOST to send emails" });
-      }
       for (const key of ["BETTER_AUTH_URL", "WEB_URL"] as const) {
         if (!env[key].startsWith("https://")) ctx.addIssue({ code: "custom", path: [key], message: "must be https in production" });
       }
@@ -80,6 +77,14 @@ export type Env = z.infer<typeof EnvSchema>;
 export function parseEnv(source: NodeJS.ProcessEnv = process.env): Env {
   // `KEY=` in a .env file means "not set".
   const cleaned = Object.fromEntries(Object.entries(source).filter(([, v]) => v !== undefined && v.trim() !== ""));
+  if (cleaned.VERCEL) {
+    const vercelHost = cleaned.VERCEL_PROJECT_PRODUCTION_URL ?? cleaned.VERCEL_URL;
+    if (vercelHost) {
+      const vercelUrl = `https://${vercelHost}`;
+      cleaned.BETTER_AUTH_URL ??= vercelUrl;
+      cleaned.WEB_URL ??= vercelUrl;
+    }
+  }
   const parsed = EnvSchema.safeParse(cleaned);
   if (!parsed.success) throw new Error(`Invalid environment:\n${z.prettifyError(parsed.error)}`);
   return parsed.data;
