@@ -277,5 +277,24 @@
       "long-sentences",
       "american-accent"
     ]
+  },
+  {
+    "id": "scn_killmonger_001",
+    "slug": "i-want-the-throne",
+    "title": "I Want the Throne (\"Hey, Auntie\")",
+    "character": "Erik Killmonger & T'Challa",
+    "show": "Black Panther",
+    "difficulty": "intermediate",
+    "durationSec": 213,
+    "video": "https://www.youtube.com/watch?v=4MVQXdtrEQM",
+    "poster": "https://i.ytimg.com/vi/4MVQXdtrEQM/maxresdefault.jpg",
+    "subtitles": "subtitles.vtt",
+    "tags": [
+      "dialogue",
+      "confrontation",
+      "dramatic-pauses",
+      "famous-quotes",
+      "american-accent"
+    ]
   }
 ]
