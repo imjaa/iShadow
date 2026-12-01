@@ -239,5 +239,24 @@
       "street-slang",
       "american-accent"
     ]
+  },
+  {
+    "id": "scn_denzel_001",
+    "slug": "great-minds-discuss-ideas",
+    "title": "Great Minds Discuss Ideas (\"AFI Tribute Speech\")",
+    "character": "Denzel Washington",
+    "show": "47th AFI Life Achievement Award",
+    "difficulty": "intermediate",
+    "durationSec": 233,
+    "video": "https://www.youtube.com/watch?v=aWrFppphs6w",
+    "poster": "https://i.ytimg.com/vi/aWrFppphs6w/maxresdefault.jpg",
+    "subtitles": "subtitles.vtt",
+    "tags": [
+      "monologue",
+      "speech",
+      "inspirational",
+      "dramatic-pauses",
+      "american-accent"
+    ]
   }
 ]
