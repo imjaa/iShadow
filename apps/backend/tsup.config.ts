@@ -13,5 +13,5 @@ export default defineConfig({
   platform: "node",
   clean: true,
   sourcemap: true,
-  noExternal: [/^@ishadow\//, "better-auth", /^@better-auth\//],
+  noExternal: [/.*/],
 });
