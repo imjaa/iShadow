@@ -258,5 +258,24 @@
       "dramatic-pauses",
       "american-accent"
     ]
+  },
+  {
+    "id": "scn_chadwick_001",
+    "slug": "no-black-panther-without-denzel",
+    "title": "There Is No Black Panther Without Denzel",
+    "character": "Chadwick Boseman",
+    "show": "47th AFI Life Achievement Award",
+    "difficulty": "advanced",
+    "durationSec": 162,
+    "video": "https://www.youtube.com/watch?v=LUoKRScpaVs",
+    "poster": "https://i.ytimg.com/vi/LUoKRScpaVs/maxresdefault.jpg",
+    "subtitles": "subtitles.vtt",
+    "tags": [
+      "monologue",
+      "speech",
+      "inspirational",
+      "long-sentences",
+      "american-accent"
+    ]
   }
 ]
