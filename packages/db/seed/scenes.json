@@ -220,5 +220,24 @@
       "american-accent",
       "dramatic-pauses"
     ]
+  },
+  {
+    "id": "scn_marcus_001",
+    "slug": "you-look-30",
+    "title": "You Look 30 (\"Meeting Reggie\")",
+    "character": "Marcus Burnett, Mike Lowrey & Reggie",
+    "show": "Bad Boys II",
+    "difficulty": "intermediate",
+    "durationSec": 160,
+    "video": "https://www.youtube.com/watch?v=nEf2ML7wkBE",
+    "poster": "https://i.ytimg.com/vi/nEf2ML7wkBE/maxresdefault.jpg",
+    "subtitles": "subtitles.vtt",
+    "tags": [
+      "comedy",
+      "dialogue",
+      "trio",
+      "street-slang",
+      "american-accent"
+    ]
   }
 ]
