@@ -7,7 +7,7 @@ const config = loadConfig(); // exits with a readable error if the env is invali
 const ctx = createContext(config);
 const app = createApp(ctx);
 
-if (!process.env.VERCEL) {
+async function startLocalServer() {
   const interrupted = await ctx.recordings.failInterrupted();
   if (interrupted) console.warn(`[backend] marked ${interrupted} interrupted recording(s) as FAILED`);
 
@@ -35,6 +35,10 @@ if (!process.env.VERCEL) {
   };
   process.on("SIGINT", shutdown);
   process.on("SIGTERM", shutdown);
+}
+
+if (!process.env.VERCEL) {
+  void startLocalServer();
 }
 
 export default app;

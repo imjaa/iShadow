@@ -6,10 +6,12 @@ import { defineConfig } from "tsup";
  */
 export default defineConfig({
   entry: ["src/index.ts"],
-  format: ["esm"],
+  format: ["cjs"],
+  outExtension: () => ({ js: ".cjs" }),
+  shims: true,
   target: "node20",
   platform: "node",
   clean: true,
   sourcemap: true,
-  noExternal: [/^@ishadow\//],
+  noExternal: [/^@ishadow\//, "better-auth", /^@better-auth\//],
 });
