@@ -24,10 +24,18 @@ export interface AppContext {
 
 export function createMailer(config: AppConfig): Mailer {
   if (config.RESEND_API_KEY) return new ResendMailer(config.RESEND_API_KEY, config.MAIL_FROM);
-  return new SmtpMailer(
-    { host: config.SMTP_HOST ?? "localhost", port: config.SMTP_PORT, secure: config.SMTP_SECURE, user: config.SMTP_USER, pass: config.SMTP_PASS },
-    config.MAIL_FROM,
-  );
+  if (config.SMTP_HOST) {
+    return new SmtpMailer(
+      { host: config.SMTP_HOST, port: config.SMTP_PORT, secure: config.SMTP_SECURE, user: config.SMTP_USER, pass: config.SMTP_PASS },
+      config.MAIL_FROM,
+    );
+  }
+  console.warn("[mailer] Neither RESEND_API_KEY nor SMTP_HOST is set; outgoing emails are disabled.");
+  return {
+    async send(m) {
+      console.warn(`[mailer] skipped sending "${m.subject}" to ${m.to} (no email provider configured)`);
+    },
+  };
 }
 
 /** Builds every service. Tests override infrastructure (prisma, storage, mailer). */
