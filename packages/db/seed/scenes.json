@@ -220,5 +220,81 @@
       "american-accent",
       "dramatic-pauses"
     ]
+  },
+  {
+    "id": "scn_marcus_001",
+    "slug": "you-look-30",
+    "title": "You Look 30 (\"Meeting Reggie\")",
+    "character": "Marcus Burnett, Mike Lowrey & Reggie",
+    "show": "Bad Boys II",
+    "difficulty": "intermediate",
+    "durationSec": 160,
+    "video": "https://www.youtube.com/watch?v=nEf2ML7wkBE",
+    "poster": "https://i.ytimg.com/vi/nEf2ML7wkBE/maxresdefault.jpg",
+    "subtitles": "subtitles.vtt",
+    "tags": [
+      "comedy",
+      "dialogue",
+      "trio",
+      "street-slang",
+      "american-accent"
+    ]
+  },
+  {
+    "id": "scn_denzel_001",
+    "slug": "great-minds-discuss-ideas",
+    "title": "Great Minds Discuss Ideas (\"AFI Tribute Speech\")",
+    "character": "Denzel Washington",
+    "show": "47th AFI Life Achievement Award",
+    "difficulty": "intermediate",
+    "durationSec": 233,
+    "video": "https://www.youtube.com/watch?v=aWrFppphs6w",
+    "poster": "https://i.ytimg.com/vi/aWrFppphs6w/maxresdefault.jpg",
+    "subtitles": "subtitles.vtt",
+    "tags": [
+      "monologue",
+      "speech",
+      "inspirational",
+      "dramatic-pauses",
+      "american-accent"
+    ]
+  },
+  {
+    "id": "scn_chadwick_001",
+    "slug": "no-black-panther-without-denzel",
+    "title": "There Is No Black Panther Without Denzel",
+    "character": "Chadwick Boseman",
+    "show": "47th AFI Life Achievement Award",
+    "difficulty": "advanced",
+    "durationSec": 162,
+    "video": "https://www.youtube.com/watch?v=LUoKRScpaVs",
+    "poster": "https://i.ytimg.com/vi/LUoKRScpaVs/maxresdefault.jpg",
+    "subtitles": "subtitles.vtt",
+    "tags": [
+      "monologue",
+      "speech",
+      "inspirational",
+      "long-sentences",
+      "american-accent"
+    ]
+  },
+  {
+    "id": "scn_killmonger_001",
+    "slug": "i-want-the-throne",
+    "title": "I Want the Throne (\"Hey, Auntie\")",
+    "character": "Erik Killmonger & T'Challa",
+    "show": "Black Panther",
+    "difficulty": "intermediate",
+    "durationSec": 213,
+    "video": "https://www.youtube.com/watch?v=4MVQXdtrEQM",
+    "poster": "https://i.ytimg.com/vi/4MVQXdtrEQM/maxresdefault.jpg",
+    "subtitles": "subtitles.vtt",
+    "tags": [
+      "dialogue",
+      "confrontation",
+      "dramatic-pauses",
+      "famous-quotes",
+      "american-accent"
+    ]
   }
 ]
