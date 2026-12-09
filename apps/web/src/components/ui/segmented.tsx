@@ -19,6 +19,7 @@ export function Segmented<T extends string | number>({
   options,
   className,
   size = "default",
+  pill = false,
   "aria-label": ariaLabel,
 }: {
   value: T;
@@ -26,6 +27,7 @@ export function Segmented<T extends string | number>({
   options: SegmentedOption<T>[];
   className?: string;
   size?: "sm" | "default";
+  pill?: boolean;
   "aria-label"?: string;
 }) {
   const id = useId();
@@ -52,7 +54,11 @@ export function Segmented<T extends string | number>({
       role="radiogroup"
       aria-label={ariaLabel}
       onKeyDown={onKeyDown}
-      className={cn("inline-flex rounded-md border border-glass bg-black/30 p-0.5", className)}
+      className={cn(
+        "inline-flex border border-white/[0.08] bg-void/70 shadow-[inset_0_1px_2px_rgba(0,0,0,0.45)]",
+        pill ? "rounded-full p-1" : "rounded-md p-0.5",
+        className,
+      )}
     >
       {options.map((o, i) => {
         const active = i === selected;
@@ -69,15 +75,19 @@ export function Segmented<T extends string | number>({
             title={o.title}
             onClick={() => onChange(o.value)}
             className={cn(
-              "relative rounded-sm font-medium tabular-nums transition-colors duration-fast focus-visible:ring-offset-0",
-              size === "sm" ? "h-7 px-2.5 text-xs" : "h-8 px-3 text-sm",
-              active ? "text-void" : "text-steel-300 hover:text-steel-50",
+              "relative font-medium tabular-nums transition-colors duration-fast focus-visible:ring-offset-0",
+              pill ? "rounded-full" : "rounded-sm",
+              size === "sm" ? "h-7 px-2.5 text-xs" : pill ? "h-8 px-3.5 text-[13px]" : "h-8 px-3 text-sm",
+              active ? "text-void font-semibold" : "text-steel-300 hover:text-steel-50",
             )}
           >
             {active && (
               <motion.span
                 layoutId={`seg-${id}`}
-                className="absolute inset-0 rounded-sm bg-ember-500 shadow-[0_0_14px_-4px_theme(colors.ember.500/70%)]"
+                className={cn(
+                  "absolute inset-0 bg-gradient-to-b from-ember-400 to-ember-500 shadow-[0_1px_12px_-2px_theme(colors.ember.500/65%),inset_0_1px_0_rgba(255,255,255,0.28)]",
+                  pill ? "rounded-full" : "rounded-sm",
+                )}
                 transition={{ type: "spring", ...tokens.spring }}
               />
             )}

@@ -92,14 +92,19 @@ export function ScenesPage() {
             <h2 id="all-scenes" className="font-display text-2xl tracking-display text-steel-50 sm:text-3xl">
               All scenes
             </h2>
-            {all && isFiltered(filter) && (
-              <button type="button" onClick={() => setFilter(EMPTY_FILTER)} className="text-sm font-medium text-ember-400 hover:text-ember-300">
-                Clear filters
-              </button>
-            )}
           </div>
 
-          {all && all.length > 0 && <SceneFacets filter={filter} onChange={setFilter} tags={tags} resultCount={shown.length} total={all.length} />}
+          {all && all.length > 0 && (
+            <SceneFacets
+              filter={filter}
+              onChange={setFilter}
+              tags={tags}
+              resultCount={shown.length}
+              total={all.length}
+              hasActiveFilters={isFiltered(filter)}
+              onReset={() => setFilter(EMPTY_FILTER)}
+            />
+          )}
 
           {scenes.status === "loading" && (
             <div className={GRID} aria-busy="true" aria-label="Loading scenes">
@@ -154,9 +159,9 @@ function EmptyState({ icon, title, body, action }: { icon: React.ReactNode; titl
     <motion.div
       initial={{ opacity: 0, y: 8 }}
       animate={{ opacity: 1, y: 0 }}
-      className="mx-auto flex max-w-sm flex-col items-center gap-3 rounded-xl border border-dashed border-white/10 px-6 py-14 text-center"
+      className="mx-auto flex max-w-md flex-col items-center gap-3.5 rounded-2xl border border-white/[0.08] bg-gradient-to-b from-night/85 to-void/90 px-6 py-14 text-center shadow-glass"
     >
-      <span className="grid size-12 place-items-center rounded-full bg-white/[0.04] text-steel-300" aria-hidden>
+      <span className="grid size-12 place-items-center rounded-full bg-ember-500/10 text-ember-400 ring-1 ring-ember-500/20" aria-hidden>
         {icon}
       </span>
       <p className="font-display text-2xl tracking-display text-steel-50">{title}</p>
